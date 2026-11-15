@@ -402,9 +402,9 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Link>(HtmlHelper, link);
         }
 
-        public BootstrapContent<ListGroup> ListGroup()
+        public BootstrapContent<ListGroup> ListGroup(ListGroupType type = ListGroupType.Unordered)
         {
-            var listGroup = new ListGroup();
+            var listGroup = new ListGroup(type);
             return new BootstrapContent<ListGroup>(HtmlHelper, listGroup);
         }
 

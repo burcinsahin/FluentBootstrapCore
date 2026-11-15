@@ -1,6 +1,8 @@
-﻿namespace FluentBootstrapCore.Components
+using FluentBootstrapCore.Interfaces;
+
+namespace FluentBootstrapCore.Components
 {
-    public class Label : BootstrapComponent
+    public class Label : BootstrapComponent, ICanBeStretched
     {
         public string? For { get; set; }
 

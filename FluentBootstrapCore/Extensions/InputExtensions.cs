@@ -178,6 +178,34 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
+        /// <summary>
+        /// Turns a label into the label of a check or radio input (<c>form-check-label</c>).
+        /// </summary>
+        /// <remarks>
+        /// Replaces the default <c>form-label</c> class of the label with <c>form-check-label</c>.
+        /// </remarks>
+        /// <param name="bootstrapContent">The label to convert.</param>
+        /// <returns>The same label, for chaining.</returns>
+        public static BootstrapContent<Label> CheckLabel(this BootstrapContent<Label> bootstrapContent)
+        {
+            var label = bootstrapContent.Component;
+            label.RemoveCss(Css.FormLabel);
+            label.AddCss(Css.FormCheckLabel);
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Styles a checkbox or radio input that is not wrapped in a <c>form-check</c> element (<c>form-check-input</c>).
+        /// </summary>
+        /// <param name="bootstrapContent">The checkbox or radio to style.</param>
+        /// <returns>The same input, for chaining.</returns>
+        public static BootstrapContent<TComponent> FormCheck<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
+            where TComponent : InputComponent, ICanBeChecked
+        {
+            bootstrapContent.Component.AddCss(Css.FormCheckInput);
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<InputGroup> InputGroup<TComponent>(this ComponentBuilder<TComponent> builder)
             where TComponent : SingleComponent, ICanCreate<InputGroup>
         {

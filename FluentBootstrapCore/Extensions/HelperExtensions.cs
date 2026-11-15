@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Extensions
@@ -79,7 +79,7 @@ namespace FluentBootstrapCore.Extensions
 
         public static BootstrapContent<TComponent> Stretched<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent, bool stretched = true)
-            where TComponent : BootstrapComponent, ILink
+            where TComponent : BootstrapComponent, ICanBeStretched
         {
             if (stretched)
                 bootstrapContent.Component.AddCss(Css.StretchedLink);
