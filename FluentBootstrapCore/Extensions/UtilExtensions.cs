@@ -1,5 +1,6 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Options;
+using System;
 
 namespace FluentBootstrapCore.Extensions
 {
@@ -190,6 +191,17 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
+        /// <summary>
+        /// Pins the element with the <c>fixed-top</c>, <c>fixed-bottom</c>, <c>sticky-top</c> or <c>sticky-bottom</c> helper class.
+        /// </summary>
+        public static BootstrapContent<TComponent> Placement<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Placement placement)
+            where TComponent : BootstrapComponent
+        {
+            var options = bootstrapContent.Component.GetOptions<PositionOptions>();
+            options.Placement = placement;
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Shadow<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Shadow shadow = Enums.Shadow.Medium)
             where TComponent : BootstrapComponent
         {
@@ -354,6 +366,19 @@ namespace FluentBootstrapCore.Extensions
         {
             var options = bootstrapContent.Component.GetOptions<TextOptions>();
             options.TextDecoration = textDecoration;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Gives the element the look of a heading level (<c>.h1</c> to <c>.h6</c>) without changing its element,
+        /// e.g. an <c>h5</c> styled as <c>h4</c>.
+        /// </summary>
+        public static BootstrapContent<TComponent> HeadingStyle<TComponent>(this BootstrapContent<TComponent> bootstrapContent, byte level)
+            where TComponent : BootstrapComponent
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(level, (byte)1);
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(level, (byte)6);
+            bootstrapContent.Component.AddCss($"h{level}");
             return bootstrapContent;
         }
 

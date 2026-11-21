@@ -129,7 +129,7 @@ namespace FluentBootstrapCore.Extensions
 
         public static BootstrapContent<TComponent> Href<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
-            string href = "#")
+            string? href = "#")
             where TComponent : SingleComponent, ILink
         {
             bootstrapContent.Component.Href = href;

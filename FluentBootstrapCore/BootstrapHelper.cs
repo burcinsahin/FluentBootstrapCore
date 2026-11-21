@@ -271,6 +271,12 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Collapse>(HtmlHelper, collapse);
         }
 
+        public BootstrapContent<Offcanvas> Offcanvas(OffcanvasPlacement placement = OffcanvasPlacement.Start)
+        {
+            var offcanvas = new Offcanvas(placement);
+            return new BootstrapContent<Offcanvas>(HtmlHelper, offcanvas);
+        }
+
         public BootstrapContent<Dropdown> Dropdown()
         {
             var dropdown = new Dropdown();

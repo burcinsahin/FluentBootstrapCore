@@ -1,0 +1,76 @@
+@{
+    // Hosts one navbar of the "Offcanvas" section of Navbars.cshtml. That page shows this one in an iframe, so that the
+    // fixed-top navbar and its offcanvas drawer behave as they would on a real page without covering the other examples.
+    // ?theme=dark shows the dark navbar, anything else the light one.
+    var dark = Context.Request.Query["theme"] == "dark";
+}
+@if (!dark)
+{
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Placement(Placement.FixedTop).Begin())
+    {
+        @navbar.Brand("Offcanvas navbar").Href()
+        @navbar.NavbarToggler("offcanvasNavbar", NavbarTogglerTarget.Offcanvas)
+        @using (var offcanvas = navbar.Offcanvas(OffcanvasPlacement.End).Id("offcanvasNavbar").Attribute("aria-labelledby", "offcanvasNavbarLabel").Begin())
+        {
+            @offcanvas.OffcanvasHeader("Offcanvas").TitleId("offcanvasNavbarLabel")
+            @using (var body = offcanvas.OffcanvasBody().Begin())
+            {
+                @using (var nav = body.NavbarNav().JustifyContent(JustifyContent.End).Flex(FlexAbility.Grow1).Padding(Padding.End, 3).Begin())
+                {
+                    @nav.NavbarLink("Home").Href().Active()
+                    @nav.NavbarLink("Link").Href()
+                    @using (var dropdown = nav.Dropdown("Dropdown").Begin())
+                    {
+                        @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                        {
+                            @dropdownMenu.DropdownItem("Action","#")
+                            @dropdownMenu.DropdownItem("Another action","#")
+                            @dropdownMenu.Divider()
+                            @dropdownMenu.DropdownItem("Something else here","#")
+                        }
+                    }
+                }
+                @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Margin(Margin.Top, 3).Role(Role.Search).Begin())
+                {
+                    @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                    @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+                }
+            }
+        }
+    }
+}
+else
+{
+    @using (var navbar = Html.Bootstrap().Navbar().Dark().Background(BgColor.Dark).Placement(Placement.FixedTop).Begin())
+    {
+        @navbar.Brand("Offcanvas dark navbar").Href()
+        @navbar.NavbarToggler("offcanvasDarkNavbar", NavbarTogglerTarget.Offcanvas)
+        @using (var offcanvas = navbar.Offcanvas(OffcanvasPlacement.End).Dark().Id("offcanvasDarkNavbar").Attribute("aria-labelledby", "offcanvasDarkNavbarLabel").Begin())
+        {
+            @offcanvas.OffcanvasHeader("Dark offcanvas").TitleId("offcanvasDarkNavbarLabel").White()
+            @using (var body = offcanvas.OffcanvasBody().Begin())
+            {
+                @using (var nav = body.NavbarNav().JustifyContent(JustifyContent.End).Flex(FlexAbility.Grow1).Padding(Padding.End, 3).Begin())
+                {
+                    @nav.NavbarLink("Home").Href().Active()
+                    @nav.NavbarLink("Link").Href()
+                    @using (var dropdown = nav.Dropdown("Dropdown").Begin())
+                    {
+                        @using (var dropdownMenu = dropdown.DropdownMenu().Dark().Begin())
+                        {
+                            @dropdownMenu.DropdownItem("Action","#")
+                            @dropdownMenu.DropdownItem("Another action","#")
+                            @dropdownMenu.Divider()
+                            @dropdownMenu.DropdownItem("Something else here","#")
+                        }
+                    }
+                }
+                @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Margin(Margin.Top, 3).Role(Role.Search).Begin())
+                {
+                    @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                    @Html.Bootstrap().Button("Search").State(ButtonState.Success).Type(ButtonType.Submit)
+                }
+            }
+        }
+    }
+}

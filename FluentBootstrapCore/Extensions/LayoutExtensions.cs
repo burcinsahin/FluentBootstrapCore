@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
@@ -7,6 +7,9 @@ namespace FluentBootstrapCore.Extensions
     public static class LayoutExtensions
     {
         #region Container
+        // TODO: ContainerSize now has Default (container) and Fluid (container-fluid) members, so Fluid() below
+        // duplicates Responsive(ContainerSize.Fluid). Consider removing Fluid() (and possibly the Form ContainerFluid() extension)
+        // and keeping a single way of choosing the container type.
         public static BootstrapContent<Container> Fluid(this BootstrapContent<Container> bootstrapContent)
         {
             bootstrapContent.Component.RemoveCss(Css.Container);
@@ -24,6 +27,15 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<Container> TextCenter(this BootstrapContent<Container> bootstrapContent)
         {
             bootstrapContent.Component.TextCentered = true;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Uses the form itself as the fluid container (<c>form.container-fluid</c>), e.g. for navbars that are mostly a form.
+        /// </summary>
+        public static BootstrapContent<Form> ContainerFluid(this BootstrapContent<Form> bootstrapContent)
+        {
+            bootstrapContent.Component.AddCss(Css.ContainerFluid);
             return bootstrapContent;
         }
         #endregion

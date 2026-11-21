@@ -11,7 +11,12 @@ namespace FluentBootstrapCore.Components
         public LinkTarget? Target { get; set; }
 
         public Link()
-            : base("a")
+            : this("a")
+        {
+        }
+
+        protected Link(string tag)
+            : base(tag)
         {
             Href = "#";
         }

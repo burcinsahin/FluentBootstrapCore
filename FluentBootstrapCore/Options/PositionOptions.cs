@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using System.Collections.Generic;
 
@@ -9,6 +9,7 @@ namespace FluentBootstrapCore.Options
         public Position? Position { get; set; }
         public Absolute? Absolute { get; set; }
         public Translate? Translate { get; set; }
+        public Placement? Placement { get; set; }
         public override IEnumerable<string> GetCssList()
         {
             if (Absolute.HasValue)
@@ -22,6 +23,8 @@ namespace FluentBootstrapCore.Options
                 cssList.Add(Absolute.GetCssDescription());
             if (Translate.HasValue)
                 cssList.Add(Translate.GetCssDescription());
+            if (Placement.HasValue)
+                cssList.Add(Placement.GetCssDescription());
 
             return cssList;
         }

@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using System;
 using System.Globalization;
@@ -192,6 +192,25 @@ namespace FluentBootstrapCore.Extensions
             int index = -1) where TComponent : SingleComponent
         {
             bootstrapContent.Component.MergeAttribute("tabindex", index, true);
+            return bootstrapContent;
+        }
+
+        public static BootstrapContent<TComponent> Role<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            Role role) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("role", role.GetDescription(), true);
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Sets the role attribute. Prefer the <see cref="Enums.Role"/> overload for the roles used by the Bootstrap docs.
+        /// </summary>
+        public static BootstrapContent<TComponent> Role<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            string role) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("role", role, true);
             return bootstrapContent;
         }
         #endregion
