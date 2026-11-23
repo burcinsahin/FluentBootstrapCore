@@ -579,7 +579,7 @@ namespace FluentBootstrapCore.Test.Rendering
             foreach (var iframe in iframes)
             {
                 iframe.LocalName.Should().Be("iframe");
-                var document = await GetDocumentAsync(iframe.GetAttribute("src")!);
+                var document = await GetDocumentAsync(iframe.GetAttribute("src"));
                 actual.Add(document.QuerySelectorAll("nav").Should().ContainSingle().Subject);
             }
 

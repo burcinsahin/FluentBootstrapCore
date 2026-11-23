@@ -271,9 +271,9 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Collapse>(HtmlHelper, collapse);
         }
 
-        public BootstrapContent<Offcanvas> Offcanvas(OffcanvasPlacement placement = OffcanvasPlacement.Start)
+        public BootstrapContent<Offcanvas> Offcanvas(OffcanvasPlacement placement = OffcanvasPlacement.Start, Breakpoint? responsive = null)
         {
-            var offcanvas = new Offcanvas(placement);
+            var offcanvas = new Offcanvas(placement, responsive);
             return new BootstrapContent<Offcanvas>(HtmlHelper, offcanvas);
         }
 

@@ -8,9 +8,10 @@ namespace FluentBootstrapCore.Components
     public class OffcanvasBody : BootstrapComponent,
         ICanCreate<NavbarNav>
     {
-        public OffcanvasBody()
+        public OffcanvasBody(object? content = null)
             : base("div", Css.OffcanvasBody)
         {
+            Content = content;
         }
     }
 }
