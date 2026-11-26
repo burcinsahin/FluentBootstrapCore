@@ -1,11 +1,11 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class TextArea : BootstrapComponent,
         IInputComponent,
         ICanHaveMaxLength,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanHaveHeight
     {
         public object? Value { get; set; }

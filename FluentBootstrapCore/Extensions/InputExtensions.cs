@@ -57,8 +57,18 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
+        /// <summary>
+        /// Sets the <c>placeholder</c> attribute: the hint text shown inside an empty input.
+        /// </summary>
+        /// <remarks>
+        /// Not to be confused with <c>AsPlaceholder</c>, which adds the Bootstrap <c>placeholder</c> CSS class
+        /// to build loading placeholders.
+        /// </remarks>
+        /// <param name="bootstrapContent">The form control.</param>
+        /// <param name="placeholder">The hint text.</param>
+        /// <returns>The same component, for chaining.</returns>
         public static BootstrapContent<TComponent> Placeholder<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string placeholder)
-            where TComponent : SingleComponent, IPlaceholder
+            where TComponent : SingleComponent, ICanHavePlaceholder
         {
             bootstrapContent.Component.Placeholder = placeholder;
             return bootstrapContent;

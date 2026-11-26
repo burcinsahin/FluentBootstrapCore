@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
@@ -6,7 +6,7 @@ namespace FluentBootstrapCore.Components
     public class FormInput : FormControl<Input>,
         ICanHaveMaxLength,
         ICanHaveFloatingLabel,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanHaveTitle,
         ICanHaveFormText,
         ICanBeMultiple

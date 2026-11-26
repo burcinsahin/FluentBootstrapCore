@@ -1,11 +1,11 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class FormTextArea : FormControl<TextArea>,
         ICanHaveMaxLength,
         ICanHaveFloatingLabel,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanHaveHeight
     {
         public string? Placeholder { get; set; }

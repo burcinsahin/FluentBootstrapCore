@@ -6,7 +6,7 @@ namespace FluentBootstrapCore.Components
 {
     public abstract class InputComponent(FormInputType inputType, params string[] cssClasses) : BootstrapComponent("input", cssClasses),
         IInputComponent,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanBeReadonly,
         ICanBeRequired,
         ICanBeInvalid,

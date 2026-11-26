@@ -449,6 +449,17 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Pagination>(HtmlHelper, component);
         }
 
+        /// <summary>
+        /// Creates a placeholder (<c>span.placeholder</c>). Pass a condition (e.g. <c>Model.IsBusy</c>); when false the span is still rendered but without the <c>placeholder</c> class.
+        /// </summary>
+        public BootstrapContent<Placeholder> Placeholder(bool value = true)
+        {
+            var placeholder = new Placeholder();
+            if (!value)
+                placeholder.RemoveCss(Css.Placeholder);
+            return new BootstrapContent<Placeholder>(HtmlHelper, placeholder);
+        }
+
         public CompositeContent<Popover> PopoverButton(string? title, string popoverContent)
         {
             var component = new Popover

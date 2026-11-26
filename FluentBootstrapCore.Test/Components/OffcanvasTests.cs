@@ -102,7 +102,7 @@ namespace FluentBootstrapCore.Test.Components
         {
             var element = Render(new Offcanvas(OffcanvasPlacement.End, Breakpoint.Large));
 
-            element.ClassList.ToArray().Should().BeEquivalentTo(new[] { "offcanvas-lg", "offcanvas-end" });
+            element.ClassList.ToArray().Should().BeEquivalentTo(["offcanvas-lg", "offcanvas-end"]);
         }
 
         [TestMethod]
@@ -110,7 +110,7 @@ namespace FluentBootstrapCore.Test.Components
         {
             var element = Render(new Offcanvas(OffcanvasPlacement.Start, Breakpoint.Default));
 
-            element.ClassList.ToArray().Should().BeEquivalentTo(new[] { "offcanvas", "offcanvas-start" });
+            element.ClassList.ToArray().Should().BeEquivalentTo(["offcanvas", "offcanvas-start"]);
         }
 
         [TestMethod]
