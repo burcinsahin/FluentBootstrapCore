@@ -460,6 +460,21 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Placeholder>(HtmlHelper, placeholder);
         }
 
+        public BootstrapContent<Progress> Progress()
+        {
+            var progress = new Progress();
+            return new BootstrapContent<Progress>(HtmlHelper, progress);
+        }
+
+        /// <summary>
+        /// Standalone progress bar that wraps itself in a <c>div.progress</c>. Use <see cref="Progress"/> to hold several bars.
+        /// </summary>
+        public BootstrapContent<ProgressBar> ProgressBar()
+        {
+            var progressBar = new ProgressBar();
+            return new BootstrapContent<ProgressBar>(HtmlHelper, progressBar);
+        }
+
         public CompositeContent<Popover> PopoverButton(string? title, string popoverContent)
         {
             var component = new Popover

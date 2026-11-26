@@ -1,0 +1,61 @@
+<style>
+    .progress {
+        margin-top: 1rem;
+    }
+</style>
+
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Progress")
+
+    @Html.Bootstrap().Heading2("How it works").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @foreach (var value in new[] { 0, 25, 50, 75, 100 })
+    {
+        @Html.Bootstrap().ProgressBar().AriaLabel("Basic example").Value(value)
+    }
+    <hr />
+    @Html.Bootstrap().ProgressBar().AriaLabel("Basic example").Value(75, Width._75)
+    <hr />
+
+    @Html.Bootstrap().Heading2("Labels").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Example with label").Value(25).Content("25%")
+    <hr />
+
+    @Html.Bootstrap().Heading2("Height").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var progress = Html.Bootstrap().Progress().Height(1).Begin())
+    {
+        @progress.ProgressBar().AriaLabel("Example 1px high").Value(25)
+    }
+    @using (var progress = Html.Bootstrap().Progress().Height(20).Begin())
+    {
+        @progress.ProgressBar().AriaLabel("Example 20px high").Value(25)
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Backgrounds").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Success example").Value(25).Background(BgColor.Success)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Info example").Value(50).Background(BgColor.Info)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Warning example").Value(75).Background(BgColor.Warning)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Danger example").Value(100).Background(BgColor.Danger)
+    <hr />
+
+    @Html.Bootstrap().Heading2("Multiple bars").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var progress = Html.Bootstrap().Progress().Begin())
+    {
+        @progress.ProgressBar().AriaLabel("Segment one").Value(15)
+        @progress.ProgressBar().AriaLabel("Segment two").Value(30).Background(BgColor.Success)
+        @progress.ProgressBar().AriaLabel("Segment three").Value(20).Background(BgColor.Info)
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Striped").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Default striped example").Value(10).Striped()
+    @Html.Bootstrap().ProgressBar().AriaLabel("Success striped example").Value(25).Striped().Background(BgColor.Success)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Info striped example").Value(50).Striped().Background(BgColor.Info)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Warning striped example").Value(75).Striped().Background(BgColor.Warning)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Danger striped example").Value(100).Striped().Background(BgColor.Danger)
+    <hr />
+
+    @Html.Bootstrap().Heading2("Animated stripes").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().ProgressBar().AriaLabel("Animated striped example").Value(75).Animated()
+}
