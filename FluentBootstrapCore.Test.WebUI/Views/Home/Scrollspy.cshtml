@@ -1,0 +1,165 @@
+@{
+    const string placeholder = "This is some placeholder content for the scrollspy page. Note that as you scroll down the page, the appropriate navigation link is highlighted. It's repeated throughout the component example. We keep adding some more example copy here to emphasize the scrolling and highlighting.";
+    const string placeholderNote = "Keep in mind that the JavaScript plugin tries to pick the right element among all that may be visible. Multiple visible scrollspy targets at the same time may cause some issues.";
+}
+
+<style>
+    .scrollspy-example {
+        height: 200px;
+        margin-top: .5rem;
+        overflow: auto;
+    }
+
+    .scrollspy-example-2 {
+        height: 350px;
+        overflow: auto;
+    }
+
+    .simple-list-example-scrollspy .active {
+        background-color: rgba(var(--bs-primary-rgb), 0.15);
+    }
+</style>
+
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Scrollspy")
+
+    @Html.Bootstrap().Heading2("Navbar").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().NoContainer().Id("navbar-example2").Background(BgColor.Light).Padding(Padding.Horizontal, 3).Margin(Margin.Bottom, 3).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @using (var nav = Html.Bootstrap().NavList().Pills().Begin())
+        {
+            @nav.ListItem().Content("First").Href("#scrollspyHeading1")
+            @nav.ListItem().Content("Second").Href("#scrollspyHeading2")
+            @using (var dropdown = nav.Dropdown("Dropdown").Begin())
+            {
+                @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                {
+                    @dropdownMenu.DropdownItem("Third", "#scrollspyHeading3")
+                    @dropdownMenu.DropdownItem("Fourth", "#scrollspyHeading4")
+                    @dropdownMenu.Divider()
+                    @dropdownMenu.DropdownItem("Fifth", "#scrollspyHeading5")
+                }
+            }
+        }
+    }
+    @using (Html.Bootstrap().Div().Scrollspy("navbar-example2", rootMargin: "0px 0px -40%", smoothScroll: true).Css("scrollspy-example").Background(BgColor.Light).Padding(3).Border(borderRadius: BorderRadius.Rounded2).TabIndex(0).Begin())
+    {
+        @foreach (var (number, name) in new[] { "First", "Second", "Third", "Fourth", "Fifth" }.Select((name, index) => (index + 1, name)))
+        {
+            @Html.Bootstrap().Heading4($"{name} heading").Id($"scrollspyHeading{number}")
+            @Html.Bootstrap().Paragraph(placeholder)
+        }
+    }
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Nested nav").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var row = Html.Bootstrap().Row().Begin())
+    {
+        @using (var column = row.Column().Columnize(4).Begin())
+        {
+            @using (Html.Bootstrap().Element("nav").Id("navbar-example3").Height(Height._100).Flex(FlexDirection.Column).AlignItems(AlignItems.Stretch).Padding(Padding.End, 4).Border(Border.End).Begin())
+            {
+                @using (var nav = Html.Bootstrap().Nav().Pills().Flex(FlexDirection.Column).Begin())
+                {
+                    @nav.Link().Content("Item 1").Href("#item-1")
+                    @using (var subNav = Html.Bootstrap().Nav().Pills().Flex(FlexDirection.Column).Begin())
+                    {
+                        @subNav.Link().Content("Item 1-1").Href("#item-1-1").Margin(Margin.Start, 3).Margin(Margin.Vertical, 1)
+                        @subNav.Link().Content("Item 1-2").Href("#item-1-2").Margin(Margin.Start, 3).Margin(Margin.Vertical, 1)
+                    }
+                    @nav.Link().Content("Item 2").Href("#item-2")
+                    @nav.Link().Content("Item 3").Href("#item-3")
+                    @using (var subNav = Html.Bootstrap().Nav().Pills().Flex(FlexDirection.Column).Begin())
+                    {
+                        @subNav.Link().Content("Item 3-1").Href("#item-3-1").Margin(Margin.Start, 3).Margin(Margin.Vertical, 1)
+                        @subNav.Link().Content("Item 3-2").Href("#item-3-2").Margin(Margin.Start, 3).Margin(Margin.Vertical, 1)
+                    }
+                }
+            }
+        }
+        @using (var column = row.Column().Columnize(8).Begin())
+        {
+            @using (Html.Bootstrap().Div().Scrollspy("navbar-example3", smoothScroll: true).Css("scrollspy-example-2").TabIndex(0).Begin())
+            {
+                var items = new[]
+                {
+                    ("item-1", (byte)4, "Item 1"),
+                    ("item-1-1", (byte)5, "Item 1-1"),
+                    ("item-1-2", (byte)5, "Item 1-2"),
+                    ("item-2", (byte)4, "Item 2"),
+                    ("item-3", (byte)4, "Item 3"),
+                    ("item-3-1", (byte)5, "Item 3-1"),
+                    ("item-3-2", (byte)5, "Item 3-2")
+                };
+                @foreach (var (id, level, title) in items)
+                {
+                    @using (Html.Bootstrap().Div().Id(id).Begin())
+                    {
+                        @Html.Bootstrap().Heading(level, title)
+                        @Html.Bootstrap().Paragraph(placeholder)
+                        @Html.Bootstrap().Paragraph(placeholderNote)
+                    }
+                }
+            }
+        }
+    }
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("List group").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var row = Html.Bootstrap().Row().Begin())
+    {
+        @using (var column = row.Column().Columnize(4).Begin())
+        {
+            @using (var listGroup = Html.Bootstrap().ListGroup(ListGroupType.Actionable).Id("list-example").Begin())
+            {
+                @for (var i = 1; i <= 4; i++)
+                {
+                    @listGroup.ListGroupItem(ListGroupItemType.Link).Content($"Item {i}").Href($"#list-item-{i}")
+                }
+            }
+        }
+        @using (var column = row.Column().Columnize(8).Begin())
+        {
+            @using (Html.Bootstrap().Div().Scrollspy("list-example", smoothScroll: true).Css("scrollspy-example").TabIndex(0).Begin())
+            {
+                @for (var i = 1; i <= 4; i++)
+                {
+                    @Html.Bootstrap().Heading4($"Item {i}").Id($"list-item-{i}")
+                    @Html.Bootstrap().Paragraph(placeholder)
+                }
+            }
+        }
+    }
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Simple anchors").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var row = Html.Bootstrap().Row().Begin())
+    {
+        @using (var column = row.Column().Columnize(4).Begin())
+        {
+            @using (Html.Bootstrap().Div().Id("simple-list-example").Display(Display.Flex).Flex(FlexDirection.Column).Gap(Gap._2).Css("simple-list-example-scrollspy").AlignText(TextAlign.Center).Begin())
+            {
+                @for (var i = 1; i <= 5; i++)
+                {
+                    @Html.Bootstrap().Link($"Item {i}", $"#simple-list-item-{i}").Padding(1).Border(borderRadius: BorderRadius.Rounded)
+                }
+            }
+        }
+        @using (var column = row.Column().Columnize(8).Begin())
+        {
+            @using (Html.Bootstrap().Div().Scrollspy("simple-list-example", smoothScroll: true, offset: 0).Css("scrollspy-example").TabIndex(0).Begin())
+            {
+                @for (var i = 1; i <= 5; i++)
+                {
+                    @Html.Bootstrap().Heading4($"Item {i}").Id($"simple-list-item-{i}")
+                    @Html.Bootstrap().Paragraph(placeholder)
+                }
+            }
+        }
+    }
+}

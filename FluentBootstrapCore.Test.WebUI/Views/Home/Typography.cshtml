@@ -1,4 +1,4 @@
-﻿@Html.Bootstrap().Heading2("Headings")
+@Html.Bootstrap().Heading2("Headings")
 @using (Html.Bootstrap().Div().Begin())
 {
     @Html.Bootstrap().Heading1("Heading1")
@@ -27,7 +27,7 @@
 @Html.Bootstrap().Heading2("Blockquotes")
 @using (Html.Bootstrap().Div().Begin())
 {
-    @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.","Someone famous in Source Title")
+    @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.").Footer("Someone famous in ", "Source Title")
 }
 <hr />
 @Html.Bootstrap().Heading2("Lists")

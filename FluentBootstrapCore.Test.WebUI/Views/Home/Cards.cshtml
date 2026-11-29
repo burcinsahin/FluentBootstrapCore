@@ -123,7 +123,7 @@
         @card.Header("Quote")
         @using (card.Body().Begin())
         {
-            @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.","Someone famous in Source Title").Margin(Margin.Bottom, 0)
+            @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.").Footer("Someone famous in ", "Source Title", inside: true).Margin(Margin.Bottom, 0)
         }
     }
     @using (var card = Html.Bootstrap().Card().AlignText(TextAlign.Center).Begin())
@@ -142,7 +142,7 @@
 @Html.Bootstrap().Heading2("Sizing")
 @using (Html.Bootstrap().Div().Width(500).Begin())
 {
-    @Html.Bootstrap().Heading2("Using grid markup")
+    @Html.Bootstrap().Heading3("Using grid markup")
     @using (var row = Html.Bootstrap().Row().Begin())
     {
         @using (row.Column().Columnize(6, Breakpoint.Small).Begin())
@@ -164,7 +164,7 @@
             }
         }
     }
-    @Html.Bootstrap().Heading2("Using utilities")
+    @Html.Bootstrap().Heading3("Using utilities")
     @using (var card = Html.Bootstrap().Card().WrapBody().Width(Width._75).Begin())
     {
         @card.Title("Card title")
@@ -177,7 +177,7 @@
         @card.Text("With supporting text below as a natural lead-in to additional content.")
         @Html.Bootstrap().LinkButton("Button")
     }
-    @Html.Bootstrap().Heading2("Using custom CSS")
+    @Html.Bootstrap().Heading3("Using custom CSS")
     @using (var card = Html.Bootstrap().Card().WrapBody().Width(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Special title treatment")
@@ -219,7 +219,7 @@
             {
                 @nav.ListItem().Href("#").Active().Content("Active")
                 @nav.ListItem().Href("#").Content("Link")
-                @nav.ListItem().Href("#").Content("Disabled").Disabled()
+                @nav.ListItem().Content("Disabled").Disabled()
             }
         }
         @using (card.Body().Begin())
@@ -238,7 +238,7 @@
             {
                 @nav.ListItem().Href("#").Active().Content("Active")
                 @nav.ListItem().Href("#").Content("Link")
-                @nav.ListItem().Href("#").Content("Disabled").Disabled()
+                @nav.ListItem().Content("Disabled").Disabled()
             }
         }
         @using (card.Body().Begin())
@@ -279,13 +279,13 @@
     @Html.Bootstrap().Heading3("Image overlays")
     @using (var card = Html.Bootstrap().Card().TextBackground(TextBgState.Dark).Begin())
     {
-        @card.Image("https://picsum.photos/286/180", "photo", CardImage.Top)
+        @card.Image("https://picsum.photos/286/180", "photo")
 
         @using (card.ImageOverlay().Begin())
         {
             @card.Title("Card title")
             @card.Text("This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.")
-            @card.Text().Content(Html.Bootstrap().Element("small", "Last updated 3 mins ago").Color(TextColor.Muted))
+            @card.Text().Content(Html.Bootstrap().Element("small", "Last updated 3 mins ago"))
         }
     }
 }
@@ -356,42 +356,42 @@
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
     @Html.Bootstrap().Heading3("Border")
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Primary).Border(borderColor: BorderColor.Primary).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Primary).Border(Border.None, BorderColor.Primary).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Primary card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Secondary).Border(borderColor: BorderColor.Secondary).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Secondary).Border(Border.None, BorderColor.Secondary).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Secondary card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Success).Border(borderColor: BorderColor.Success).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Success).Border(Border.None, BorderColor.Success).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Success card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Danger).Border(borderColor: BorderColor.Danger).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Danger).Border(Border.None, BorderColor.Danger).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Danger card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(borderColor: BorderColor.Warning).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(Border.None, BorderColor.Warning).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Warning card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(borderColor: BorderColor.Info).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(Border.None, BorderColor.Info).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Info card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(borderColor: BorderColor.Light).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().Border(Border.None, BorderColor.Light).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Light card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
     }
-    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Dark).Border(borderColor: BorderColor.Dark).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
+    @using (var card = Html.Bootstrap().Card("Header").WrapBody().BodyColor(TextColor.Dark).Border(Border.None, BorderColor.Dark).Margin(Margin.Bottom, 3).MaxWidth(18, LengthUnit.RootElement).Begin())
     {
         @card.Title("Dark card title")
         @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")

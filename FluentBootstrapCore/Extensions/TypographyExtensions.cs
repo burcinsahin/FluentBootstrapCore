@@ -22,6 +22,21 @@ namespace FluentBootstrapCore.Extensions
             return content;
         }
 
+        #region Blockquote
+        /// <summary>
+        /// Adds a footer to the blockquote, e.g. <c>Footer("Someone famous in ", cite: "Source Title")</c>.
+        /// By default the blockquote is wrapped in a figure and the footer is a figcaption after it;
+        /// with <paramref name="inside"/> the footer is rendered inside the blockquote.
+        /// </summary>
+        public static BootstrapContent<Blockquote> Footer(this BootstrapContent<Blockquote> content, object footer, string? cite = null, bool inside = false)
+        {
+            content.Component.Footer = footer;
+            content.Component.Cite = cite;
+            content.Component.FooterInside = inside;
+            return content;
+        }
+        #endregion
+
         #region Image
         public static BootstrapContent<Image> Fluid(this BootstrapContent<Image> content)
         {

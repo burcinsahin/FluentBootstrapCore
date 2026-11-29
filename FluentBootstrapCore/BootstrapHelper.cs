@@ -63,24 +63,14 @@ namespace FluentBootstrapCore
             return new BootstrapContent<HtmlElement>(HtmlHelper, abbr);
         }
 
-        public BootstrapContent<HtmlElement> Blockquote(object? content = null, object? footerContent = null)
+        public BootstrapContent<Blockquote> Blockquote(object? content = null, object? footerContent = null)
         {
-            //TODO: Convert to an HtmlComponent
-            var figure = new HtmlElement("figure");
-            var blockquote = new HtmlElement("blockquote", Css.Blockquote)
+            var blockquote = new Blockquote
             {
-                Content = content
+                Content = content,
+                Footer = footerContent
             };
-            figure.AddChild(blockquote);
-            if (footerContent != null)
-            {
-                var figcaption = new HtmlElement("figcaption", Css.BlockquoteFooter)
-                {
-                    Content = footerContent
-                };
-                figure.AddChild(figcaption);
-            }
-            return new BootstrapContent<HtmlElement>(HtmlHelper, figure);
+            return new BootstrapContent<Blockquote>(HtmlHelper, blockquote);
         }
 
         public BootstrapContent<List> List(ListType listType = ListType.Unstyled)

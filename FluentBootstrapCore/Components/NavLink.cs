@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
@@ -17,7 +17,10 @@ namespace FluentBootstrapCore.Components
         {
             AddCss(Css.NavLink);
             if (Active)
+            {
                 AddCss(Css.Active);
+                MergeAttribute("aria-current", "page");
+            }
             if (Disabled)
                 AddCss(Css.Disabled);
 
