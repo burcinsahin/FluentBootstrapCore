@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
@@ -26,7 +26,7 @@ namespace FluentBootstrapCore.Components
             if (Badge != null)
             {
                 if (!Badge.UtilityOptions.Contains<BackgroundOptions>())
-                    Badge.UtilityOptions.Add(new BackgroundOptions() { BgColor = BgColor.Secondary });
+                    Badge.AddCss(TextBgState.Secondary.GetCssDescription());
 
                 var posOptions = Badge.UtilityOptions.Get<PositionOptions>();
                 if (Badge.UtilityOptions.Contains<PositionOptions>() && posOptions?.Absolute.HasValue == true)

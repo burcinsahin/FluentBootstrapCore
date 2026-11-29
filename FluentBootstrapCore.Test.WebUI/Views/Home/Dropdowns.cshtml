@@ -286,7 +286,6 @@
     <hr />
 
     @Html.Bootstrap().Heading2("Menu items")
-    @Html.Bootstrap().Heading3("Button items")
     using (Html.Bootstrap().Div().Begin())
     {
         @using (var dropdown = Html.Bootstrap().Dropdown().Begin())
@@ -301,7 +300,7 @@
         }
     }
 
-    @Html.Bootstrap().Heading3("Non-interactive text item")
+    <hr />
     using (Html.Bootstrap().Div().Begin())
     {
         @using (var dropdownMenu = Html.Bootstrap().DropdownMenu().Display(Display.Block).Position(Position.Static).Begin())

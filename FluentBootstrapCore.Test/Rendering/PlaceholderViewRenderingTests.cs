@@ -34,7 +34,7 @@ namespace FluentBootstrapCore.Test.Rendering
         // only the Bootstrap classes d-flex and justify-content-around are kept here.
         // Deviations: the docs-only CSS gives the cards a width of 18rem, so it is an inline style here;
         // the images use a real picsum URL instead of "..."; LinkButton() always renders role="button";
-        // Disabled() on a LinkButton also renders the disabled attribute.
+        // Disabled() on a LinkButton also renders aria-disabled="true".
         private const string _exampleDocsHtml = """
             <div class="d-flex justify-content-around">
               <div class="card" style="width: 18rem;">
@@ -60,7 +60,7 @@ namespace FluentBootstrapCore.Test.Rendering
                     <span class="placeholder col-6"></span>
                     <span class="placeholder col-8"></span>
                   </p>
-                  <a href="#" tabindex="-1" class="btn btn-primary disabled placeholder col-6" role="button" disabled></a>
+                  <a href="#" tabindex="-1" class="btn btn-primary disabled placeholder col-6" role="button" aria-disabled="true"></a>
                 </div>
               </div>
             </div>
@@ -78,13 +78,13 @@ namespace FluentBootstrapCore.Test.Rendering
 
         #region How it works
         // Copied from the Bootstrap 5.2 docs, "How it works" example.
-        // Deviations: LinkButton() always renders role="button"; Disabled() on a LinkButton also renders the disabled attribute.
+        // Deviations: LinkButton() always renders role="button"; Disabled() on a LinkButton also renders aria-disabled="true".
         private const string _howItWorksDocsHtml = """
             <p aria-hidden="true">
               <span class="placeholder col-6"></span>
             </p>
 
-            <a href="#" tabindex="-1" class="btn btn-primary disabled placeholder col-4" aria-hidden="true" role="button" disabled></a>
+            <a href="#" tabindex="-1" class="btn btn-primary disabled placeholder col-4" aria-hidden="true" role="button" aria-disabled="true"></a>
             """;
 
         [TestMethod]

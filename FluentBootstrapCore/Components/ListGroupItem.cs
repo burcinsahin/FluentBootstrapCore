@@ -57,7 +57,10 @@ namespace FluentBootstrapCore.Components
                 else
                 {
                     AddCss(Css.Disabled);
-                    MergeAttribute("aria-disabled", true);
+                    // Bootstrap 5.2 docs: disabled <a> items only need the "disabled" CSS class and no href.
+                    // aria-disabled="true" is only added for <li> items (non-interactive elements).
+                    if (Tag != "a")
+                        MergeAttribute("aria-disabled", true);
                 }
             }
             base.PreBuild();

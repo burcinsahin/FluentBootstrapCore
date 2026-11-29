@@ -100,6 +100,8 @@ namespace FluentBootstrapCore.Extensions
 
             if (badge.Content is string badgeContent && badgeContent.Equals(string.Empty))
             {
+                // The docs' dot indicator is a plain span without the "badge" class.
+                badge.RemoveCss(Css.Badge);
                 badge.UtilityOptions.Add(new BorderOptions
                 {
                     Border = Border.All,

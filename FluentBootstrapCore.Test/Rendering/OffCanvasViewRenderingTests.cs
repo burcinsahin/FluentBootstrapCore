@@ -208,10 +208,11 @@ namespace FluentBootstrapCore.Test.Rendering
 
         #region Responsive
         // Copied from the Bootstrap 5.2 docs, "Responsive" example.
+        // Deviation: the docs' alert has no role attribute; Alert always renders role="alert", so it is added to the expected HTML.
         private const string _responsiveDocsHtml = """
             <button class="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">Toggle offcanvas</button>
 
-            <div class="alert alert-info d-none d-lg-block">Resize your browser to show the responsive offcanvas toggle.</div>
+            <div class="alert alert-info d-none d-lg-block" role="alert">Resize your browser to show the responsive offcanvas toggle.</div>
 
             <div class="offcanvas-lg offcanvas-end" tabindex="-1" id="offcanvasResponsive" aria-labelledby="offcanvasResponsiveLabel">
               <div class="offcanvas-header">

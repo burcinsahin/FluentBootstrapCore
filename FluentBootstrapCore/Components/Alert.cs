@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 
 namespace FluentBootstrapCore.Components
@@ -19,10 +19,11 @@ namespace FluentBootstrapCore.Components
         protected override void PreBuild()
         {
             AddCss(State.GetCssDescription());
+            MergeAttribute("role", Role.Alert.GetCssDescription());
 
             if (Heading != null)
             {
-                var h4 = new HtmlElement("h4");
+                var h4 = new HtmlElement("h4", Css.AlertHeading);
                 h4.AppendContent(Heading);
                 AddChild(h4, ChildLocation.Header);
             }
@@ -35,7 +36,9 @@ namespace FluentBootstrapCore.Components
             {
                 AddCss(Css.AlertDismissible, Css.Fade, Css.Show);
                 var button = new HtmlElement("button", Css.BtnClose);
+                button.MergeAttribute("type", "button");
                 button.MergeAttribute("data-bs-dismiss", "alert");
+                button.MergeAttribute("aria-label", "Close");
                 AddChild(button, ChildLocation.Footer);
             }
 

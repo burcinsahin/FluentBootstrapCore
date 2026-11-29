@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,6 +16,9 @@ namespace FluentBootstrapCore.Extensions
                 var items = new List<string>();
                 foreach (Enum enumVal in Enum.GetValues(value.GetType()))
                 {
+                    if (Convert.ToInt64(enumVal) == 0)
+                        continue;
+
                     var description = enumVal.GetDescription();
                     if (value.HasFlag(enumVal) && !string.IsNullOrWhiteSpace(description))
                         items.Add(description);
