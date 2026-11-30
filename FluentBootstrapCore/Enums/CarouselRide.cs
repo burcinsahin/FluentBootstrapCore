@@ -16,6 +16,11 @@ namespace FluentBootstrapCore.Enums
         /// Autoplays the carousel after the user manually cycles the first item (<c>data-bs-ride="true"</c>).
         /// </summary>
         [Description("true")]
-        AfterInteraction
+        AfterInteraction,
+        /// <summary>
+        /// Explicitly no autoplay (<c>data-bs-ride="false"</c>).
+        /// </summary>
+        [Description("false")]
+        Never
     }
 }

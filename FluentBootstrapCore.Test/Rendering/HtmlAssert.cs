@@ -171,6 +171,46 @@ namespace FluentBootstrapCore.Test.Rendering
         /// </summary>
         public static IElement WithoutChildren(IElement element) => (IElement)element.Clone(false);
 
+        private static readonly string[] _idReferenceAttributes =
+            ["for", "aria-controls", "aria-labelledby", "aria-describedby", "data-bs-target", "data-bs-parent"];
+
+        /// <summary>
+        /// Replaces the ids of the elements (and the attributes that refer to them: for, aria-controls,
+        /// aria-labelledby, aria-describedby, data-bs-target, data-bs-parent) with sequential placeholders in order
+        /// of appearance, so generated ids can be compared with the fixed ids of the Bootstrap docs.
+        /// Call it on both the actual and the expected elements. The elements are modified in place.
+        /// </summary>
+        public static IReadOnlyList<IElement> NormalizeIds(this IReadOnlyList<IElement> elements)
+        {
+            var all = elements.SelectMany(e => e.DescendantsAndSelf<IElement>()).ToList();
+            var map = new Dictionary<string, string>();
+            foreach (var element in all)
+            {
+                var id = element.Id;
+                if (!string.IsNullOrEmpty(id) && !map.ContainsKey(id))
+                    map[id] = $"id{map.Count + 1}";
+            }
+
+            foreach (var element in all)
+            {
+                if (!string.IsNullOrEmpty(element.Id))
+                    element.Id = map[element.Id];
+
+                foreach (var name in _idReferenceAttributes)
+                {
+                    var value = element.GetAttribute(name);
+                    if (value == null)
+                        continue;
+
+                    var hash = value.StartsWith('#') ? "#" : string.Empty;
+                    if (map.TryGetValue(value[hash.Length..], out var normalized))
+                        element.SetAttribute(name, hash + normalized);
+                }
+            }
+
+            return elements;
+        }
+
         private static List<INode> GetMeaningfulNodes(IElement element) =>
             [.. element.ChildNodes.Where(n => n is IElement || (n is IText t && !string.IsNullOrWhiteSpace(t.Data)))];
 
