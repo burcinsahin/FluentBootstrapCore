@@ -195,6 +195,17 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
+        /// <summary>
+        /// Sets the accessible name (<c>aria-label</c>), e.g. for button groups and toolbars.
+        /// </summary>
+        public static BootstrapContent<TComponent> AriaLabel<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            string label) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("aria-label", label, true);
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Role<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
             Role role) where TComponent : SingleComponent

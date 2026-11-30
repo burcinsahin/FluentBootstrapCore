@@ -26,7 +26,8 @@ namespace FluentBootstrapCore.Extensions
         {
             var button = new LinkButton
             {
-                Content = content
+                Content = content,
+                Href = "#"
             };
             return new BootstrapContent<LinkButton>(builder.HtmlHelper, button);
         }
@@ -96,6 +97,12 @@ namespace FluentBootstrapCore.Extensions
             where TComponent : HtmlComponent, ICanHaveName
         {
             content.Component.Name = name;
+            return content;
+        }
+
+        public static CompositeContent<CheckButton> Id(this CompositeContent<CheckButton> content, string id)
+        {
+            content.Component.Id = id;
             return content;
         }
 
