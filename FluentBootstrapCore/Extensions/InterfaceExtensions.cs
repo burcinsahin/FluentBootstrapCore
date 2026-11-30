@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
@@ -35,6 +35,15 @@ namespace FluentBootstrapCore.Extensions
             where TComponent : SingleComponent, ICanHaveName
         {
             bootstrapContent.Component.Name = name;
+            return bootstrapContent;
+        }
+
+        public static BootstrapContent<TComponent> Selected<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            bool value = true)
+            where TComponent : SingleComponent, ICanBeSelected
+        {
+            bootstrapContent.Component.Selected = value;
             return bootstrapContent;
         }
 
@@ -91,6 +100,8 @@ namespace FluentBootstrapCore.Extensions
 
             if (badge.Content is string badgeContent && badgeContent.Equals(string.Empty))
             {
+                // The docs' dot indicator is a plain span without the "badge" class.
+                badge.RemoveCss(Css.Badge);
                 badge.UtilityOptions.Add(new BorderOptions
                 {
                     Border = Border.All,
@@ -120,7 +131,7 @@ namespace FluentBootstrapCore.Extensions
 
         public static BootstrapContent<TComponent> Href<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
-            string href = "#")
+            string? href = "#")
             where TComponent : SingleComponent, ILink
         {
             bootstrapContent.Component.Href = href;
@@ -143,14 +154,6 @@ namespace FluentBootstrapCore.Extensions
             LinkTarget target) where TComponent : SingleComponent, ILink
         {
             bootstrapContent.Component.Target = target;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> JustifyContent<TComponent>(
-            this BootstrapContent<TComponent> bootstrapContent, JustifyContent justifyContent, Breakpoint br = Breakpoint.Default)
-            where TComponent : SingleComponent, IJustifyContent
-        {
-            (bootstrapContent.Component.JustifyContent ??= []).TryAdd(br, justifyContent);
             return bootstrapContent;
         }
 

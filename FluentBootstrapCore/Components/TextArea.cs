@@ -1,11 +1,11 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class TextArea : BootstrapComponent,
         IInputComponent,
         ICanHaveMaxLength,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanHaveHeight
     {
         public object? Value { get; set; }
@@ -43,6 +43,10 @@ namespace FluentBootstrapCore.Components
                 MergeAttribute("readonly");
             if (Disabled)
                 MergeAttribute("disabled");
+
+            if (HasParent<InputGroup>())
+                AddCss(Css.FormControl);
+
             base.PreBuild();
         }
     }

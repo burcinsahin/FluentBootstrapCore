@@ -1,5 +1,6 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Options;
+using System;
 
 namespace FluentBootstrapCore.Extensions
 {
@@ -74,8 +75,6 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<TComponent> Flex<TComponent>(this BootstrapContent<TComponent> bootstrapContent, FlexDirection flexDir, Breakpoint breakpoint = Breakpoint.Default)
     where TComponent : BootstrapComponent
         {
-            bootstrapContent.Display(Enums.Display.Flex);
-
             var flexOpts = bootstrapContent.Component.GetOptions<FlexOptions>();
             flexOpts.Direction.TryAdd(breakpoint, flexDir);
             return bootstrapContent;
@@ -84,8 +83,6 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<TComponent> JustifyContent<TComponent>(this BootstrapContent<TComponent> bootstrapContent, JustifyContent justifyContent, Breakpoint breakpoint = Breakpoint.Default)
             where TComponent : BootstrapComponent
         {
-            bootstrapContent.Display(Enums.Display.Flex);
-
             var flexOpts = bootstrapContent.Component.GetOptions<FlexOptions>();
             flexOpts.JustifyContent.TryAdd(breakpoint, justifyContent);
             return bootstrapContent;
@@ -94,8 +91,6 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<TComponent> AlignItems<TComponent>(this BootstrapContent<TComponent> bootstrapContent, AlignItems alignItems, Breakpoint breakpoint = Breakpoint.Default)
             where TComponent : BootstrapComponent
         {
-            bootstrapContent.Display(Enums.Display.Flex);
-
             var flexOpts = bootstrapContent.Component.GetOptions<FlexOptions>();
             flexOpts.AlignItems.TryAdd(breakpoint, alignItems);
             return bootstrapContent;
@@ -193,6 +188,17 @@ namespace FluentBootstrapCore.Extensions
             var options = bootstrapContent.Component.GetOptions<PositionOptions>();
             options.Absolute = absolutePos;
             options.Translate = translate;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Pins the element with the <c>fixed-top</c>, <c>fixed-bottom</c>, <c>sticky-top</c> or <c>sticky-bottom</c> helper class.
+        /// </summary>
+        public static BootstrapContent<TComponent> Placement<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Placement placement)
+            where TComponent : BootstrapComponent
+        {
+            var options = bootstrapContent.Component.GetOptions<PositionOptions>();
+            options.Placement = placement;
             return bootstrapContent;
         }
 
@@ -360,6 +366,19 @@ namespace FluentBootstrapCore.Extensions
         {
             var options = bootstrapContent.Component.GetOptions<TextOptions>();
             options.TextDecoration = textDecoration;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Gives the element the look of a heading level (<c>.h1</c> to <c>.h6</c>) without changing its element,
+        /// e.g. an <c>h5</c> styled as <c>h4</c>.
+        /// </summary>
+        public static BootstrapContent<TComponent> HeadingStyle<TComponent>(this BootstrapContent<TComponent> bootstrapContent, byte level)
+            where TComponent : BootstrapComponent
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(level, (byte)1);
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(level, (byte)6);
+            bootstrapContent.Component.AddCss($"h{level}");
             return bootstrapContent;
         }
 

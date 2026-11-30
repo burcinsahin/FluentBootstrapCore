@@ -1,50 +1,10 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
-using FluentBootstrapCore.Interfaces;
-using Microsoft.AspNetCore.Mvc;
 
 namespace FluentBootstrapCore.Extensions
 {
     public static class TypographyExtensions
     {
-        #region Dropdown
-        public static BootstrapContent<DropdownMenu> DropdownMenu<TComponent>(this ComponentBuilder<TComponent> builder)
-            where TComponent : SingleComponent, ICanCreate<DropdownMenu>
-        {
-            var dropdownMenu = new DropdownMenu();
-            return new BootstrapContent<DropdownMenu>(builder.HtmlHelper, dropdownMenu);
-        }
-
-        public static BootstrapContent<DropdownItem> DropdownItem<TComponent>(this ComponentBuilder<TComponent> builder, string? text, string? href)
-            where TComponent : SingleComponent, ICanCreate<DropdownItem>
-        {
-            var dropdownItem = new DropdownItem
-            {
-                Content = text,
-                Href = href
-            };
-            return new BootstrapContent<DropdownItem>(builder.HtmlHelper, dropdownItem);
-        }
-
-        public static BootstrapContent<DropdownItem> DropdownItem<TComponent>(this ComponentBuilder<TComponent> builder, string? text, string action, string controller, object? routeValues = null)
-            where TComponent : SingleComponent, ICanCreate<DropdownItem>
-        {
-            var url = builder.HtmlHelper.GetUrlHelper().Action(action, controller, routeValues);
-            var dropdownItem = new DropdownItem
-            {
-                Content = text,
-                Href = url
-            };
-            return new BootstrapContent<DropdownItem>(builder.HtmlHelper, dropdownItem);
-        }
-
-        public static BootstrapContent<DropdownMenu> Dark(this BootstrapContent<DropdownMenu> bootstrapContent)
-        {
-            bootstrapContent.Component.AddCss(Css.DropdownMenuDark);
-            return bootstrapContent;
-        }
-        #endregion
-
         public static BootstrapContent<ListItem> ListItem<TComponent>(this ComponentBuilder<TComponent> builder, object? content = null)
             where TComponent : List
         {
@@ -61,6 +21,21 @@ namespace FluentBootstrapCore.Extensions
             content.Component.AddCss(alignment.GetCssDescription());
             return content;
         }
+
+        #region Blockquote
+        /// <summary>
+        /// Adds a footer to the blockquote, e.g. <c>Footer("Someone famous in ", cite: "Source Title")</c>.
+        /// By default the blockquote is wrapped in a figure and the footer is a figcaption after it;
+        /// with <paramref name="inside"/> the footer is rendered inside the blockquote.
+        /// </summary>
+        public static BootstrapContent<Blockquote> Footer(this BootstrapContent<Blockquote> content, object footer, string? cite = null, bool inside = false)
+        {
+            content.Component.Footer = footer;
+            content.Component.Cite = cite;
+            content.Component.FooterInside = inside;
+            return content;
+        }
+        #endregion
 
         #region Image
         public static BootstrapContent<Image> Fluid(this BootstrapContent<Image> content)

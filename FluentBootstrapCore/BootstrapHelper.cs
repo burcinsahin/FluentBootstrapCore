@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Routing;
@@ -63,24 +63,14 @@ namespace FluentBootstrapCore
             return new BootstrapContent<HtmlElement>(HtmlHelper, abbr);
         }
 
-        public BootstrapContent<HtmlElement> Blockquote(object? content = null, object? footerContent = null)
+        public BootstrapContent<Blockquote> Blockquote(object? content = null, object? footerContent = null)
         {
-            //TODO: Convert to an HtmlComponent
-            var figure = new HtmlElement("figure");
-            var blockquote = new HtmlElement("blockquote", Css.Blockquote)
+            var blockquote = new Blockquote
             {
-                Content = content
+                Content = content,
+                Footer = footerContent
             };
-            figure.AddChild(blockquote);
-            if (footerContent != null)
-            {
-                var figcaption = new HtmlElement("figcaption", Css.BlockquoteFooter)
-                {
-                    Content = footerContent
-                };
-                figure.AddChild(figcaption);
-            }
-            return new BootstrapContent<HtmlElement>(HtmlHelper, figure);
+            return new BootstrapContent<Blockquote>(HtmlHelper, blockquote);
         }
 
         public BootstrapContent<List> List(ListType listType = ListType.Unstyled)
@@ -238,6 +228,12 @@ namespace FluentBootstrapCore
             return new BootstrapContent<CardGroup>(HtmlHelper, cardGroup);
         }
 
+        public BootstrapContent<Carousel> Carousel()
+        {
+            var carousel = new Carousel();
+            return new BootstrapContent<Carousel>(HtmlHelper, carousel);
+        }
+
         public BootstrapContent<CheckBox> CheckBox()
         {
             var checkbox = new CheckBox();
@@ -251,6 +247,65 @@ namespace FluentBootstrapCore
                 Content = label
             };
             return new CompositeContent<CheckButton>(HtmlHelper, checkButton);
+        }
+
+        public BootstrapContent<CloseButton> CloseButton()
+        {
+            var closeButton = new CloseButton();
+            return new BootstrapContent<CloseButton>(HtmlHelper, closeButton);
+        }
+
+        public BootstrapContent<Collapse> Collapse()
+        {
+            var collapse = new Collapse();
+            return new BootstrapContent<Collapse>(HtmlHelper, collapse);
+        }
+
+        public BootstrapContent<Offcanvas> Offcanvas(OffcanvasPlacement placement = OffcanvasPlacement.Start, Breakpoint? responsive = null)
+        {
+            var offcanvas = new Offcanvas(placement, responsive);
+            return new BootstrapContent<Offcanvas>(HtmlHelper, offcanvas);
+        }
+
+        public BootstrapContent<Dropdown> Dropdown()
+        {
+            var dropdown = new Dropdown();
+            return new BootstrapContent<Dropdown>(HtmlHelper, dropdown);
+        }
+
+        /// <summary>
+        /// Standalone dropdown menu (e.g. to render a menu without a toggle).
+        /// </summary>
+        public BootstrapContent<DropdownMenu> DropdownMenu()
+        {
+            var dropdownMenu = new DropdownMenu();
+            return new BootstrapContent<DropdownMenu>(HtmlHelper, dropdownMenu);
+        }
+
+        public BootstrapContent<Figure> Figure()
+        {
+            var figure = new Figure();
+            return new BootstrapContent<Figure>(HtmlHelper, figure);
+        }
+
+        /// <summary>
+        /// Figure with a fluid, rounded image and an optional caption.
+        /// </summary>
+        public BootstrapContent<Figure> Figure(string src, string? alt = null, object? caption = null)
+        {
+            var figure = new Figure();
+            var image = new Image
+            {
+                Source = src,
+                Alt = alt,
+                Fluid = true
+            };
+            image.AddCss(Css.FigureImg);
+            image.GetOptions<Options.BorderOptions>().BorderRadius = BorderRadius.Rounded;
+            figure.AddChild(image);
+            if (caption != null)
+                figure.AddChild(new FigureCaption { Content = caption });
+            return new BootstrapContent<Figure>(HtmlHelper, figure);
         }
 
         public BootstrapContent<Input> Hidden(string? name = null, object? value = null)
@@ -290,6 +345,16 @@ namespace FluentBootstrapCore
         {
             var inputGroup = new InputGroup();
             return new BootstrapContent<InputGroup>(HtmlHelper, inputGroup);
+        }
+
+        public BootstrapContent<Label> Label(object? content = null, string? @for = null)
+        {
+            var label = new Label(content)
+            {
+                For = @for
+            };
+            label.AddCss(Css.FormLabel);
+            return new BootstrapContent<Label>(HtmlHelper, label);
         }
 
         public BootstrapContent<LinkButton> LinkButton(object? content, string href = "#")
@@ -333,9 +398,9 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Link>(HtmlHelper, link);
         }
 
-        public BootstrapContent<ListGroup> ListGroup()
+        public BootstrapContent<ListGroup> ListGroup(ListGroupType type = ListGroupType.Unordered)
         {
-            var listGroup = new ListGroup();
+            var listGroup = new ListGroup(type);
             return new BootstrapContent<ListGroup>(HtmlHelper, listGroup);
         }
 
@@ -372,6 +437,32 @@ namespace FluentBootstrapCore
         {
             var component = new Pagination();
             return new BootstrapContent<Pagination>(HtmlHelper, component);
+        }
+
+        /// <summary>
+        /// Creates a placeholder (<c>span.placeholder</c>). Pass a condition (e.g. <c>Model.IsBusy</c>); when false the span is still rendered but without the <c>placeholder</c> class.
+        /// </summary>
+        public BootstrapContent<Placeholder> Placeholder(bool value = true)
+        {
+            var placeholder = new Placeholder();
+            if (!value)
+                placeholder.RemoveCss(Css.Placeholder);
+            return new BootstrapContent<Placeholder>(HtmlHelper, placeholder);
+        }
+
+        public BootstrapContent<Progress> Progress()
+        {
+            var progress = new Progress();
+            return new BootstrapContent<Progress>(HtmlHelper, progress);
+        }
+
+        /// <summary>
+        /// Standalone progress bar that wraps itself in a <c>div.progress</c>. Use <see cref="Progress"/> to hold several bars.
+        /// </summary>
+        public BootstrapContent<ProgressBar> ProgressBar()
+        {
+            var progressBar = new ProgressBar();
+            return new BootstrapContent<ProgressBar>(HtmlHelper, progressBar);
         }
 
         public CompositeContent<Popover> PopoverButton(string? title, string popoverContent)
@@ -512,6 +603,32 @@ namespace FluentBootstrapCore
                 Label = label
             };
             return new BootstrapContent<FormTextArea>(helper, formTextArea);
+        }
+
+        /// <summary>
+        /// Standalone <c>valid-feedback</c> (or <c>valid-tooltip</c>) element, for controls without feedback support,
+        /// e.g. an input inside an input group. It must be rendered right after the input it belongs to.
+        /// </summary>
+        public BootstrapContent<HtmlElement> ValidFeedback(object? content = null, bool tooltip = false)
+        {
+            var feedback = new HtmlElement("div", tooltip ? Css.ValidTooltip : Css.ValidFeedback)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, feedback);
+        }
+
+        /// <summary>
+        /// Standalone <c>invalid-feedback</c> (or <c>invalid-tooltip</c>) element, for controls without feedback support,
+        /// e.g. an input inside an input group. It must be rendered right after the input it belongs to.
+        /// </summary>
+        public BootstrapContent<HtmlElement> InvalidFeedback(object? content = null, bool tooltip = false)
+        {
+            var feedback = new HtmlElement("div", tooltip ? Css.InvalidTooltip : Css.InvalidFeedback)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, feedback);
         }
         #endregion
     }

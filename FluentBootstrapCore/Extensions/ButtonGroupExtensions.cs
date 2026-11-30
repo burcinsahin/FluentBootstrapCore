@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
@@ -26,7 +26,8 @@ namespace FluentBootstrapCore.Extensions
         {
             var button = new LinkButton
             {
-                Content = content
+                Content = content,
+                Href = "#"
             };
             return new BootstrapContent<LinkButton>(builder.HtmlHelper, button);
         }
@@ -39,6 +40,24 @@ namespace FluentBootstrapCore.Extensions
             };
             button.AddCss(Css.DropdownToggle);
             button.MergeAttribute("data-bs-toggle", "dropdown");
+            button.MergeAttribute("aria-expanded", false);
+            return new BootstrapContent<Button>(builder.HtmlHelper, button);
+        }
+
+        public static BootstrapContent<Button> DropdownToggleSplit(this ComponentBuilder<ButtonGroup> builder, string? visuallyHiddenText = "Toggle Dropdown")
+        {
+            var button = new Button();
+            button.AddCss(Css.DropdownToggle, Css.DropdownToggleSplit);
+            button.MergeAttribute("data-bs-toggle", "dropdown");
+            button.MergeAttribute("aria-expanded", false);
+            if (!string.IsNullOrEmpty(visuallyHiddenText))
+            {
+                var span = new HtmlElement("span", Css.VisuallyHidden)
+                {
+                    Content = visuallyHiddenText
+                };
+                button.AddChild(span);
+            }
             return new BootstrapContent<Button>(builder.HtmlHelper, button);
         }
 
@@ -78,6 +97,12 @@ namespace FluentBootstrapCore.Extensions
             where TComponent : HtmlComponent, ICanHaveName
         {
             content.Component.Name = name;
+            return content;
+        }
+
+        public static CompositeContent<CheckButton> Id(this CompositeContent<CheckButton> content, string id)
+        {
+            content.Component.Id = id;
             return content;
         }
 

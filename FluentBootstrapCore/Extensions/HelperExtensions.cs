@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Extensions
@@ -77,9 +77,37 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
+        /// <summary>
+        /// Adds the Bootstrap <c>placeholder</c> CSS class (loading placeholders). Pass a condition (e.g. <c>Model.IsBusy</c>) to toggle it from the server.
+        /// </summary>
+        /// <remarks>
+        /// Not to be confused with <c>Placeholder(string)</c>, which sets the <c>placeholder</c> attribute (hint text) of a form control.
+        /// </remarks>
+        public static BootstrapContent<TComponent> AsPlaceholder<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent, bool value = true)
+            where TComponent : BootstrapComponent, ICanBePlaceholder
+        {
+            if (value)
+                bootstrapContent.Component.AddCss(Css.Placeholder);
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Animates the placeholders inside this element (<c>placeholder-glow</c> / <c>placeholder-wave</c>).
+        /// </summary>
+        public static BootstrapContent<TComponent> PlaceholderAnimation<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent, PlaceholderAnimation animation)
+            where TComponent : BootstrapComponent
+        {
+            bootstrapContent.Component.RemoveCss(Css.PlaceholderGlow);
+            bootstrapContent.Component.RemoveCss(Css.PlaceholderWave);
+            bootstrapContent.Component.AddCss(animation.GetCssDescription());
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Stretched<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent, bool stretched = true)
-            where TComponent : BootstrapComponent, ILink
+            where TComponent : BootstrapComponent, ICanBeStretched
         {
             if (stretched)
                 bootstrapContent.Component.AddCss(Css.StretchedLink);

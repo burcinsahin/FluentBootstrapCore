@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
@@ -15,6 +15,7 @@ namespace FluentBootstrapCore.Components
         public bool Checked { get; set; }
         public object? Content { get; set; }
         public string? Name { get; set; }
+        public string? Id { get; set; }
         public bool Disabled { get; set; }
         public ButtonOutlineState? OutlineState { get; set; }
         public ButtonState ButtonState { get; set; } = ButtonState.Primary;
@@ -30,7 +31,10 @@ namespace FluentBootstrapCore.Components
             };
 
             checkbox.AddCss(Css.BtnCheck);
-            checkbox.GenerateId();
+            if (Id != null)
+                checkbox.Id = Id;
+            else
+                checkbox.GenerateId();
 
             if (Radio)
             {

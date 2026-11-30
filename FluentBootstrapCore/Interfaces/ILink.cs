@@ -1,8 +1,8 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 
 namespace FluentBootstrapCore.Interfaces
 {
-    public interface ILink
+    public interface ILink : ICanBeStretched
     {
         string? Href { get; set; }
         LinkTarget? Target { get; set; }

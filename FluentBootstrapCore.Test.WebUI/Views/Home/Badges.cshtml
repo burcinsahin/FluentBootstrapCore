@@ -1,4 +1,4 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Headings")
     using (Html.Bootstrap().Div().Begin())
@@ -22,7 +22,7 @@
     @Html.Bootstrap().Heading2("Positioned")
     using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().Button("Inbox").WithBadge("99+").PositionBadge()
+        @Html.Bootstrap().Button("Inbox").WithBadge("99+", "unread messages").PositionBadge()
         <br />
         <br />
         @Html.Bootstrap().Button("Profile").WithBadge("", "New alerts").PositionBadge()

@@ -1,14 +1,13 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
-    public class NavbarNav : BootstrapComponent,
+    public class NavbarNav(NavbarNavType type = NavbarNavType.List)
+        : BootstrapComponent(type == NavbarNavType.List ? "ul" : "div", Css.NavbarNav),
         ICanCreate<NavbarLink>,
         ICanCreate<NavDropdown>
     {
-        public NavbarNav()
-            : base("ul", Css.NavbarNav, Css.MeAuto)
-        {
-        }
+        public NavbarNavType Type { get; } = type;
     }
 }

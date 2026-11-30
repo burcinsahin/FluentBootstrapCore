@@ -1,4 +1,4 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Example")
     @using (Html.Bootstrap().Div().Begin())
@@ -25,6 +25,26 @@
     using (Html.Bootstrap().Div().Begin())
     {
         @using (var breadcrumb = Html.Bootstrap().Breadcrumb(">").Begin())
+        {
+            @breadcrumb.BreadcrumbItem("Home").Href("#")
+            @breadcrumb.BreadcrumbItem("Library").Active()
+        }
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading3("Using embedded SVG")
+    using (Html.Bootstrap().Div().Begin())
+    {
+        @using (var breadcrumb = Html.Bootstrap().Breadcrumb().DividerSvg("<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><path d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='#6c757d'/></svg>").Begin())
+        {
+            @breadcrumb.BreadcrumbItem("Home").Href("#")
+            @breadcrumb.BreadcrumbItem("Library").Active()
+        }
+    }
+    <hr />
+    using (Html.Bootstrap().Div().Begin())
+    {
+        @using (var breadcrumb = Html.Bootstrap().Breadcrumb("").Begin())
         {
             @breadcrumb.BreadcrumbItem("Home").Href("#")
             @breadcrumb.BreadcrumbItem("Library").Active()

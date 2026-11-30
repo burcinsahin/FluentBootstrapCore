@@ -1,9 +1,9 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Basic example")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Basic example").Begin())
         {
             @buttonGroup.Button("Left")
             @buttonGroup.Button("Middle")
@@ -21,7 +21,7 @@
     @Html.Bootstrap().Heading2("Mixed styles")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Basic mixed styles example").Begin())
         {
             @buttonGroup.Button("Left").State(ButtonState.Danger)
             @buttonGroup.Button("Middle").State(ButtonState.Warning)
@@ -32,7 +32,7 @@
     @Html.Bootstrap().Heading2("Outlined styles")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Basic outlined example").Begin())
         {
             @buttonGroup.Button("Left").Outline(ButtonOutlineState.Primary)
             @buttonGroup.Button("Middle").Outline(ButtonOutlineState.Primary)
@@ -43,66 +43,50 @@
     @Html.Bootstrap().Heading2("Checkbox and radio button groups")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Basic checkbox toggle button group").Begin())
         {
-            @buttonGroup.CheckButton("Checkbox 1")
-            @buttonGroup.CheckButton("Checkbox 2")
-            @buttonGroup.CheckButton("Checkbox 3")
+            @buttonGroup.CheckButton("Checkbox 1").Outline(ButtonOutlineState.Primary).Id("btncheck1")
+            @buttonGroup.CheckButton("Checkbox 2").Outline(ButtonOutlineState.Primary).Id("btncheck2")
+            @buttonGroup.CheckButton("Checkbox 3").Outline(ButtonOutlineState.Primary).Id("btncheck3")
         }
         <br />
         <br />
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Basic radio toggle button group").Begin())
         {
-            @buttonGroup.RadioButton("Radio 1").Name("btnradio").Checked()
-            @buttonGroup.RadioButton("Radio 2").Name("btnradio")
-            @buttonGroup.RadioButton("Radio 3").Name("btnradio")
+            @buttonGroup.RadioButton("Radio 1").Outline(ButtonOutlineState.Primary).Name("btnradio").Id("btnradio1").Checked()
+            @buttonGroup.RadioButton("Radio 2").Outline(ButtonOutlineState.Primary).Name("btnradio").Id("btnradio2")
+            @buttonGroup.RadioButton("Radio 3").Outline(ButtonOutlineState.Primary).Name("btnradio").Id("btnradio3")
         }
     }
     <hr />
     @Html.Bootstrap().Heading2("Button toolbar")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonToolbar = Html.Bootstrap().ButtonToolbar().Begin())
+        @using (var buttonToolbar = Html.Bootstrap().ButtonToolbar().AriaLabel("Toolbar with button groups").Begin())
         {
-            @using (var buttonGroup = buttonToolbar.ButtonGroup().Css(Css.Me2).Begin())
+            @using (var buttonGroup = buttonToolbar.ButtonGroup().AriaLabel("First group").Margin(Margin.End, 2).Begin())
             {
                 @buttonGroup.Button("1")
                 @buttonGroup.Button("2")
                 @buttonGroup.Button("3")
                 @buttonGroup.Button("4")
             }
-            @using (var buttonGroup = buttonToolbar.ButtonGroup().Css(Css.Me2).Begin())
+            @using (var buttonGroup = buttonToolbar.ButtonGroup().AriaLabel("Second group").Margin(Margin.End, 2).Begin())
             {
                 @buttonGroup.Button("5").State(ButtonState.Secondary)
                 @buttonGroup.Button("6").State(ButtonState.Secondary)
                 @buttonGroup.Button("7").State(ButtonState.Secondary)
             }
-            @using (var buttonGroup = buttonToolbar.ButtonGroup().Begin())
+            @using (var buttonGroup = buttonToolbar.ButtonGroup().AriaLabel("Third group").Begin())
             {
                 @buttonGroup.Button("8").State(ButtonState.Info)
             }
         }
         <br />
         <br />
-        @using (var buttonToolbar = Html.Bootstrap().ButtonToolbar().Css(Css.Mb3).Begin())
+        @using (var buttonToolbar = Html.Bootstrap().ButtonToolbar().AriaLabel("Toolbar with button groups").Margin(Margin.Bottom, 3).Begin())
         {
-            @using (var buttonGroup = buttonToolbar.ButtonGroup().Css(Css.Me2).Begin())
-            {
-                @buttonGroup.Button("1").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
-                @buttonGroup.Button("2").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
-                @buttonGroup.Button("3").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
-                @buttonGroup.Button("4").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
-            }
-            @using (var inputGroup = @buttonToolbar.InputGroup().Css(Css.Me2).Begin())
-            {
-                @inputGroup.InputGroupText("@")
-                @inputGroup.Input().Css(Css.FormControl).Placeholder("Input group example")
-            }
-        }
-        <br />
-        @using (var buttonToolbar = InterfaceExtensions.JustifyContent(Html.Bootstrap().ButtonToolbar(), JustifyContent.Between).Css(Css.Mb3).Begin())
-        {
-            @using (var buttonGroup = buttonToolbar.ButtonGroup().Css(Css.Me2).Begin())
+            @using (var buttonGroup = buttonToolbar.ButtonGroup().AriaLabel("First group").Margin(Margin.End, 2).Begin())
             {
                 @buttonGroup.Button("1").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
                 @buttonGroup.Button("2").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
@@ -111,8 +95,24 @@
             }
             @using (var inputGroup = buttonToolbar.InputGroup().Begin())
             {
-                @inputGroup.InputGroupText("@")
-                @inputGroup.Input().Css(Css.FormControl).Placeholder("Input group example")
+                @inputGroup.InputGroupText("@").Id("btnGroupAddon")
+                @inputGroup.Input().Placeholder("Input group example").AriaLabel("Input group example").Attribute("aria-describedby", "btnGroupAddon")
+            }
+        }
+        <br />
+        @using (var buttonToolbar = Html.Bootstrap().ButtonToolbar().AriaLabel("Toolbar with button groups").JustifyContent(JustifyContent.Between).Begin())
+        {
+            @using (var buttonGroup = buttonToolbar.ButtonGroup().AriaLabel("First group").Begin())
+            {
+                @buttonGroup.Button("1").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
+                @buttonGroup.Button("2").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
+                @buttonGroup.Button("3").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
+                @buttonGroup.Button("4").State(ButtonState.None).Outline(ButtonOutlineState.Secondary)
+            }
+            @using (var inputGroup = buttonToolbar.InputGroup().Begin())
+            {
+                @inputGroup.InputGroupText("@").Id("btnGroupAddon2")
+                @inputGroup.Input().Placeholder("Input group example").AriaLabel("Input group example").Attribute("aria-describedby", "btnGroupAddon2")
             }
         }
     }
@@ -120,21 +120,21 @@
     @Html.Bootstrap().Heading2("Sizing")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Lg).Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Lg).AriaLabel("Large button group").Begin())
         {
             @buttonGroup.Button("Left").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
             @buttonGroup.Button("Middle").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
             @buttonGroup.Button("Right").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
         }
         <br>
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Default).Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Default).AriaLabel("Default button group").Begin())
         {
             @buttonGroup.Button("Left").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
             @buttonGroup.Button("Middle").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
             @buttonGroup.Button("Right").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
         }
         <br>
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Sm).Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Size(ButtonGroupSize.Sm).AriaLabel("Small button group").Begin())
         {
             @buttonGroup.Button("Left").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
             @buttonGroup.Button("Middle").State(ButtonState.None).Outline(ButtonOutlineState.Dark)
@@ -145,17 +145,17 @@
     @Html.Bootstrap().Heading2("Nesting")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().AriaLabel("Button group with nested dropdown").Begin())
         {
             @buttonGroup.Button("1")
             @buttonGroup.Button("2")
             @using (var buttonGroup2 = buttonGroup.ButtonGroup().Begin())
             {
-                @buttonGroup.DropdownToggle("Dropdown")
-                @using (var dropdownMenu = buttonGroup.DropdownMenu().Begin())
+                @buttonGroup2.DropdownToggle("Dropdown")
+                @using (var dropdownMenu = buttonGroup2.DropdownMenu().Begin())
                 {
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
                 }
             }
         }
@@ -164,7 +164,7 @@
     @Html.Bootstrap().Heading2("Vertical variation")
     using (Html.Bootstrap().Div().Begin())
     {
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().AriaLabel("Vertical button group").Begin())
         {
             @buttonGroup.Button("Button").State(ButtonState.Dark)
             @buttonGroup.Button("Button").State(ButtonState.Dark)
@@ -174,55 +174,55 @@
             @buttonGroup.Button("Button").State(ButtonState.Dark)
         }
         <br />
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().AriaLabel("Vertical button group").Begin())
         {
             @buttonGroup.Button("Button")
             @buttonGroup.Button("Button")
             @using (var buttonGroup2 = buttonGroup.ButtonGroup().Begin())
             {
-                @buttonGroup.DropdownToggle("Dropdown")
-                @using (var dropdownMenu = buttonGroup.DropdownMenu().Begin())
+                @buttonGroup2.DropdownToggle("Dropdown")
+                @using (var dropdownMenu = buttonGroup2.DropdownMenu().Begin())
                 {
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
                 }
             }
             @buttonGroup.Button("Button")
             @buttonGroup.Button("Button")
             @using (var buttonGroup2 = buttonGroup.ButtonGroup().Begin())
             {
-                @buttonGroup.DropdownToggle("Dropdown")
-                @using (var dropdownMenu = buttonGroup.DropdownMenu().Begin())
+                @buttonGroup2.DropdownToggle("Dropdown")
+                @using (var dropdownMenu = buttonGroup2.DropdownMenu().Begin())
                 {
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
                 }
             }
             @using (var buttonGroup2 = buttonGroup.ButtonGroup().Begin())
             {
-                @buttonGroup.DropdownToggle("Dropdown")
-                @using (var dropdownMenu = buttonGroup.DropdownMenu().Begin())
+                @buttonGroup2.DropdownToggle("Dropdown")
+                @using (var dropdownMenu = buttonGroup2.DropdownMenu().Begin())
                 {
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
                 }
             }
             @using (var buttonGroup2 = buttonGroup.ButtonGroup().Begin())
             {
-                @buttonGroup.DropdownToggle("Dropdown")
-                @using (var dropdownMenu = buttonGroup.DropdownMenu().Begin())
+                @buttonGroup2.DropdownToggle("Dropdown")
+                @using (var dropdownMenu = buttonGroup2.DropdownMenu().Begin())
                 {
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
-                    @dropdownMenu.DropdownItem("Dropdown link","#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
+                    @dropdownMenu.DropdownItem("Dropdown link", "#")
                 }
             }
         }
         <br />
-        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().Begin())
+        @using (var buttonGroup = Html.Bootstrap().ButtonGroup().Vertical().AriaLabel("Vertical radio toggle button group").Begin())
         {
-            @buttonGroup.RadioButton("Radio 1").Outline(ButtonOutlineState.Danger).Name("btnradio2").Checked()
-            @buttonGroup.RadioButton("Radio 2").Outline(ButtonOutlineState.Danger).Name("btnradio2")
-            @buttonGroup.RadioButton("Radio 3").Outline(ButtonOutlineState.Danger).Name("btnradio2")
+            @buttonGroup.RadioButton("Radio 1").Outline(ButtonOutlineState.Danger).Name("vbtn-radio").Id("vbtn-radio1").Checked()
+            @buttonGroup.RadioButton("Radio 2").Outline(ButtonOutlineState.Danger).Name("vbtn-radio").Id("vbtn-radio2")
+            @buttonGroup.RadioButton("Radio 3").Outline(ButtonOutlineState.Danger).Name("vbtn-radio").Id("vbtn-radio3")
         }
     }
 }

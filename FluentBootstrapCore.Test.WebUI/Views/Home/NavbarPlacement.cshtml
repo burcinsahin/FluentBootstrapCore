@@ -1,0 +1,33 @@
+@{
+    // Hosts one navbar of the "Placement" section of Navbars.cshtml. That page shows this one in an iframe, so that
+    // fixed and sticky navbars behave as they would on a real page without covering the rest of the examples.
+    Placement? placement = null;
+    if (Enum.TryParse<Placement>(Context.Request.Query["placement"], out var parsed))
+        placement = parsed;
+
+    var title = placement switch
+    {
+        Placement.FixedTop => "Fixed top",
+        Placement.FixedBottom => "Fixed bottom",
+        Placement.StickyTop => "Sticky top",
+        Placement.StickyBottom => "Sticky bottom",
+        _ => "Default"
+    };
+
+    var navbarContent = Html.Bootstrap().Navbar().Background(BgColor.Light);
+    if (placement.HasValue)
+        navbarContent.Placement(placement.Value);
+}
+@* A sticky-bottom navbar sticks to the bottom only when it comes after the content, the others come first. *@
+@if (placement == Placement.StickyBottom)
+{
+    @Html.Bootstrap().Element("div", "Scroll to see the navbar stick to the bottom.").Style("height", "200vh")
+}
+@using (var navbar = navbarContent.Begin())
+{
+    @navbar.Brand(title).Href()
+}
+@if (placement != Placement.StickyBottom)
+{
+    @Html.Bootstrap().Element("div", "Scroll to see the navbar behavior.").Style("height", "200vh")
+}

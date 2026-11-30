@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
@@ -47,8 +47,16 @@ namespace FluentBootstrapCore.Components
             }
             if (Disabled)
             {
-                AddCss(Css.Disabled);
-                MergeAttribute("disabled");
+                if (this is ILink)
+                {
+                    // <a> has no disabled attribute: the docs use the .disabled class plus aria-disabled.
+                    AddCss(Css.Disabled);
+                    MergeAttribute("aria-disabled", true);
+                }
+                else
+                {
+                    MergeAttribute("disabled");
+                }
             }
             base.PreBuild();
         }

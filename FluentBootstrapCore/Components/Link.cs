@@ -1,24 +1,30 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
-    public class Link : BootstrapComponent, ILink
+    public class Link : BootstrapComponent, ILink, ICanBeDropdownItem
     {
         public string? Href { get; set; }
         public string? Role { get; set; }
         public LinkTarget? Target { get; set; }
 
         public Link()
-            : base("a")
+            : this("a")
+        {
+        }
+
+        protected Link(string tag)
+            : base(tag)
         {
             Href = "#";
         }
 
         protected override void PreBuild()
         {
-            MergeAttribute("href", Href);
+            if (Href != null)
+                MergeAttribute("href", Href);
 
             if (Role != null)
                 MergeAttribute("role", Role);

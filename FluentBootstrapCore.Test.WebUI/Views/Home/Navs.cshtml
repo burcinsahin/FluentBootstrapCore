@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     nav, ul.nav{
         margin-bottom:5px!important;
     }
@@ -9,7 +9,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 <br />
 @using (var nav = Html.Bootstrap().Nav().Begin())
@@ -17,7 +17,7 @@
     @nav.Link().Content("Active").Href().Active()
     @nav.Link().Content("Link").Href()
     @nav.Link().Content("Link").Href()
-    @nav.Link().Content("Disabled").Href().Disabled()
+    @nav.Link().Content("Disabled").Href(null).Disabled()
 }
 <hr />
 @Html.Bootstrap().Heading2("Available styles")
@@ -27,7 +27,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 <br />
 @using (var nav = Html.Bootstrap().NavList().JustifyContent(JustifyContent.End).Begin())
@@ -35,7 +35,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @Html.Bootstrap().Heading3("Vertical")
 @using (var nav = Html.Bootstrap().NavList().Flex(FlexDirection.Column).Begin())
@@ -43,7 +43,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 <br />
 @using (var nav = Html.Bootstrap().Nav().Flex(FlexDirection.Column).Begin())
@@ -51,7 +51,7 @@
     @nav.Link().Content("Active").Href().Active()
     @nav.Link().Content("Link").Href()
     @nav.Link().Content("Link").Href()
-    @nav.Link().Content("Disabled").Href().Disabled()
+    @nav.Link().Content("Disabled").Href(null).Disabled()
 }
 @Html.Bootstrap().Heading3("Tabs")
 @using (var nav = Html.Bootstrap().NavList().Tabs().Begin())
@@ -59,7 +59,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @Html.Bootstrap().Heading3("Pills")
 @using (var nav = Html.Bootstrap().NavList().Pills().Begin())
@@ -67,7 +67,7 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @Html.Bootstrap().Heading3("Fill and justify")
 @using (var nav = Html.Bootstrap().NavList().Pills().Fill().Begin())
@@ -75,14 +75,14 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Much longer nav link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @using (var nav = Html.Bootstrap().Nav().Pills().Fill().Begin())
 {
     @nav.Link().Content("Active").Href().Active()
     @nav.Link().Content("Much longer nav link").Href()
     @nav.Link().Content("Link").Href()
-    @nav.Link().Content("Disabled").Href().Disabled()
+    @nav.Link().Content("Disabled").Href(null).Disabled()
 }
 <br />
 @using (var nav = Html.Bootstrap().NavList().Pills().Justified().Begin())
@@ -90,23 +90,23 @@
     @nav.ListItem().Content("Active").Href().Active()
     @nav.ListItem().Content("Much longer nav link").Href()
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @using (var nav = Html.Bootstrap().Nav().Pills().Justified().Begin())
 {
     @nav.Link().Content("Active").Href().Active()
     @nav.Link().Content("Much longer nav link").Href()
     @nav.Link().Content("Link").Href()
-    @nav.Link().Content("Disabled").Href().Disabled()
+    @nav.Link().Content("Disabled").Href(null).Disabled()
 }
 <hr />
 @Html.Bootstrap().Heading2("Working with flex utilities")
 @using (var nav = Html.Bootstrap().Nav().Pills().Flex(FlexDirection.Column).Flex(FlexDirection.Row, Breakpoint.Small).Begin())
 {
     @nav.Link().Content("Active").Href().Active().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
-    @nav.Link().Content("Much longer nav link").Href().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
+    @nav.Link().Content("Longer nav link").Href().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
     @nav.Link().Content("Link").Href().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
-    @nav.Link().Content("Disabled").Href().Disabled().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
+    @nav.Link().Content("Disabled").Href(null).Disabled().Flex(FlexAbility.Fill, Breakpoint.Small).AlignText(TextAlign.Center, Breakpoint.Small)
 }
 <hr />
 @Html.Bootstrap().Heading2("Using dropdowns")
@@ -126,7 +126,7 @@
         }
     }
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }
 @Html.Bootstrap().Heading3("Pills with dropdowns")
 @using (var nav = Html.Bootstrap().NavList().Pills().Begin())
@@ -144,5 +144,5 @@
         }
     }
     @nav.ListItem().Content("Link").Href()
-    @nav.ListItem().Content("Disabled").Href().Disabled()
+    @nav.ListItem().Content("Disabled").Disabled()
 }

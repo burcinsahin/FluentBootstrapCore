@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
@@ -19,11 +19,15 @@ namespace FluentBootstrapCore.Components
 
         protected override void PreBuild()
         {
-            if (Href != null)
+            if (Href != null || Active || Disabled)
             {
                 var link = new Link() { Content = Content, Href = Href };
                 link.AddCss(Css.NavLink);
-                if (Active) link.AddCss(Css.Active);
+                if (Active)
+                {
+                    link.AddCss(Css.Active);
+                    link.MergeAttribute("aria-current", "page");
+                }
                 if (Disabled) link.AddCss(Css.Disabled);
                 Content = link;
             }

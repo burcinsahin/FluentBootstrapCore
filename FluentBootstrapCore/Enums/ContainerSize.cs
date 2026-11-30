@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 
 namespace FluentBootstrapCore.Enums
 {
@@ -13,6 +13,16 @@ namespace FluentBootstrapCore.Enums
         [Description(Css.ContainerXl)]
         XLarge,
         [Description(Css.ContainerXxl)]
-        XXLarge
+        XXLarge,
+        /// <summary>
+        /// The regular fixed-width <c>container</c>.
+        /// </summary>
+        [Description(Css.Container)]
+        Default,
+        /// <summary>
+        /// <c>container-fluid</c>.
+        /// </summary>
+        [Description(Css.ContainerFluid)]
+        Fluid
     }
 }

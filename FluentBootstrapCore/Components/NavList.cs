@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
@@ -8,7 +8,7 @@ namespace FluentBootstrapCore.Components
         INav,
         ICanCreate<NavDropdown>
     {
-        public NavList() : base(ListType.Unstyled)
+        public NavList() : base(ListType.Unordered)
         {
         }
 
