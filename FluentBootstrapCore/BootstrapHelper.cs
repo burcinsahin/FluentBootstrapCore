@@ -522,6 +522,15 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Select>(helper, select);
         }
 
+        /// <summary>
+        /// Loading spinner (<c>div.spinner-border</c> or <c>div.spinner-grow</c>; pass <paramref name="inline"/> = <c>true</c> for a <c>span</c> inside buttons).
+        /// </summary>
+        public BootstrapContent<Spinner> Spinner(SpinnerType type = SpinnerType.Border, bool inline = false)
+        {
+            var spinner = new Spinner(inline) { Type = type };
+            return new BootstrapContent<Spinner>(HtmlHelper, spinner);
+        }
+
         public BootstrapContent<Table> Table()
         {
             var table = new Table();

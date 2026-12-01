@@ -1,0 +1,97 @@
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Spinners")
+
+    @Html.Bootstrap().Heading2("Border spinner").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Spinner()
+
+    @Html.Bootstrap().Heading3("Colors").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Spinner().Color(TextColor.Primary)
+    @Html.Bootstrap().Spinner().Color(TextColor.Secondary)
+    @Html.Bootstrap().Spinner().Color(TextColor.Success)
+    @Html.Bootstrap().Spinner().Color(TextColor.Danger)
+    @Html.Bootstrap().Spinner().Color(TextColor.Warning)
+    @Html.Bootstrap().Spinner().Color(TextColor.Info)
+    @Html.Bootstrap().Spinner().Color(TextColor.Light)
+    @Html.Bootstrap().Spinner().Color(TextColor.Dark)
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Growing spinner").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow)
+    <hr />
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Primary)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Secondary)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Success)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Danger)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Warning)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Info)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Light)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Color(TextColor.Dark)
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Alignment").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+
+    @Html.Bootstrap().Heading3("Margin").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Spinner().Margin(5)
+
+    @Html.Bootstrap().Heading3("Placement").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Heading4("Flex").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @using (Html.Bootstrap().Div().Display(Display.Flex).JustifyContent(JustifyContent.Center).Begin())
+    {
+        @Html.Bootstrap().Spinner()
+    }
+    <hr />
+    @using (Html.Bootstrap().Div().Display(Display.Flex).AlignItems(AlignItems.Center).Begin())
+    {
+        @Html.Bootstrap().Element("strong").Content("Loading...")
+        @Html.Bootstrap().Spinner().Margin(Margin.Start).AriaHidden()
+    }
+
+    @Html.Bootstrap().Heading4("Floats").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @using (Html.Bootstrap().Div().Clearfix().Begin())
+    {
+        @Html.Bootstrap().Spinner().Float(Float.End)
+    }
+
+    @Html.Bootstrap().Heading4("Text align").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @using (Html.Bootstrap().Div().AlignText(TextAlign.Center).Begin())
+    {
+        @Html.Bootstrap().Spinner()
+    }
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Size").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Spinner().Small()
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Small()
+    <hr />
+    @Html.Bootstrap().Spinner().Width(3, LengthUnit.RootElement).Height(3, LengthUnit.RootElement)
+    @Html.Bootstrap().Spinner(SpinnerType.Grow).Width(3, LengthUnit.RootElement).Height(3, LengthUnit.RootElement)
+
+    <hr />
+
+    @Html.Bootstrap().Heading2("Buttons").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Button().Disabled().Begin())
+    {
+        @Html.Bootstrap().Spinner(inline: true).Small().AriaHidden()
+        @Html.Bootstrap().Span("Loading...").VisuallyHidden()
+    }
+    @using (Html.Bootstrap().Button().Disabled().Begin())
+    {
+        @Html.Bootstrap().Spinner(inline: true).Small().AriaHidden()
+        @:Loading...
+    }
+    <hr />
+    @using (Html.Bootstrap().Button().Disabled().Begin())
+    {
+        @Html.Bootstrap().Spinner(SpinnerType.Grow, inline: true).Small().AriaHidden()
+        @Html.Bootstrap().Span("Loading...").VisuallyHidden()
+    }
+    @using (Html.Bootstrap().Button().Disabled().Begin())
+    {
+        @Html.Bootstrap().Spinner(SpinnerType.Grow, inline: true).Small().AriaHidden()
+        @:Loading...
+    }
+}
