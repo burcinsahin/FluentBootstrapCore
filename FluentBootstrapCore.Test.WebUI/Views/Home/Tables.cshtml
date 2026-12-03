@@ -1,22 +1,10 @@
-﻿@Html.Bootstrap().Heading2("Overview")
+@Html.Bootstrap().Heading2("Overview")
 @using (var table = Html.Bootstrap().Table().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -44,21 +32,9 @@
 @using (var table = Html.Bootstrap().Table().Style(TableStyle.Striped).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -69,121 +45,61 @@
 @using (var table = Html.Bootstrap().Table().Style(TableStyle.StripedColumns).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Dark).Style(TableStyle.Striped).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Dark).Style(TableStyle.StripedColumns).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Success).Style(TableStyle.Striped).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Success).Style(TableStyle.StripedColumns).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -194,71 +110,35 @@
 @using (var table = Html.Bootstrap().Table().Hover().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Dark).Hover().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
-@using (var table = Html.Bootstrap().Table().State(TableState.Dark).Style(TableStyle.Striped).Hover().Begin())
+<hr />
+@using (var table = Html.Bootstrap().Table().Style(TableStyle.Striped).Hover().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -269,46 +149,22 @@
 @using (var table = Html.Bootstrap().Table().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Active().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo").Active()
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2).Active()
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Dark).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Active().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo").Active()
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2).Active()
@@ -321,46 +177,22 @@
 @using (var table = Html.Bootstrap().Table().Style(TableStyle.Bordered).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().Style(TableStyle.Bordered).Border(borderColor: BorderColor.Primary).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -371,21 +203,22 @@
 @using (var table = Html.Bootstrap().Table().Style(TableStyle.Borderless).Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
+        @row.HeaderData("3")
+        @row.Data("Larry the Bird").ColSpan(2)
+        @row.Data("@twitter")
     }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+}
+<hr />
+@using (var table = Html.Bootstrap().Table().State(TableState.Dark).Style(TableStyle.Borderless).Begin())
+{
+    @table.Header("#", "First", "Last", "Handle")
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -397,46 +230,22 @@
 @using (var table = Html.Bootstrap().Table().Small().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
         @row.Data("@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().State(TableState.Dark).Small().Begin())
 {
     @table.Header("#", "First", "Last", "Handle")
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("1")
-        @row.Data("Mark")
-        @row.Data("Otto")
-        @row.Data("@mdo")
-    }
-    @using (var row = @table.Row().Begin())
-    {
-        @row.HeaderData("2")
-        @row.Data("Jacob")
-        @row.Data("Thornton")
-        @row.Data("@fat")
-    }
-    @using (var row = @table.Row().Begin())
+    @table.Row("1", "Mark", "Otto", "@mdo")
+    @table.Row("2", "Jacob", "Thornton", "@fat")
+    @using (var row = table.Row().Begin())
     {
         @row.HeaderData("3")
         @row.Data("Larry the Bird").ColSpan(2)
@@ -450,21 +259,9 @@
     @table.Header("#", "First", "Last", "Handle")
     @using (table.Body(true).Begin())
     {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @using (var row = table.Row().Begin())
         {
             @row.HeaderData("3")
             @row.Data("Larry the Bird").ColSpan(2)
@@ -472,10 +269,9 @@
         }
     }
 }
-<br />
 <hr />
 @Html.Bootstrap().Heading2("Vertical alignment")
-@using (var table = Html.Bootstrap().Table().MaxWidth(800).VerticalAlign(VerticalAlign.Middle).Begin())
+@using (var table = Html.Bootstrap().Table().Responsive().VerticalAlign(VerticalAlign.Middle).Begin())
 {
     @using (table.Header().Begin())
     {
@@ -486,21 +282,21 @@
     }
     @using (table.Body().Begin())
     {
-        @using (var row = @table.Row().Begin())
+        @using (var row = table.Row().Begin())
         {
             @row.Data().Content("This cell inherits <code>vertical-align: middle;</code> from the table", true)
             @row.Data().Content("This cell inherits <code>vertical-align: middle;</code> from the table", true)
             @row.Data().Content("This cell inherits <code>vertical-align: middle;</code> from the table", true)
             @row.Data().Content("This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells.")
         }
-        @using (var row = @table.Row().VerticalAlign(VerticalAlign.Bottom).Begin())
+        @using (var row = table.Row().VerticalAlign(VerticalAlign.Bottom).Begin())
         {
             @row.Data().Content("This cell inherits <code>vertical-align: bottom;</code> from the table row", true)
             @row.Data().Content("This cell inherits <code>vertical-align: bottom;</code> from the table row", true)
             @row.Data().Content("This cell inherits <code>vertical-align: bottom;</code> from the table row", true)
             @row.Data().Content("This here is some placeholder text, intended to take up quite a bit of vertical space, to demonstrate how the vertical alignment works in the preceding cells.")
         }
-        @using (var row = @table.Row().Begin())
+        @using (var row = table.Row().Begin())
         {
             @row.Data().Content("This cell inherits <code>vertical-align: middle;</code> from the table", true)
             @row.Data().Content("This cell inherits <code>vertical-align: middle;</code> from the table", true)
@@ -511,29 +307,28 @@
 }
 <hr />
 @Html.Bootstrap().Heading2("Nesting")
-@using (var table = Html.Bootstrap().Table().Begin())
+@using (var table = Html.Bootstrap().Table().Style(TableStyle.Striped).Begin())
 {
-    @table.Header("#", "First", "Last", "Handle").State(TableState.Light)
+    @table.Header("#", "First", "Last", "Handle")
     @using (table.Body().Begin())
     {
-        @table.Row().Data("1", "Mark", "Otto", "@mdo")
-        @using (var row = @table.Row().Begin())
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @using (var row = table.Row().Begin())
         {
             @using (row.Data().ColSpan(4).Begin())
             {
                 @using (var table2 = Html.Bootstrap().Table().Margin(Margin.Bottom, 0).Begin())
                 {
-                    @table2.Header().Data("Header", "Header", "Header")
-                    @table2.Row().Data("A", "First", "Last")
-                    @table2.Row().Data("B", "First", "Last")
-                    @table2.Row().Data("C", "First", "Last")
+                    @table2.Header("Header", "Header", "Header")
+                    @table2.Row("A", "First", "Last")
+                    @table2.Row("B", "First", "Last")
+                    @table2.Row("C", "First", "Last")
                 }
             }
         }
-        @table.Row().Data("3", "Larry", "the Bird", "@twitter")
+        @table.Row("3", "Larry", "the Bird", "@twitter")
     }
 }
-
 <hr />
 @Html.Bootstrap().Heading2("Anatomy")
 @Html.Bootstrap().Heading3("Table head")
@@ -542,54 +337,20 @@
     @table.Header("#", "First", "Last", "Handle").State(TableState.Light)
     @using (table.Body().Begin())
     {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("3")
-            @row.Data("Larry the Bird").ColSpan(2)
-            @row.Data("@twitter")
-        }
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @table.Row("3", "Larry", "the Bird", "@twitter")
     }
 }
-<br />
+<hr />
 @using (var table = Html.Bootstrap().Table().Begin())
 {
     @table.Header("#", "First", "Last", "Handle").State(TableState.Dark)
     @using (table.Body().Begin())
     {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("3")
-            @row.Data("Larry the Bird").ColSpan(2)
-            @row.Data("@twitter")
-        }
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @table.Row("3", "Larry", "the Bird", "@twitter")
     }
 }
 @Html.Bootstrap().Heading3("Table foot")
@@ -598,28 +359,11 @@
     @table.Header("#", "First", "Last", "Handle")
     @using (table.Body().Begin())
     {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("3")
-            @row.Data("Larry the Bird").ColSpan(2)
-            @row.Data("@twitter")
-        }
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @table.Row("3", "Larry", "the Bird", "@twitter")
     }
-    @table.Footer().Data("Footer", "Footer", "Footer", "Footer")
+    @table.Footer("Footer", "Footer", "Footer", "Footer")
 }
 @Html.Bootstrap().Heading3("Captions")
 @using (var table = Html.Bootstrap().Table().Small().Caption("List of users").Begin())
@@ -627,49 +371,9 @@
     @table.Header("#", "First", "Last", "Handle")
     @using (table.Body().Begin())
     {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("3")
-            @row.Data("Larry the Bird").ColSpan(2)
-            @row.Data("@twitter")
-        }
-    }
-}
-<br />
-@using (var table = Html.Bootstrap().Table().Small().Caption("List of users", true).Begin())
-{
-    @table.Header("#", "First", "Last", "Handle")
-    @using (table.Body().Begin())
-    {
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("1")
-            @row.Data("Mark")
-            @row.Data("Otto")
-            @row.Data("@mdo")
-        }
-        @using (var row = @table.Row().Begin())
-        {
-            @row.HeaderData("2")
-            @row.Data("Jacob")
-            @row.Data("Thornton")
-            @row.Data("@fat")
-        }
-        @using (var row = @table.Row().Begin())
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @using (var row = table.Row().Begin())
         {
             @row.HeaderData("3")
             @row.Data("Larry the Bird").ColSpan(2)
@@ -678,7 +382,19 @@
     }
 }
 <hr />
+@using (var table = Html.Bootstrap().Table().Caption("List of users", true).Begin())
+{
+    @table.Header("#", "First", "Last", "Handle")
+    @using (table.Body().Begin())
+    {
+        @table.Row("1", "Mark", "Otto", "@mdo")
+        @table.Row("2", "Jacob", "Thornton", "@fat")
+        @table.Row("3", "Larry", "the Bird", "@twitter")
+    }
+}
+<hr />
 @Html.Bootstrap().Heading2("Responsive tables")
+@Html.Bootstrap().Heading3("Always responsive")
 @using (var table = Html.Bootstrap().Table().Responsive().Begin())
 {
     @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
@@ -686,44 +402,51 @@
     @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
     @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
 }
-<br />
-@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Small).Begin())
+@Html.Bootstrap().Heading3("Breakpoint specific")
+@using (var table = Html.Bootstrap().Table().Responsive().Begin())
 {
-    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
-    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-}
-<br />
-@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Medium).Begin())
-{
-    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
-    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-}
-<br />
-@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Large).Begin())
-{
-    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
-    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-}
-<br />
-@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.XLarge).Begin())
-{
-    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
-    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-}
-<br />
-@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.XXLarge).Begin())
-{
-    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
-    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
-    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
 }
 <hr />
+@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Small).Begin())
+{
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
+<hr />
+@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Medium).Begin())
+{
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
+<hr />
+@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.Large).Begin())
+{
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
+<hr />
+@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.XLarge).Begin())
+{
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
+<hr />
+@using (var table = Html.Bootstrap().Table().Responsive(Breakpoint.XXLarge).Begin())
+{
+    @table.Header("#", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading", "Heading")
+    @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+    @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
