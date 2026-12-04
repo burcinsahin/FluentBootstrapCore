@@ -141,7 +141,7 @@ namespace FluentBootstrapCore.Test.Rendering
         public async Task Nesting_Should_MatchBootstrapDocs()
         {
             var actual = await GetSectionsAsync("Nesting", level: 2);
-            var expected = HtmlAssert.ParseFragments($"""
+            var expected = HtmlAssert.ParseFragments("""
                 <div>
                   <div class="container text-center">
                     <div class="row">

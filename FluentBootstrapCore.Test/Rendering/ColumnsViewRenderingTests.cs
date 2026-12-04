@@ -30,6 +30,8 @@ namespace FluentBootstrapCore.Test.Rendering
 
         public TestContext TestContext { get; set; } = null!;
 
+        private static readonly string[] sourceArray = ["start", "center", "end", "around", "between", "evenly"];
+
         [ClassInitialize]
         public static void ClassInitialize(TestContext _)
         {
@@ -71,8 +73,7 @@ namespace FluentBootstrapCore.Test.Rendering
         public async Task HorizontalAlignment_Should_MatchBootstrapDocs()
         {
             var actual = await GetSectionsAsync("Horizontal alignment", level: 3);
-            var rows = new[] { "start", "center", "end", "around", "between", "evenly" }
-                .Select(justify => Row($"row justify-content-{justify}", Col("col-4", _two), Col("col-4", _two)))
+            var rows = sourceArray.Select(justify => Row($"row justify-content-{justify}", Col("col-4", _two), Col("col-4", _two)))
                 .ToArray();
             var expected = HtmlAssert.ParseFragments(TextCenter(rows));
 

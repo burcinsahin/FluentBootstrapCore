@@ -20,6 +20,10 @@ namespace FluentBootstrapCore.Test.Rendering
 
         public TestContext TestContext { get; set; } = null!;
 
+        private static readonly string[] sourceArray0 = ["table-responsive", "table-responsive-sm", "table-responsive-md", "table-responsive-lg", "table-responsive-xl", "table-responsive-xxl"];
+        private static readonly string[] sourceArray = ["primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
+        private static readonly string[] first = ["#"];
+
         [ClassInitialize]
         public static void ClassInitialize(TestContext _)
         {
@@ -70,7 +74,7 @@ namespace FluentBootstrapCore.Test.Rendering
 
         private static string Responsive(string wrapperClass, int headingCount)
         {
-            var headers = new[] { "#" }.Concat(Enumerable.Repeat("Heading", headingCount)).ToArray();
+            var headers = first.Concat(Enumerable.Repeat("Heading", headingCount)).ToArray();
             string Row(int number) => $"<tr><th scope=\"row\">{number}</th>{string.Concat(Enumerable.Repeat("<td>Cell</td>", headingCount))}</tr>";
             return $"""
                 <div class="{wrapperClass}">
@@ -95,8 +99,7 @@ namespace FluentBootstrapCore.Test.Rendering
         public async Task Variants_Should_MatchBootstrapDocs()
         {
             var actual = await GetSectionsAsync("Variants", level: 2);
-            var rows = string.Concat(new[] { "primary", "secondary", "success", "danger", "warning", "info", "light", "dark" }
-                .Select(state => $"<tr class=\"table-{state}\"><th scope=\"row\">{char.ToUpperInvariant(state[0])}{state[1..]}</th><td>Cell</td><td>Cell</td></tr>"));
+            var rows = string.Concat(sourceArray.Select(state => $"<tr class=\"table-{state}\"><th scope=\"row\">{char.ToUpperInvariant(state[0])}{state[1..]}</th><td>Cell</td><td>Cell</td></tr>"));
             var expected = HtmlAssert.ParseFragments($"""
                 <table class="table">
                   <thead>{HeadRow("Class", "Heading", "Heading")}</thead>
@@ -295,8 +298,8 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Table foot", level: 3);
             var expected = HtmlAssert.ParseFragments(Tbl(
-                colspanRow: false,
-                tfoot: "<tr><th scope=\"row\">Footer</th><td>Footer</td><td>Footer</td><td>Footer</td></tr>"));
+                tfoot: "<tr><th scope=\"row\">Footer</th><td>Footer</td><td>Footer</td><td>Footer</td></tr>",
+                colspanRow: false));
 
             UnwrapTables(actual).ShouldBeHtmlEquivalentTo(expected);
         }
@@ -327,8 +330,7 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Breakpoint specific", level: 3);
             var expected = HtmlAssert.ParseFragments(string.Join("\n",
-                new[] { "table-responsive", "table-responsive-sm", "table-responsive-md", "table-responsive-lg", "table-responsive-xl", "table-responsive-xxl" }
-                    .Select(wrapper => Responsive(wrapper, 8))));
+sourceArray0.Select(wrapper => Responsive(wrapper, 8))));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -349,7 +351,7 @@ namespace FluentBootstrapCore.Test.Rendering
                 wrapper.Remove();
             }
 
-            return elements.Select(e => IsWrapper(e) ? e.Children[0] : e).ToList();
+            return [.. elements.Select(e => IsWrapper(e) ? e.Children[0] : e)];
         }
 
         private async Task<List<IElement>> GetSectionsAsync(string heading, int level)
