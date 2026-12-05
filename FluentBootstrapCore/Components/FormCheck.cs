@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
@@ -53,6 +53,9 @@ namespace FluentBootstrapCore.Components
             AddChild(hidden, ChildLocation.Footer);
 
             base.PreBuild();
+
+            // FormControl adds form-label to every label; a check label only has form-check-label
+            _label.RemoveCss(Css.FormLabel);
         }
     }
 }

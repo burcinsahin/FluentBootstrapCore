@@ -43,7 +43,7 @@ namespace FluentBootstrapCore.Components
             if (Disabled)
                 MergeAttribute("disabled");
             if (Required)
-                MergeAttribute("required", true);
+                MergeAttribute("required");
             if (Invalid)
                 AddCss(Css.IsInvalid);
             if (Valid)

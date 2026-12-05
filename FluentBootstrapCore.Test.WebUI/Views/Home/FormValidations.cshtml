@@ -118,7 +118,7 @@
     }
     @using (Html.Bootstrap().Column().Columnize(3, Breakpoint.Medium).Begin())
     {
-        @Html.Bootstrap().FormSelect("State").Id("validationServer04").Options(states).Required().Valid().ValidFeedback("Looks good!")
+        @Html.Bootstrap().FormSelect("State").Id("validationServer04").Options(states).Required().Invalid().InvalidFeedback("Please select a valid state.")
     }
     @using (Html.Bootstrap().Column().Columnize(3, Breakpoint.Medium).Begin())
     {
@@ -138,7 +138,7 @@
 @using (Html.Bootstrap().Form().WasValidated().Begin())
 {
     @Html.Bootstrap().FormCheck("Check this checkbox").Id("validationFormCheck1").Required().InvalidFeedback("Example invalid feedback text").Margin(Margin.Bottom, 3)
-    @Html.Bootstrap().FormRadio("Toggle this radio").Id("validationFormCheck2").Name("radio-stacked").Required().Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().FormRadio("Toggle this radio").Id("validationFormCheck2").Name("radio-stacked").Required()
     @Html.Bootstrap().FormRadio("Or toggle this other radio").Id("validationFormCheck3").Name("radio-stacked").Required().InvalidFeedback("More example invalid feedback text").Margin(Margin.Bottom, 3)
     @using (Html.Bootstrap().Div().Margin(Margin.Bottom, 3).Begin())
     {

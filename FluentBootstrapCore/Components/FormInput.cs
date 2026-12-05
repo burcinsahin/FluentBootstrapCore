@@ -25,7 +25,6 @@ namespace FluentBootstrapCore.Components
         internal override Input Input => _input;
 
         public FormInput(FormInputType inputType = FormInputType.Text, string? label = null)
-            : base()
         {
             _input = new Input();
             _labelFirst = true;
@@ -78,6 +77,8 @@ namespace FluentBootstrapCore.Components
                 {
                     Content = FormText
                 };
+                div.GenerateId();
+                _input.MergeAttribute("aria-describedby", div.Id);
                 AddChild(div);
             }
         }

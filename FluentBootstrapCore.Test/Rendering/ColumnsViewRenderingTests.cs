@@ -58,7 +58,7 @@ namespace FluentBootstrapCore.Test.Rendering
         public async Task VerticalAlignment_Should_MatchBootstrapDocs()
         {
             var actual = await GetSectionsAsync("Vertical alignment", level: 3);
-            string ThreeColumns(string rowClass) => Row(rowClass, Col("col", _three), Col("col", _three), Col("col", _three));
+            static string ThreeColumns(string rowClass) => Row(rowClass, Col("col", _three), Col("col", _three), Col("col", _three));
             var expected = HtmlAssert.ParseFragments($"""
                 {Container("container vertical-example text-center",
                     ThreeColumns("row align-items-start"), ThreeColumns("row align-items-center"), ThreeColumns("row align-items-end"))}

@@ -24,11 +24,11 @@
     {
         @using (row.Column().Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("First name").Attribute("aria-label", "First name")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("First name").Attribute("aria-label", "First name")
         }
         @using (row.Column().Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("Last name").Attribute("aria-label", "Last name")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("Last name").Attribute("aria-label", "Last name")
         }
     }
     <hr />
@@ -37,11 +37,11 @@
     {
         @using (row.Column().Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("First name").Attribute("aria-label", "First name")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("First name").Attribute("aria-label", "First name")
         }
         @using (row.Column().Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("Last name").Attribute("aria-label", "Last name")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("Last name").Attribute("aria-label", "Last name")
         }
     }
     <br />
@@ -113,7 +113,7 @@
         @Html.Bootstrap().Label("Email", "colFormLabelSm").ColumnLabel(FormControlSize.Sm).Columnize(2, Breakpoint.Small)
         @using (row.Column().Columnize(10, Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Type(FormInputType.Email).Css(Css.FormControl).Size(FormControlSize.Sm).Id("colFormLabelSm").Placeholder("col-form-label-sm")
+            @Html.Bootstrap().Input().Type(FormInputType.Email).AsFormControl().Size(FormControlSize.Sm).Id("colFormLabelSm").Placeholder("col-form-label-sm")
         }
     }
     @using (var row = Html.Bootstrap().Row().Margin(Margin.Bottom, 3).Begin())
@@ -121,7 +121,7 @@
         @Html.Bootstrap().Label("Email", "colFormLabel").ColumnLabel().Columnize(2, Breakpoint.Small)
         @using (row.Column().Columnize(10, Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Type(FormInputType.Email).Css(Css.FormControl).Id("colFormLabel").Placeholder("col-form-label")
+            @Html.Bootstrap().Input().Type(FormInputType.Email).AsFormControl().Id("colFormLabel").Placeholder("col-form-label")
         }
     }
     @using (var row = Html.Bootstrap().Row().Begin())
@@ -129,7 +129,7 @@
         @Html.Bootstrap().Label("Email", "colFormLabelLg").ColumnLabel(FormControlSize.Lg).Columnize(2, Breakpoint.Small)
         @using (row.Column().Columnize(10, Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Type(FormInputType.Email).Css(Css.FormControl).Size(FormControlSize.Lg).Id("colFormLabelLg").Placeholder("col-form-label-lg")
+            @Html.Bootstrap().Input().Type(FormInputType.Email).AsFormControl().Size(FormControlSize.Lg).Id("colFormLabelLg").Placeholder("col-form-label-lg")
         }
     }
     <hr />
@@ -138,15 +138,15 @@
     {
         @using (row.Column().Columnize(7, Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("City").Attribute("aria-label", "City")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("City").Attribute("aria-label", "City")
         }
         @using (row.Column().Columnize(breakpoint: Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("State").Attribute("aria-label", "State")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("State").Attribute("aria-label", "State")
         }
         @using (row.Column().Columnize(breakpoint: Breakpoint.Small).Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Placeholder("Zip").Attribute("aria-label", "Zip")
+            @Html.Bootstrap().Input().AsFormControl().Placeholder("Zip").Attribute("aria-label", "Zip")
         }
     }
     <hr />
