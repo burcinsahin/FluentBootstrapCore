@@ -48,6 +48,10 @@ namespace FluentBootstrapCore.Components
             }
 
             base.PreBuild();
+
+            // Floating labels have no form-label class (FormControl adds it to every label)
+            if (FloatingLabel != null)
+                _label.ClearCss();
         }
     }
 }

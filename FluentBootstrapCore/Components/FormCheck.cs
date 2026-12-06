@@ -26,7 +26,7 @@ namespace FluentBootstrapCore.Components
         protected override void PreBuild()
         {
             AddCss(Css.FormCheck);
-            Value = true;
+            Value ??= true;
 
             if (Inline)
                 AddCss(Css.FormCheckInline);

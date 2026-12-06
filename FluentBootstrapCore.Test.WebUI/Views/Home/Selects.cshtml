@@ -1,11 +1,11 @@
-﻿@{
+@{
     var list = new SelectList(new Dictionary<int, string>()
             {
                 { 0, "Open this select menu"},
                 { 1, "One"},
                 { 2, "Two"},
                 { 3, "Three"}
-            }, "Key", "Value");
+            }, "Key", "Value", 0);
 }
 
 @using (Html.Bootstrap().Container().Begin())
@@ -13,23 +13,23 @@
     @Html.Bootstrap().Heading2("Default")
     @using (Html.Bootstrap().Form().Begin())
     {
-        @Html.Bootstrap().Select("", list)
+        @Html.Bootstrap().Select("", list).Attribute("aria-label", "Default select example")
     }
     @Html.Bootstrap().Heading2("Sizing")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().Select("", list).Size(FormSelectSize.Lg)
+        @Html.Bootstrap().Select("", list).Size(FormSelectSize.Lg).Margin(Margin.Bottom, 3).Attribute("aria-label", ".form-select-lg example")
         <br />
-        @Html.Bootstrap().Select("", list).Size(FormSelectSize.Sm)
+        @Html.Bootstrap().Select("", list).Size(FormSelectSize.Sm).Attribute("aria-label", ".form-select-sm example")
         <br />
-        @Html.Bootstrap().Select("", list).Multiple()
+        @Html.Bootstrap().Select("", list).Multiple().Attribute("aria-label", "multiple select example")
         <br />
-        @Html.Bootstrap().Select("", list).Attribute("size", 3)
+        @Html.Bootstrap().Select("", list).Attribute("size", 3).Attribute("aria-label", "size 3 select example")
         <br />
     }
     @Html.Bootstrap().Heading2("Disabled")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().Select("", list).Disabled()
+        @Html.Bootstrap().Select("", list).Disabled().Attribute("aria-label", "Disabled select example")
     }
 }

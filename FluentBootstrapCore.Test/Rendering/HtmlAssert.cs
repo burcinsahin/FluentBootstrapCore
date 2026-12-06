@@ -45,12 +45,13 @@ namespace FluentBootstrapCore.Test.Rendering
         /// <summary>
         /// Returns the elements that follow the heading with the given text, up to the next heading.
         /// <c>hr</c> and <c>br</c> separators between the examples are skipped.
-        /// Pass <paramref name="level"/> (1-6) when the same heading text is used at different levels.
+        /// Pass <paramref name="level"/> (1-6) when the same heading text is used at different levels,
+        /// and <paramref name="occurrence"/> (0-based) when the same heading text is used more than once.
         /// </summary>
-        public static List<IElement> GetElementsAfterHeading(IDocument document, string heading, int? level = null)
+        public static List<IElement> GetElementsAfterHeading(IDocument document, string heading, int? level = null, int occurrence = 0)
         {
             var selector = level.HasValue ? $"h{level.Value}" : "h1,h2,h3,h4,h5,h6";
-            var start = document.QuerySelectorAll(selector).FirstOrDefault(h => h.TextContent.Trim() == heading);
+            var start = document.QuerySelectorAll(selector).Where(h => h.TextContent.Trim() == heading).Skip(occurrence).FirstOrDefault();
             start.Should().NotBeNull($"the page must contain the heading '{heading}'");
 
             var result = new List<IElement>();

@@ -36,7 +36,7 @@ namespace FluentBootstrapCore.Components
 
         protected override void PreBuild()
         {
-            if (Name != null)
+            if (!string.IsNullOrEmpty(Name))
                 MergeAttribute("name", Name);
             if (Multiple)
                 MergeAttribute("multiple");

@@ -1,4 +1,4 @@
-﻿@{
+@{
     var genderOpts = (SelectList)ViewBag.GenderOptions;
 }
 
@@ -26,7 +26,7 @@
     @Html.Bootstrap().Heading2("Radios")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormRadio("Default Radio").Name("flexRadioDefault")
+        @Html.Bootstrap().FormRadio("Default radio").Name("flexRadioDefault")
         @Html.Bootstrap().FormRadio("Default checked radio").Name("flexRadioDefault").Checked()
     }
     @Html.Bootstrap().Heading3("Disabled")
@@ -90,7 +90,7 @@
     {
         @Html.Bootstrap().CheckButton("Single toggle")
         @Html.Bootstrap().CheckButton("Checked").Checked()
-        @Html.Bootstrap().CheckButton("Single toggle").Disabled()
+        @Html.Bootstrap().CheckButton("Disabled").Disabled()
     }
     @Html.Bootstrap().Heading2("Radio toggle buttons")
     @using (Html.Bootstrap().Div().Begin())
