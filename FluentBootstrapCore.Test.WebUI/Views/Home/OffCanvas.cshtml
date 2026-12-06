@@ -1,0 +1,175 @@
+<style>
+    #offcanvas, #offcanvasDark {
+        position: static;
+        display: block;
+        height: 200px;
+        visibility: visible;
+        transform: translate(0);
+    }
+</style>
+
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Offcanvas")
+    <!-- ========================================== -->
+    <!-- Examples: Offcanvas components            -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Examples").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Heading3("Offcanvas components").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Show().Id("offcanvas").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas")
+        using (offcanvas.OffcanvasBody().Begin())
+        {
+            @:Content for the offcanvas goes here. You can place just about any Bootstrap component or custom elements here.
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Live demo                                 -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading3("Live demo").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().LinkButton("Link with href").Offcanvas("offcanvasExample")
+    @Html.Bootstrap().Button("Button with data-bs-target").Offcanvas("offcanvasExample")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Id("offcanvasExample").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Div().Content("Some text as placeholder. In real life you can have the elements you have chosen. Like, text, images, lists, etc.")
+            @using (var dropdown = Html.Bootstrap().Dropdown().Margin(Margin.Top, 3).Begin())
+            {
+                @dropdown.Button("Dropdown button").State(ButtonState.Secondary).DropdownToggle()
+                @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                {
+                    @dropdownMenu.DropdownItem("Action", "#")
+                    @dropdownMenu.DropdownItem("Another action", "#")
+                    @dropdownMenu.DropdownItem("Something else here", "#")
+                }
+            }
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Body scrolling                            -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading3("Body scrolling").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Button("Enable body scrolling").Offcanvas("offcanvasScrolling")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Scroll().Backdrop(OffcanvasBackdrop.Hidden).Id("offcanvasScrolling").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas with body scrolling")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Paragraph("Try scrolling the rest of the page to see this option in action.")
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Body scrolling and backdrop               -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading3("Body scrolling and backdrop").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Button("Enable both scrolling & backdrop").Offcanvas("offcanvasWithBothOptions")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Scroll().Id("offcanvasWithBothOptions").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Backdrop with scrolling")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Paragraph("Try scrolling the rest of the page to see this option in action.")
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Static backdrop                           -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading3("Static backdrop").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Button("Toggle static offcanvas").Offcanvas("staticBackdrop")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Backdrop(OffcanvasBackdrop.Static).Id("staticBackdrop").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Div().Content("I will not close if you click outside of me.")
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Dark offcanvas                            -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Dark offcanvas").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var offcanvas = Html.Bootstrap().Offcanvas().Show().Dark().Id("offcanvasDark").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas").White()
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Paragraph("Place offcanvas content here.")
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Responsive                                -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Responsive").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Button("Toggle offcanvas").Display(Display.None, Breakpoint.Large).Offcanvas("offcanvasResponsive")
+    @Html.Bootstrap().Alert("Resize your browser to show the responsive offcanvas toggle.").State(AlertState.Info).Display(Display.None).Display(Display.Block, Breakpoint.Large)
+    @using (var offcanvas = Html.Bootstrap().Offcanvas(OffcanvasPlacement.End).Responsive(Breakpoint.Large).Id("offcanvasResponsive").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Responsive offcanvas").DismissTarget("offcanvasResponsive")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @Html.Bootstrap().Paragraph().Margin(Margin.Bottom, 0).Content("This is content within an <code>.offcanvas-lg</code>.", isHtml: true)
+        }
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Placement                                 -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Placement").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+
+    @Html.Bootstrap().Button("Toggle top offcanvas").Offcanvas("offcanvasTop")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas(OffcanvasPlacement.Top).Id("offcanvasTop").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas top")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @:...
+        }
+    }
+
+    <hr class="my-4" />
+
+    @Html.Bootstrap().Button("Toggle right offcanvas").Offcanvas("offcanvasRight")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas(OffcanvasPlacement.End).Id("offcanvasRight").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas right")
+        @using (offcanvas.OffcanvasBody().Begin())
+        {
+            @:...
+        }
+    }
+
+    <hr class="my-4" />
+
+    @Html.Bootstrap().Button("Toggle bottom offcanvas").Offcanvas("offcanvasBottom")
+    @using (var offcanvas = Html.Bootstrap().Offcanvas(OffcanvasPlacement.Bottom).Id("offcanvasBottom").Begin())
+    {
+        @offcanvas.OffcanvasHeader("Offcanvas bottom")
+        @using (offcanvas.OffcanvasBody().Css(Css.Small).Begin())
+        {
+            @:...
+        }
+    }
+}

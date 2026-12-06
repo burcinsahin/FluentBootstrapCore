@@ -1,12 +1,13 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class TextArea : BootstrapComponent,
         IInputComponent,
         ICanHaveMaxLength,
-        IPlaceholder,
-        ICanHaveHeight
+        ICanHavePlaceholder,
+        ICanHaveHeight,
+        ICanBeFormControl
     {
         public object? Value { get; set; }
         public string? Name { get; set; }
@@ -18,6 +19,7 @@ namespace FluentBootstrapCore.Components
         public bool AutoFocus { get; set; }
         public bool Readonly { get; set; }
         public short Height { get; set; }
+        public bool IsFormControl { get; set; }
 
         public TextArea() : base("textarea")
         {
@@ -30,9 +32,9 @@ namespace FluentBootstrapCore.Components
             if (Height > 0)
                 MergeStyle("height", $"{Height}px");
             if (Required)
-                MergeAttribute("required", true);
+                MergeAttribute("required");
             if (AutoFocus)
-                MergeAttribute("autofocus", true);
+                MergeAttribute("autofocus");
             if (MaxLength > 0)
                 MergeAttribute("maxlength", MaxLength);
             if (Placeholder != null)
@@ -43,6 +45,10 @@ namespace FluentBootstrapCore.Components
                 MergeAttribute("readonly");
             if (Disabled)
                 MergeAttribute("disabled");
+
+            if (IsFormControl || HasParent<InputGroup>())
+                AddCss(Css.FormControl);
+
             base.PreBuild();
         }
     }

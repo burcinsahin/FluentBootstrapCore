@@ -1,8 +1,7 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace FluentBootstrapCore.Options
 {
@@ -11,10 +10,10 @@ namespace FluentBootstrapCore.Options
         protected List<string> _cssList;
         protected Dictionary<string, object> _styles;
 
-        public UtilityOptions()
+        protected UtilityOptions()
         {
-            _cssList = new List<string>();
-            _styles = new Dictionary<string, object>();
+            _cssList = [];
+            _styles = [];
         }
 
         public virtual IEnumerable<string> GetCssList()
@@ -40,7 +39,7 @@ namespace FluentBootstrapCore.Options
 
         protected void AddCssFor<T>(EnumList<T> list) where T : struct, Enum
         {
-            if (list.Any())
+            if (list.Count != 0)
                 _cssList.AddRange(list.GetCssDescriptions());
         }
     }

@@ -1,86 +1,57 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Example")
-    @using (Html.Bootstrap().Div().Css(Css.BgSecondary, Css.P5).Begin())
+    @using (var acc = Html.Bootstrap().Accordion().Begin())
     {
-        @using (var acc = Html.Bootstrap().Accordion().Begin())
+        @using (acc.AccordionItem("Accordion Item #1").Show().Begin())
         {
-            @using (acc.AccordionItem("Accordion Item #1").Show().Begin())
-            {
-                <p>
-                    <strong>This is the first item's accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #2").Begin())
-            {
-                <p>
-                    <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #3").Begin())
-            {
-                <p>
-                    <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
+            <strong>This is the first item's accordion body.</strong> <text>It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #2").Begin())
+        {
+            <strong>This is the second item's accordion body.</strong> <text>It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #3").Begin())
+        {
+            <strong>This is the third item's accordion body.</strong> <text>It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
         }
     }
 
     <hr />
 
-    @Html.Bootstrap().Heading2("Flush")
-    using (Html.Bootstrap().Div().Css(Css.BgSecondary, Css.P5).Begin())
+    @Html.Bootstrap().Heading3("Flush")
+    @using (var acc = Html.Bootstrap().Accordion().Flush().Begin())
     {
-        @using (var acc = Html.Bootstrap().Accordion().Flush().Begin())
+        @using (acc.AccordionItem("Accordion Item #1").Begin())
         {
-            @using (acc.AccordionItem("Accordion Item #1").Show().Begin())
-            {
-                <p>
-                    <strong>This is the first item's accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #2").Begin())
-            {
-                <p>
-                    <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #3").Begin())
-            {
-                <p>
-                    <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
+            <text>Placeholder content for this accordion, which is intended to demonstrate the</text> <code>.accordion-flush</code> <text>class. This is the first item's accordion body.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #2").Begin())
+        {
+            <text>Placeholder content for this accordion, which is intended to demonstrate the</text> <code>.accordion-flush</code> <text>class. This is the second item's accordion body. Let's imagine this being filled with some actual content.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #3").Begin())
+        {
+            <text>Placeholder content for this accordion, which is intended to demonstrate the</text> <code>.accordion-flush</code> <text>class. This is the third item's accordion body. Nothing more exciting happening here in terms of content, but just filling up the space to make it look, at least at first glance, a bit more representative of how this would look in a real-world application.</text>
         }
     }
 
     <hr />
 
-    @Html.Bootstrap().Heading2("Always open")
-    using (Html.Bootstrap().Div().Css(Css.BgSecondary, Css.P5).Begin())
+    @Html.Bootstrap().Heading3("Always open")
+    @using (var acc = Html.Bootstrap().Accordion().AlwaysOpen().Begin())
     {
-        @using (var acc = Html.Bootstrap().Accordion().AlwaysOpen().Begin())
+        @using (acc.AccordionItem("Accordion Item #1").Show().Begin())
         {
-            @using (acc.AccordionItem("Accordion Item #1").Show().Begin())
-            {
-                <p>
-                    <strong>This is the first item's accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #2").Begin())
-            {
-                <p>
-                    <strong>This is the second item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
-            @using (acc.AccordionItem("Accordion Item #3").Begin())
-            {
-                <p>
-                    <strong>This is the third item's accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element.These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables.It's also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
-                </p>
-            }
+            <strong>This is the first item's accordion body.</strong> <text>It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #2").Begin())
+        {
+            <strong>This is the second item's accordion body.</strong> <text>It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
+        }
+        @using (acc.AccordionItem("Accordion Item #3").Begin())
+        {
+            <strong>This is the third item's accordion body.</strong> <text>It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the</text> <code>.accordion-body</code><text>, though the transition does limit overflow.</text>
         }
     }
-
-    <hr />
 }

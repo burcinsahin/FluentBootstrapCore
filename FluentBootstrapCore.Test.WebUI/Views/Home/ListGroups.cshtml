@@ -1,0 +1,210 @@
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("List group")
+
+    @Html.Bootstrap().Heading2("Basic example").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @lg.ListGroupItem().Content("An item")
+        @lg.ListGroupItem().Content("A second item")
+        @lg.ListGroupItem().Content("A third item")
+        @lg.ListGroupItem().Content("A fourth item")
+        @lg.ListGroupItem().Content("And a fifth one")
+    }
+
+    @Html.Bootstrap().Heading2("Active items").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @lg.ListGroupItem().Content("An active item").Active()
+        @lg.ListGroupItem().Content("A second item")
+        @lg.ListGroupItem().Content("A third item")
+        @lg.ListGroupItem().Content("A fourth item")
+        @lg.ListGroupItem().Content("And a fifth one")
+    }
+
+    @Html.Bootstrap().Heading2("Disabled items").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @lg.ListGroupItem().Content("A disabled item").Disabled()
+        @lg.ListGroupItem().Content("A second item")
+        @lg.ListGroupItem().Content("A third item")
+        @lg.ListGroupItem().Content("A fourth item")
+        @lg.ListGroupItem().Content("And a fifth one")
+    }
+
+    @Html.Bootstrap().Heading2("Links and buttons").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Actionable).Begin())
+    {
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("The current link item").Active()
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("A second link item")
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("A third link item")
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("A fourth link item")
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("A disabled link item").Disabled()
+    }
+
+    <hr />
+
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Actionable).Begin())
+    {
+        @lg.ListGroupItem(ListGroupItemType.Button).Content("The current button").Active()
+        @lg.ListGroupItem(ListGroupItemType.Button).Content("A second button item")
+        @lg.ListGroupItem(ListGroupItemType.Button).Content("A third button item")
+        @lg.ListGroupItem(ListGroupItemType.Button).Content("A fourth button item")
+        @lg.ListGroupItem(ListGroupItemType.Button).Content("A disabled button item").Disabled()
+    }
+
+    @Html.Bootstrap().Heading2("Flush").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup().Flush().Begin())
+    {
+        @lg.ListGroupItem().Content("An item")
+        @lg.ListGroupItem().Content("A second item")
+        @lg.ListGroupItem().Content("A third item")
+        @lg.ListGroupItem().Content("A fourth item")
+        @lg.ListGroupItem().Content("And a fifth one")
+    }
+
+    @Html.Bootstrap().Heading2("Numbered").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Numbered).Begin())
+    {
+        @lg.ListGroupItem().Content("A list item")
+        @lg.ListGroupItem().Content("A list item")
+        @lg.ListGroupItem().Content("A list item")
+    }
+
+    <hr />
+
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Numbered).Begin())
+    {
+        @for (var i = 0; i < 3; i++)
+        {
+            @using (lg.ListGroupItem().Display(Display.Flex).JustifyContent(JustifyContent.Between).AlignItems(AlignItems.Start).Begin())
+            {
+                @using (Html.Bootstrap().Div().Margin(Margin.Start, 2).Margin(Margin.End).Begin())
+                {
+                    @Html.Bootstrap().Div().Content("Subheading").FontWeight(FontWeight.Bold)
+                    @:Content for list item
+                }
+                @Html.Bootstrap().Badge("14").Background(BgColor.Primary).RoundedPill()
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Horizontal").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @foreach (var breakpoint in Enum.GetValues<Breakpoint>())
+    {
+        @if (breakpoint != Breakpoint.Default)
+        {
+            <hr />
+        }
+
+        @using (var lg = Html.Bootstrap().ListGroup().Horizontal(breakpoint).Begin())
+        {
+            @lg.ListGroupItem().Content("An item")
+            @lg.ListGroupItem().Content("A second item")
+            @lg.ListGroupItem().Content("A third item")
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Contextual classes").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @lg.ListGroupItem().Content("A simple default list group item")
+        @foreach (var state in Enum.GetValues<ListGroupItemState>())
+        {
+            @lg.ListGroupItem().Content("A simple " + state.ToString().ToLowerInvariant() + " list group item").State(state)
+        }
+    }
+
+    <hr />
+
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Actionable).Begin())
+    {
+        @lg.ListGroupItem(ListGroupItemType.Link).Content("A simple default list group item")
+        @foreach (var state in Enum.GetValues<ListGroupItemState>())
+        {
+            @lg.ListGroupItem(ListGroupItemType.Link).Content("A simple " + state.ToString().ToLowerInvariant() + " list group item").State(state)
+        }
+    }
+
+    @Html.Bootstrap().Heading2("With badges").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    var badgeItems = new[] { ("A list item", "14"), ("A second list item", "2"), ("A third list item", "1") };
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @foreach (var (text, count) in badgeItems)
+        {
+            @using (lg.ListGroupItem().Display(Display.Flex).JustifyContent(JustifyContent.Between).AlignItems(AlignItems.Center).Begin())
+            {
+                @:@text
+                @Html.Bootstrap().Badge(count).Background(BgColor.Primary).RoundedPill()
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Custom content").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var lg = Html.Bootstrap().ListGroup(ListGroupType.Actionable).Begin())
+    {
+        @for (var i = 0; i < 3; i++)
+        {
+            var first = i == 0;
+            @using (lg.ListGroupItem(ListGroupItemType.Link).Active(first).Begin())
+            {
+                @using (Html.Bootstrap().Div().Display(Display.Flex).Width(Width._100).JustifyContent(JustifyContent.Between).Begin())
+                {
+                    @Html.Bootstrap().Heading5("List group item heading").Margin(Margin.Bottom, 1)
+                    @(first
+                        ? Html.Bootstrap().Element("small", "3 days ago")
+                        : Html.Bootstrap().Element("small", "3 days ago").Color(TextColor.Muted))
+                }
+                @Html.Bootstrap().Paragraph("Some placeholder content in a paragraph.").Margin(Margin.Bottom, 1)
+                @(first
+                    ? Html.Bootstrap().Element("small", "And some small print.")
+                    : Html.Bootstrap().Element("small", "And some muted small print.").Color(TextColor.Muted))
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Checkboxes and radios").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    var ordinals = new[] { ("first", "First"), ("second", "Second"), ("third", "Third") };
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @foreach (var (ordinal, title) in ordinals)
+        {
+            var id = ordinal + "Checkbox";
+            @using (lg.ListGroupItem().Begin())
+            {
+                @Html.Bootstrap().CheckBox().FormCheck().Margin(Margin.End, 1).Id(id)
+                @Html.Bootstrap().Label(title + " checkbox", id).CheckLabel()
+            }
+        }
+    }
+
+    <hr />
+
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @foreach (var (ordinal, title) in ordinals)
+        {
+            var id = ordinal + "Radio";
+            @using (lg.ListGroupItem().Begin())
+            {
+                @Html.Bootstrap().Radio().FormCheck().Margin(Margin.End, 1).Attribute("name", "listGroupRadio").Id(id).Checked(ordinal == "first")
+                @Html.Bootstrap().Label(title + " radio", id).CheckLabel()
+            }
+        }
+    }
+
+    <hr />
+
+    @using (var lg = Html.Bootstrap().ListGroup().Begin())
+    {
+        @foreach (var (ordinal, title) in ordinals)
+        {
+            var id = ordinal + "CheckboxStretched";
+            @using (lg.ListGroupItem().Begin())
+            {
+                @Html.Bootstrap().CheckBox().FormCheck().Margin(Margin.End, 1).Id(id)
+                @Html.Bootstrap().Label(title + " checkbox", id).CheckLabel().Stretched()
+            }
+        }
+    }
+}

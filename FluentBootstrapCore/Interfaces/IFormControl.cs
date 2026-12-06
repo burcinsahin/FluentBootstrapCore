@@ -9,8 +9,6 @@ namespace FluentBootstrapCore.Interfaces
         ICanHaveValue,
         ICanBeRequired,
         ICanBeDisabled,
-        ICanBeInvalid
-    {
-        FormControlSize Size { get; set; }
-    }
+        ICanBeInvalid,
+        ISizable<FormControlSize>;
 }

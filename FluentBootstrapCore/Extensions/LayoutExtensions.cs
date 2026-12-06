@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
@@ -7,6 +7,9 @@ namespace FluentBootstrapCore.Extensions
     public static class LayoutExtensions
     {
         #region Container
+        // TODO: ContainerSize now has Default (container) and Fluid (container-fluid) members, so Fluid() below
+        // duplicates Responsive(ContainerSize.Fluid). Consider removing Fluid() (and possibly the Form ContainerFluid() extension)
+        // and keeping a single way of choosing the container type.
         public static BootstrapContent<Container> Fluid(this BootstrapContent<Container> bootstrapContent)
         {
             bootstrapContent.Component.RemoveCss(Css.Container);
@@ -24,6 +27,15 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<Container> TextCenter(this BootstrapContent<Container> bootstrapContent)
         {
             bootstrapContent.Component.TextCentered = true;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Uses the form itself as the fluid container (<c>form.container-fluid</c>), e.g. for navbars that are mostly a form.
+        /// </summary>
+        public static BootstrapContent<Form> ContainerFluid(this BootstrapContent<Form> bootstrapContent)
+        {
+            bootstrapContent.Component.AddCss(Css.ContainerFluid);
             return bootstrapContent;
         }
         #endregion
@@ -67,27 +79,14 @@ namespace FluentBootstrapCore.Extensions
 
         private static BootstrapContent<GridRow> RowColumns(this BootstrapContent<GridRow> bootstrapContent, RowColumn columnCount, Breakpoint breakpoint = Breakpoint.Default)
         {
-            if (bootstrapContent.Component.RowColumns == null)
-                bootstrapContent.Component.RowColumns = new EnumList<RowColumn>();
-
-            bootstrapContent.Component.RowColumns.TryAdd(breakpoint, columnCount);
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> AlignItems<TComponent>(this BootstrapContent<TComponent> bootstrapContent, AlignItems alignItem, Breakpoint br = Breakpoint.Default)
-            where TComponent : SingleComponent, IAlignItem
-        {
-            if (bootstrapContent.Component.AlignItem == null)
-                bootstrapContent.Component.AlignItem = new EnumList<AlignItems>();
-
-            bootstrapContent.Component.AlignItem.TryAdd(br, alignItem);
+            (bootstrapContent.Component.RowColumns ??= []).TryAdd(breakpoint, columnCount);
             return bootstrapContent;
         }
 
         public static BootstrapContent<TComponent> Offset<TComponent>(this BootstrapContent<TComponent> bootstrapContent, byte offset, Breakpoint breakpoint = Breakpoint.Default)
             where TComponent : SingleComponent, IOffsetable
         {
-            if (offset < 0) offset = 0;
+            if (offset <= 0) offset = 0;
             if (offset > 11) offset = 11;
             var offsetCss = $"offset{breakpoint.GetHyphenatedDescription()}-{offset}";
             bootstrapContent.Component.AddCss(offsetCss);
@@ -113,7 +112,7 @@ namespace FluentBootstrapCore.Extensions
                 return bootstrapContent;
             }
 
-            value = value.Value.Limit((byte)0, (byte)10);
+            value = value.Value.Limit((byte)0, (byte)12);
             if (value == 0)
             {
                 bootstrapContent.Component.AddCss($"col{breakpoint.GetHyphenatedDescription()}-auto");

@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Routing;
@@ -6,16 +6,9 @@ using System.Collections.Generic;
 
 namespace FluentBootstrapCore
 {
-    public class BootstrapHelper<TModel> : IBootstrapHelper
+    public class BootstrapHelper<TModel>(IHtmlHelper<TModel> helper) : IBootstrapHelper
     {
-        private readonly IHtmlHelper<TModel> _htmlHelper;
-
-        public IHtmlHelper HtmlHelper => _htmlHelper;
-
-        public BootstrapHelper(IHtmlHelper<TModel> helper)
-        {
-            _htmlHelper = helper;
-        }
+        public IHtmlHelper HtmlHelper => helper;
 
         #region Content
         #region Typography
@@ -70,30 +63,41 @@ namespace FluentBootstrapCore
             return new BootstrapContent<HtmlElement>(HtmlHelper, abbr);
         }
 
-        public BootstrapContent<HtmlElement> Blockquote(object? content = null, object? footerContent = null)
+        public BootstrapContent<Blockquote> Blockquote(object? content = null, object? footerContent = null)
         {
-            //TODO: Convert to an HtmlComponent
-            var figure = new HtmlElement("figure");
-            var blockquote = new HtmlElement("blockquote", Css.Blockquote)
+            var blockquote = new Blockquote
             {
-                Content = content
+                Content = content,
+                Footer = footerContent
             };
-            figure.AddChild(blockquote);
-            if (footerContent != null)
-            {
-                var figcaption = new HtmlElement("figcaption", Css.BlockquoteFooter)
-                {
-                    Content = footerContent
-                };
-                figure.AddChild(figcaption);
-            }
-            return new BootstrapContent<HtmlElement>(HtmlHelper, figure);
+            return new BootstrapContent<Blockquote>(HtmlHelper, blockquote);
         }
 
         public BootstrapContent<List> List(ListType listType = ListType.Unstyled)
         {
             var list = new List(listType);
             return new BootstrapContent<List>(HtmlHelper, list);
+        }
+
+        /// <summary>
+        /// Description list laid out with the grid (<c>dl.row</c>); its <c>dt</c>/<c>dd</c> children get column classes.
+        /// </summary>
+        public BootstrapContent<DescriptionList> DescriptionList()
+        {
+            var descriptionList = new DescriptionList();
+            return new BootstrapContent<DescriptionList>(HtmlHelper, descriptionList);
+        }
+
+        /// <summary>
+        /// Attribution of a blockquote (<c>figcaption.blockquote-footer</c>) for use inside a <c>figure</c> next to the blockquote.
+        /// </summary>
+        public BootstrapContent<HtmlElement> BlockquoteFooter(object? content = null)
+        {
+            var footer = new HtmlElement("figcaption", Css.BlockquoteFooter)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, footer);
         }
         #endregion
 
@@ -102,7 +106,7 @@ namespace FluentBootstrapCore
             var image = new Image();
             image.MergeAttribute("src", src);
             image.MergeAttribute("alt", alt);
-            return new BootstrapContent<Image>(_htmlHelper, image);
+            return new BootstrapContent<Image>(helper, image);
         }
         #endregion
 
@@ -130,13 +134,13 @@ namespace FluentBootstrapCore
             {
                 Content = content
             };
-            return new BootstrapContent<HtmlElement>(_htmlHelper, element);
+            return new BootstrapContent<HtmlElement>(helper, element);
         }
 
         public BootstrapContent<HtmlElement> Paragraph(object? content = null)
         {
             var p = new HtmlElement("p") { Content = content };
-            return new BootstrapContent<HtmlElement>(_htmlHelper, p);
+            return new BootstrapContent<HtmlElement>(helper, p);
         }
 
         public BootstrapContent<HtmlElement> Div()
@@ -208,19 +212,19 @@ namespace FluentBootstrapCore
         public BootstrapContent<Button> Button(object? content = null)
         {
             var button = new Button() { Content = content };
-            return new BootstrapContent<Button>(_htmlHelper, button);
+            return new BootstrapContent<Button>(helper, button);
         }
 
         public BootstrapContent<ButtonGroup> ButtonGroup()
         {
             var buttonGroup = new ButtonGroup();
-            return new BootstrapContent<ButtonGroup>(_htmlHelper, buttonGroup);
+            return new BootstrapContent<ButtonGroup>(helper, buttonGroup);
         }
 
         public BootstrapContent<ButtonToolbar> ButtonToolbar()
         {
             var buttonToolbar = new ButtonToolbar();
-            return new BootstrapContent<ButtonToolbar>(_htmlHelper, buttonToolbar);
+            return new BootstrapContent<ButtonToolbar>(helper, buttonToolbar);
         }
 
         /// <summary>
@@ -245,6 +249,12 @@ namespace FluentBootstrapCore
             return new BootstrapContent<CardGroup>(HtmlHelper, cardGroup);
         }
 
+        public BootstrapContent<Carousel> Carousel()
+        {
+            var carousel = new Carousel();
+            return new BootstrapContent<Carousel>(HtmlHelper, carousel);
+        }
+
         public BootstrapContent<CheckBox> CheckBox()
         {
             var checkbox = new CheckBox();
@@ -260,6 +270,65 @@ namespace FluentBootstrapCore
             return new CompositeContent<CheckButton>(HtmlHelper, checkButton);
         }
 
+        public BootstrapContent<CloseButton> CloseButton()
+        {
+            var closeButton = new CloseButton();
+            return new BootstrapContent<CloseButton>(HtmlHelper, closeButton);
+        }
+
+        public BootstrapContent<Collapse> Collapse()
+        {
+            var collapse = new Collapse();
+            return new BootstrapContent<Collapse>(HtmlHelper, collapse);
+        }
+
+        public BootstrapContent<Offcanvas> Offcanvas(OffcanvasPlacement placement = OffcanvasPlacement.Start, Breakpoint? responsive = null)
+        {
+            var offcanvas = new Offcanvas(placement, responsive);
+            return new BootstrapContent<Offcanvas>(HtmlHelper, offcanvas);
+        }
+
+        public BootstrapContent<Dropdown> Dropdown()
+        {
+            var dropdown = new Dropdown();
+            return new BootstrapContent<Dropdown>(HtmlHelper, dropdown);
+        }
+
+        /// <summary>
+        /// Standalone dropdown menu (e.g. to render a menu without a toggle).
+        /// </summary>
+        public BootstrapContent<DropdownMenu> DropdownMenu()
+        {
+            var dropdownMenu = new DropdownMenu();
+            return new BootstrapContent<DropdownMenu>(HtmlHelper, dropdownMenu);
+        }
+
+        public BootstrapContent<Figure> Figure()
+        {
+            var figure = new Figure();
+            return new BootstrapContent<Figure>(HtmlHelper, figure);
+        }
+
+        /// <summary>
+        /// Figure with a fluid, rounded image and an optional caption.
+        /// </summary>
+        public BootstrapContent<Figure> Figure(string src, string? alt = null, object? caption = null)
+        {
+            var figure = new Figure();
+            var image = new Image
+            {
+                Source = src,
+                Alt = alt,
+                Fluid = true
+            };
+            image.AddCss(Css.FigureImg);
+            image.GetOptions<Options.BorderOptions>().BorderRadius = BorderRadius.Rounded;
+            figure.AddChild(image);
+            if (caption != null)
+                figure.AddChild(new FigureCaption { Content = caption });
+            return new BootstrapContent<Figure>(HtmlHelper, figure);
+        }
+
         public BootstrapContent<Input> Hidden(string? name = null, object? value = null)
         {
             var input = new Input
@@ -269,7 +338,7 @@ namespace FluentBootstrapCore
                 Value = value
             };
 
-            return new BootstrapContent<Input>(_htmlHelper, input);
+            return new BootstrapContent<Input>(helper, input);
         }
 
         public BootstrapContent<Icon> Icon(IconType iconType, object? content = null)
@@ -297,6 +366,16 @@ namespace FluentBootstrapCore
         {
             var inputGroup = new InputGroup();
             return new BootstrapContent<InputGroup>(HtmlHelper, inputGroup);
+        }
+
+        public BootstrapContent<Label> Label(object? content = null, string? @for = null)
+        {
+            var label = new Label(content)
+            {
+                For = @for
+            };
+            label.AddCss(Css.FormLabel);
+            return new BootstrapContent<Label>(HtmlHelper, label);
         }
 
         public BootstrapContent<LinkButton> LinkButton(object? content, string href = "#")
@@ -340,9 +419,9 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Link>(HtmlHelper, link);
         }
 
-        public BootstrapContent<ListGroup> ListGroup()
+        public BootstrapContent<ListGroup> ListGroup(ListGroupType type = ListGroupType.Unordered)
         {
-            var listGroup = new ListGroup();
+            var listGroup = new ListGroup(type);
             return new BootstrapContent<ListGroup>(HtmlHelper, listGroup);
         }
 
@@ -372,13 +451,39 @@ namespace FluentBootstrapCore
         public BootstrapContent<Navbar> Navbar()
         {
             var navbar = new Navbar();
-            return new BootstrapContent<Navbar>(_htmlHelper, navbar);
+            return new BootstrapContent<Navbar>(helper, navbar);
         }
 
         public BootstrapContent<Pagination> Pagination()
         {
             var component = new Pagination();
             return new BootstrapContent<Pagination>(HtmlHelper, component);
+        }
+
+        /// <summary>
+        /// Creates a placeholder (<c>span.placeholder</c>). Pass a condition (e.g. <c>Model.IsBusy</c>); when false the span is still rendered but without the <c>placeholder</c> class.
+        /// </summary>
+        public BootstrapContent<Placeholder> Placeholder(bool value = true)
+        {
+            var placeholder = new Placeholder();
+            if (!value)
+                placeholder.RemoveCss(Css.Placeholder);
+            return new BootstrapContent<Placeholder>(HtmlHelper, placeholder);
+        }
+
+        public BootstrapContent<Progress> Progress()
+        {
+            var progress = new Progress();
+            return new BootstrapContent<Progress>(HtmlHelper, progress);
+        }
+
+        /// <summary>
+        /// Standalone progress bar that wraps itself in a <c>div.progress</c>. Use <see cref="Progress"/> to hold several bars.
+        /// </summary>
+        public BootstrapContent<ProgressBar> ProgressBar()
+        {
+            var progressBar = new ProgressBar();
+            return new BootstrapContent<ProgressBar>(HtmlHelper, progressBar);
         }
 
         public CompositeContent<Popover> PopoverButton(string? title, string popoverContent)
@@ -435,7 +540,16 @@ namespace FluentBootstrapCore
                 Name = name,
                 SelectList = selectList
             };
-            return new BootstrapContent<Select>(_htmlHelper, select);
+            return new BootstrapContent<Select>(helper, select);
+        }
+
+        /// <summary>
+        /// Loading spinner (<c>div.spinner-border</c> or <c>div.spinner-grow</c>; pass <paramref name="inline"/> = <c>true</c> for a <c>span</c> inside buttons).
+        /// </summary>
+        public BootstrapContent<Spinner> Spinner(SpinnerType type = SpinnerType.Border, bool inline = false)
+        {
+            var spinner = new Spinner(inline) { Type = type };
+            return new BootstrapContent<Spinner>(HtmlHelper, spinner);
         }
 
         public BootstrapContent<Table> Table()
@@ -449,7 +563,7 @@ namespace FluentBootstrapCore
         public BootstrapContent<Form> Form()
         {
             var form = new Form();
-            return new BootstrapContent<Form>(_htmlHelper, form);
+            return new BootstrapContent<Form>(helper, form);
         }
 
         public BootstrapContent<Form, TModel> Form(string action, string controller, FormMethod method = FormMethod.Post, object? routeValues = null)
@@ -464,7 +578,7 @@ namespace FluentBootstrapCore
                 Action = url,
                 Method = method.ToString()
             };
-            return new BootstrapContent<Form, TModel>(_htmlHelper, form);
+            return new BootstrapContent<Form, TModel>(helper, form);
         }
 
         public BootstrapContent<FormCheck> FormCheck(string? label = null)
@@ -473,7 +587,7 @@ namespace FluentBootstrapCore
             {
                 Label = label
             };
-            return new BootstrapContent<FormCheck>(_htmlHelper, formCheck);
+            return new BootstrapContent<FormCheck>(helper, formCheck);
         }
 
         public BootstrapContent<FormInput> FormInput(string? label = null)
@@ -482,13 +596,13 @@ namespace FluentBootstrapCore
             {
                 Label = label
             };
-            return new BootstrapContent<FormInput>(_htmlHelper, formInput);
+            return new BootstrapContent<FormInput>(helper, formInput);
         }
 
         public BootstrapContent<FormRadio> FormRadio(string? label = null)
         {
             var radio = new FormRadio(label);
-            return new BootstrapContent<FormRadio>(_htmlHelper, radio);
+            return new BootstrapContent<FormRadio>(helper, radio);
         }
 
         public BootstrapContent<FormRange> FormRange(string? label = null, int min = 0, int max = 0, double step = 0)
@@ -500,7 +614,7 @@ namespace FluentBootstrapCore
                 Max = max,
                 Step = step
             };
-            return new BootstrapContent<FormRange>(_htmlHelper, range);
+            return new BootstrapContent<FormRange>(helper, range);
         }
 
         public BootstrapContent<FormSelect> FormSelect(string? label = null)
@@ -509,7 +623,7 @@ namespace FluentBootstrapCore
             {
                 Label = label
             };
-            return new BootstrapContent<FormSelect>(_htmlHelper, select);
+            return new BootstrapContent<FormSelect>(helper, select);
         }
 
         public BootstrapContent<FormTextArea> FormTextArea(string? label = null)
@@ -518,7 +632,33 @@ namespace FluentBootstrapCore
             {
                 Label = label
             };
-            return new BootstrapContent<FormTextArea>(_htmlHelper, formTextArea);
+            return new BootstrapContent<FormTextArea>(helper, formTextArea);
+        }
+
+        /// <summary>
+        /// Standalone <c>valid-feedback</c> (or <c>valid-tooltip</c>) element, for controls without feedback support,
+        /// e.g. an input inside an input group. It must be rendered right after the input it belongs to.
+        /// </summary>
+        public BootstrapContent<HtmlElement> ValidFeedback(object? content = null, bool tooltip = false)
+        {
+            var feedback = new HtmlElement("div", tooltip ? Css.ValidTooltip : Css.ValidFeedback)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, feedback);
+        }
+
+        /// <summary>
+        /// Standalone <c>invalid-feedback</c> (or <c>invalid-tooltip</c>) element, for controls without feedback support,
+        /// e.g. an input inside an input group. It must be rendered right after the input it belongs to.
+        /// </summary>
+        public BootstrapContent<HtmlElement> InvalidFeedback(object? content = null, bool tooltip = false)
+        {
+            var feedback = new HtmlElement("div", tooltip ? Css.InvalidTooltip : Css.InvalidFeedback)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, feedback);
         }
         #endregion
     }

@@ -1,34 +1,106 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
-    @Html.Bootstrap().Heading1("Pagination-Example-1")
-    @Html.Bootstrap().Pagination().JustifyContent(JustifyContent.Center).AddPageItem("#","1").AddPageItem("#","2").AddPageItem("#","3")
-    <hr />
+    @Html.Bootstrap().Heading1("Pagination")
 
-    @Html.Bootstrap().Heading1("Pagination-Example-2")
-    @using (var pagination = Html.Bootstrap().Pagination().JustifyContent(JustifyContent.Start).Begin())
+    <!-- ========================================== -->
+    <!-- Overview                                  -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Overview").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var pagination = Html.Bootstrap().Pagination().Attribute("aria-label", "Page navigation example").Begin())
     {
+        @pagination.PageItem("Previous")
+        @pagination.PageItem("1")
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
+        @pagination.PageItem("Next")
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Working with icons                        -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Working with icons").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var pagination = Html.Bootstrap().Pagination().Attribute("aria-label", "Page navigation example").Begin())
+    {
+        @pagination.PageItem(Html.Bootstrap().Span().Attribute("aria-hidden", true).Content("&laquo;", true)).AriaLabel("Previous")
+        @pagination.PageItem("1")
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
+        @pagination.PageItem(Html.Bootstrap().Span().Attribute("aria-hidden", true).Content("&raquo;", true)).AriaLabel("Next")
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Disabled and active states                -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Disabled and active states").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var pagination = Html.Bootstrap().Pagination().Attribute("aria-label", "...").Begin())
+    {
+        @pagination.PageItem("Previous").Disabled()
         @pagination.PageItem("1")
         @pagination.PageItem("2").Active()
-        @pagination.PageItem("3").Disabled()
-        @pagination.PageItem("4")
+        @pagination.PageItem("3")
+        @pagination.PageItem("Next")
     }
-    <hr />
-    @Html.Bootstrap().Heading1("Pagination-Example-3")
-    @using (var pagination = Html.Bootstrap().Pagination().Size(ComponentSize.Large).JustifyContent(JustifyContent.End).Begin())
+
+    <hr class="my-4" />
+
+    @using (var pagination = Html.Bootstrap().Pagination().Attribute("aria-label", "...").Begin())
     {
+        @pagination.PageItem("Previous").Disabled().AsSpan()
         @pagination.PageItem("1")
-        @pagination.PageItem("2").Active()
-        @pagination.PageItem("3").Disabled()
-        @pagination.PageItem("4")
+        @pagination.PageItem("2").Active().AsSpan()
+        @pagination.PageItem("3")
+        @pagination.PageItem("Next")
     }
-    <hr />
-    @Html.Bootstrap().Heading1("Pagination-Example-4")
-    @using (var pagination = Html.Bootstrap().Pagination().Size(ComponentSize.Small).JustifyContent(JustifyContent.End).Begin())
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Sizing                                    -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Sizing").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var pagination = Html.Bootstrap().Pagination().Size(PaginationSize.Large).Attribute("aria-label", "...").Begin())
     {
-        @pagination.PageItem("1")
-        @pagination.PageItem("2").Active()
-        @pagination.PageItem("3").Disabled()
-        @pagination.PageItem("4")
+        @pagination.PageItem("1").Active().AsSpan()
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
     }
-    <hr />
+
+    <hr class="my-4" />
+
+    @using (var pagination = Html.Bootstrap().Pagination().Size(PaginationSize.Small).Attribute("aria-label", "...").Begin())
+    {
+        @pagination.PageItem("1").Active().AsSpan()
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
+    }
+
+    <hr class="my-4" />
+
+    <!-- ========================================== -->
+    <!-- Alignment                                 -->
+    <!-- ========================================== -->
+    @Html.Bootstrap().Heading2("Alignment").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var pagination = Html.Bootstrap().Pagination().JustifyContent(JustifyContent.Center).Attribute("aria-label", "Page navigation example").Begin())
+    {
+        @pagination.PageItem("Previous").Disabled()
+        @pagination.PageItem("1")
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
+        @pagination.PageItem("Next")
+    }
+
+    <hr class="my-4" />
+
+    @using (var pagination = Html.Bootstrap().Pagination().JustifyContent(JustifyContent.End).Attribute("aria-label", "Page navigation example").Begin())
+    {
+        @pagination.PageItem("Previous").Disabled()
+        @pagination.PageItem("1")
+        @pagination.PageItem("2")
+        @pagination.PageItem("3")
+        @pagination.PageItem("Next")
+    }
 }

@@ -1,0 +1,81 @@
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Placeholders")
+
+    @Html.Bootstrap().Heading2("Example").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Div().Display(Display.Flex).JustifyContent(JustifyContent.Around).Begin())
+    {
+        @using (var card = Html.Bootstrap().Card().Width(18, LengthUnit.RootElement).Begin())
+        {
+            @card.Image("https://picsum.photos/286/180", "...", CardImage.Top)
+            @using (card.Body().Begin())
+            {
+                @card.Title("Card title")
+                @card.Text("Some quick example text to build on the card title and make up the bulk of the card's content.")
+                @Html.Bootstrap().LinkButton("Go somewhere")
+            }
+        }
+        @using (var card = Html.Bootstrap().Card().Width(18, LengthUnit.RootElement).Attribute("aria-hidden", "true").Begin())
+        {
+            @card.Image("https://picsum.photos/286/180", "...", CardImage.Top)
+            @using (card.Body().Begin())
+            {
+                @using (card.Title().PlaceholderAnimation(PlaceholderAnimation.Glow).Begin())
+                {
+                    @Html.Bootstrap().Placeholder().Columnize(6)
+                }
+                @using (card.Text().PlaceholderAnimation(PlaceholderAnimation.Glow).Begin())
+                {
+                    @Html.Bootstrap().Placeholder().Columnize(7)
+                    @Html.Bootstrap().Placeholder().Columnize(4)
+                    @Html.Bootstrap().Placeholder().Columnize(4)
+                    @Html.Bootstrap().Placeholder().Columnize(6)
+                    @Html.Bootstrap().Placeholder().Columnize(8)
+                }
+                @Html.Bootstrap().LinkButton(null).AsPlaceholder().Disabled().TabIndex().Columnize(6)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("How it works").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Paragraph().Attribute("aria-hidden", "true").Begin())
+    {
+        @Html.Bootstrap().Placeholder().Columnize(6)
+    }
+    <hr />
+    @Html.Bootstrap().LinkButton(null).AsPlaceholder().Disabled().TabIndex().Columnize(4).Attribute("aria-hidden", "true")
+
+    @Html.Bootstrap().Heading2("Width").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Placeholder().Columnize(6)
+    @Html.Bootstrap().Placeholder().Width(Width._75)
+    @Html.Bootstrap().Placeholder().Style("width", "25%")
+
+    @Html.Bootstrap().Heading2("Color").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Placeholder().Columnize(12)
+
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Primary)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Secondary)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Success)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Danger)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Warning)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Info)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Light)
+    @Html.Bootstrap().Placeholder().Columnize(12).Background(BgColor.Dark)
+
+    @Html.Bootstrap().Heading2("Sizing").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Placeholder().Columnize(12).Size(PlaceholderSize.Large)
+    @Html.Bootstrap().Placeholder().Columnize(12)
+    @Html.Bootstrap().Placeholder().Columnize(12).Size(PlaceholderSize.Small)
+    @Html.Bootstrap().Placeholder().Columnize(12).Size(PlaceholderSize.ExtraSmall)
+
+    @Html.Bootstrap().Heading2("Animation").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Paragraph().PlaceholderAnimation(PlaceholderAnimation.Glow).Begin())
+    {
+        @Html.Bootstrap().Placeholder().Columnize(12)
+    }
+    <hr />
+    @using (Html.Bootstrap().Paragraph().PlaceholderAnimation(PlaceholderAnimation.Wave).Begin())
+    {
+        @Html.Bootstrap().Placeholder().Columnize(12)
+    }
+}

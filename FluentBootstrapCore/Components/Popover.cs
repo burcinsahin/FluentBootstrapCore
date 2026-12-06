@@ -1,11 +1,11 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
 
 namespace FluentBootstrapCore.Components
 {
-    public class Popover : HtmlComponent, IPopover
+    public class Popover(bool isLink = false) : HtmlComponent, IPopover
     {
         public object? Content { get; set; }
         public string? CustomClass { get; set; }
@@ -18,19 +18,11 @@ namespace FluentBootstrapCore.Components
         public bool Dismissable { get; set; }
         public ButtonSize? Size { get; set; }
 
-
-        private readonly bool _isLink;
-
-        public Popover(bool isLink = false)
-        {
-            _isLink = isLink;
-        }
-
         public override string ToHtml()
         {
             ButtonComponent popover;
 
-            if (_isLink)
+            if (isLink)
                 popover = new LinkButton();
             else
                 popover = new Button();
@@ -65,9 +57,15 @@ namespace FluentBootstrapCore.Components
                 return span.ToHtml();
             }
 
-            popover.MergeAttribute("tabindex", 0);
+            // Only a link without href needs tabindex to be focusable (required for dismiss-on-next-click)
+            if (isLink)
+                popover.MergeAttribute("tabindex", 0);
+
             popover.MergeAttribute("data-bs-toggle", "popover");
             popover.MergeAttribute("data-bs-content", PopoverContent);
+
+            if (Container != null)
+                popover.MergeAttribute("data-bs-container", Container);
 
             if (Direction != null)
                 popover.MergeAttribute("data-bs-placement", Direction.GetDescription());

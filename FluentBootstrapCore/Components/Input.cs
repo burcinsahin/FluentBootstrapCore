@@ -1,14 +1,17 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
-    public class Input : InputComponent, ICanHaveTitle
+    public class Input : InputComponent, ICanHaveTitle, ICanBeFormControl, ISizable<FormControlSize>
     {
         public bool AutoFocus { get; set; }
         public int MaxLength { get; set; }
         public bool Multiple { get; set; }
+        public bool IsFormControl { get; set; }
         public string? Title { get; set; }
+        public FormControlSize? Size { get; set; }
 
         public Input()
             : base(FormInputType.Text)
@@ -18,9 +21,9 @@ namespace FluentBootstrapCore.Components
         protected override void PreBuild()
         {
             if (Required)
-                MergeAttribute("required", true);
+                MergeAttribute("required");
             if (AutoFocus)
-                MergeAttribute("autofocus", true);
+                MergeAttribute("autofocus");
             if (MaxLength > 0)
                 MergeAttribute("maxlength", MaxLength);
             if (Placeholder != null)
@@ -32,8 +35,11 @@ namespace FluentBootstrapCore.Components
             if (Title != null)
                 MergeAttribute("title", Title);
 
-            if (HasParent<Form>(false))
+            if (IsFormControl || HasParent<Form>(false) || HasParent<InputGroup>())
                 AddCss(Css.FormControl);
+
+            if (Size.HasValue)
+                AddCss(Size.GetCssDescription());
 
             base.PreBuild();
         }

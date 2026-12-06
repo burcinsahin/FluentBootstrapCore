@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
@@ -18,7 +18,10 @@ namespace FluentBootstrapCore.Components
         protected override void PreBuild()
         {
             if (Active)
+            {
                 AddCss(Css.Active);
+                MergeAttribute("aria-current", "page");
+            }
 
             if (Href != null)
             {

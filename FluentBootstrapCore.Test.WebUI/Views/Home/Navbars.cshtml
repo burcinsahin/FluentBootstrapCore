@@ -1,30 +1,378 @@
-﻿@Html.Bootstrap().Heading2("Supported content")
-@using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+@{
+    // The docs use /docs/5.2/assets/brand/bootstrap-logo.svg, which is relative to getbootstrap.com
+    var logoUrl = "https://getbootstrap.com/docs/5.2/assets/brand/bootstrap-logo.svg";
+}
+@using (Html.Bootstrap().Container().Begin())
 {
-    @navbar.Brand("Navbar").Href()
-    @navbar.NavbarToggler("navbarSupportedContent")
-    @using (var navbarCollapse = navbar.NavbarCollapse("navbarSupportedContent").Begin())
+    @Html.Bootstrap().Heading1("Navbar")
+
+    @Html.Bootstrap().Heading2("Supported content").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
     {
-        @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarToggler("navbarSupportedContent")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarSupportedContent").Begin())
         {
-            @nav.NavbarLink("Home").Href().Active()
-            @nav.NavbarLink("Link").Href()
-            @using (var dropdown = nav.Dropdown("Dropdown").Begin())
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
             {
-                @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Link").Href()
+                @using (var dropdown = nav.Dropdown("Dropdown").Begin())
                 {
-                    @dropdownMenu.DropdownItem("Action","#")
-                    @dropdownMenu.DropdownItem("Another action","#")
-                    @dropdownMenu.Divider()
-                    @dropdownMenu.DropdownItem("Something else here","#")
+                    @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                    {
+                        @dropdownMenu.DropdownItem("Action","#")
+                        @dropdownMenu.DropdownItem("Another action","#")
+                        @dropdownMenu.Divider()
+                        @dropdownMenu.DropdownItem("Something else here","#")
+                    }
+                }
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+            @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+            {
+                @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Brand").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+
+    @Html.Bootstrap().Heading4("Text").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @* As a link *@
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+    }
+    @Html.Bootstrap().Element("hr")
+    @* As a heading *@
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar", NavbarBrandType.Heading)
+    }
+
+    @Html.Bootstrap().Heading4("Image").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Container(ContainerSize.Default).Begin())
+    {
+        @using (navbar.Brand().Href().Begin())
+        {
+            @Html.Bootstrap().Image(logoUrl, "Bootstrap").Dimensions(30, 24)
+        }
+    }
+
+    @Html.Bootstrap().Heading4("Image and text").Margin(Margin.Top, 3).Margin(Margin.Bottom, 2)
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @using (navbar.Brand().Href().Begin())
+        {
+            @Html.Bootstrap().Image(logoUrl, "Logo").Dimensions(30, 24).Display(Display.InlineBlock).VerticalAlign(VerticalAlign.TextTop)
+            @:Bootstrap
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Nav").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarToggler("navbarNav")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarNav").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Features").Href()
+                @nav.NavbarLink("Pricing").Href()
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* Without the list markup *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarToggler("navbarNavAltMarkup")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarNavAltMarkup").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav(NavbarNavType.Div).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Features").Href()
+                @nav.NavbarLink("Pricing").Href()
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* With a dropdown *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarToggler("navbarNavDropdown")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarNavDropdown").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Features").Href()
+                @nav.NavbarLink("Pricing").Href()
+                @using (var dropdown = nav.Dropdown("Dropdown link").Begin())
+                {
+                    @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                    {
+                        @dropdownMenu.DropdownItem("Action","#")
+                        @dropdownMenu.DropdownItem("Another action","#")
+                        @dropdownMenu.DropdownItem("Something else here","#")
+                    }
                 }
             }
-            @nav.NavbarLink("Disabled").Href().Disabled()
         }
-        @using (var form = Html.Bootstrap().Form().Attribute("role", "search").Begin())
+    }
+
+    @Html.Bootstrap().Heading3("Forms").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @using (Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
         {
-            @Html.Bootstrap().Input().Css(Css.FormControl).Margin(Margin.End, 2).Placeholder("Search").Attribute("type","search")
+            @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
             @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
         }
     }
+
+    @Html.Bootstrap().Element("hr")
+    @* Brand without href, next to the form *@
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href(null)
+        @using (Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+        {
+            @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+            @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* Input group, the form is the container *@
+    @using (Html.Bootstrap().Navbar().Background(BgColor.Light).NoContainer().Begin())
+    {
+        @using (Html.Bootstrap().Form().ContainerFluid().Begin())
+        {
+            @using (var inputGroup = Html.Bootstrap().InputGroup().Begin())
+            {
+                @inputGroup.InputGroupText("@").Id("basic-addon1")
+                @inputGroup.Input().Type(FormInputType.Text).Placeholder("Username").Attribute("aria-label", "Username").Attribute("aria-describedby", "basic-addon1")
+            }
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* Buttons *@
+    @using (Html.Bootstrap().Navbar().Background(BgColor.Light).NoContainer().Begin())
+    {
+        @using (Html.Bootstrap().Form().ContainerFluid().JustifyContent(JustifyContent.Start).Begin())
+        {
+            @Html.Bootstrap().Button("Main button").Outline(ButtonOutlineState.Success).Margin(Margin.End, 2).Type(ButtonType.Button)
+            @Html.Bootstrap().Button("Smaller button").Outline(ButtonOutlineState.Secondary).Size(ButtonSize.Small).Type(ButtonType.Button)
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Text").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().Background(BgColor.Light).Begin())
+    {
+        @navbar.NavbarText("Navbar text with an inline element")
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* Mixed with other components *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar w/ text").Href()
+        @navbar.NavbarToggler("navbarText")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarText").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Features").Href()
+                @nav.NavbarLink("Pricing").Href()
+            }
+            @navbarCollapse.NavbarText("Navbar text with an inline element")
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Color schemes").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().Dark().Background(BgColor.Dark).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarText("navbar-dark bg-dark")
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @using (var navbar = Html.Bootstrap().Navbar().Dark().Background(BgColor.Primary).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarText("navbar-dark bg-primary")
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @using (var navbar = Html.Bootstrap().Navbar().Style("background-color", "#e3f2fd").Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarText("style=\"background-color: #e3f2fd;\"")
+    }
+
+    @Html.Bootstrap().Heading2("Containers").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Container().Begin())
+    {
+        @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+        {
+            @navbar.Brand("Navbar").Href()
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Container(ContainerSize.Medium).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+    }
+
+    @Html.Bootstrap().Heading2("Placement").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @* Each example is a separate page (NavbarPlacement.cshtml) shown in an iframe, so that fixed and sticky navbars
+       behave as they would on a real page without covering the rest of this one. *@
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarPlacement").Attribute("title", "Default").Style("width", "100%").Style("height", "10rem").Border()
+
+    @Html.Bootstrap().Element("hr")
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarPlacement?placement=FixedTop").Attribute("title", "Fixed top").Style("width", "100%").Style("height", "10rem").Border()
+
+    @Html.Bootstrap().Element("hr")
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarPlacement?placement=FixedBottom").Attribute("title", "Fixed bottom").Style("width", "100%").Style("height", "10rem").Border()
+
+    @Html.Bootstrap().Element("hr")
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarPlacement?placement=StickyTop").Attribute("title", "Sticky top").Style("width", "100%").Style("height", "10rem").Border()
+
+    @Html.Bootstrap().Element("hr")
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarPlacement?placement=StickyBottom").Attribute("title", "Sticky bottom").Style("width", "100%").Style("height", "10rem").Border()
+
+    @Html.Bootstrap().Heading2("Scrolling").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar scroll").Href()
+        @navbar.NavbarToggler("navbarScroll")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarScroll").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Vertical, 2).Margin(Margin.Vertical, 0, Breakpoint.Large).Scroll(100).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Link").Href()
+                @using (var dropdown = nav.Dropdown("Link").Begin())
+                {
+                    @using (var dropdownMenu = dropdown.DropdownMenu().Begin())
+                    {
+                        @dropdownMenu.DropdownItem("Action","#")
+                        @dropdownMenu.DropdownItem("Another action","#")
+                        @dropdownMenu.Divider()
+                        @dropdownMenu.DropdownItem("Something else here","#")
+                    }
+                }
+                @nav.NavbarLink("Link").Disabled()
+            }
+            @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+            {
+                @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Responsive behaviors").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Heading3("Toggler").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @* With no brand shown at the smallest breakpoint: the brand is inside the collapse *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.NavbarToggler("navbarTogglerDemo01")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarTogglerDemo01").Begin())
+        {
+            @navbarCollapse.Brand("Hidden brand").Href()
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Link").Href()
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+            @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+            {
+                @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* With a brand name shown on the left and toggler on the right *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.Brand("Navbar").Href()
+        @navbar.NavbarToggler("navbarTogglerDemo02")
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarTogglerDemo02").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Link").Href()
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+            @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+            {
+                @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Element("hr")
+    @* With a toggler on the left and brand name on the right *@
+    @using (var navbar = Html.Bootstrap().Navbar().Expand(Breakpoint.Large).Background(BgColor.Light).Begin())
+    {
+        @navbar.NavbarToggler("navbarTogglerDemo03")
+        @navbar.Brand("Navbar").Href()
+        @using (var navbarCollapse = navbar.NavbarCollapse("navbarTogglerDemo03").Begin())
+        {
+            @using (var nav = navbarCollapse.NavbarNav().Margin(Margin.End).Margin(Margin.Bottom, 2).Margin(Margin.Bottom, 0, Breakpoint.Large).Begin())
+            {
+                @nav.NavbarLink("Home").Href().Active()
+                @nav.NavbarLink("Link").Href()
+                @nav.NavbarLink("Disabled").Disabled()
+            }
+            @using (var form = Html.Bootstrap().Form().Display(Display.Flex).Role(Role.Search).Begin())
+            {
+                @Html.Bootstrap().Input().Type(FormInputType.Search).Margin(Margin.End, 2).Placeholder("Search").Attribute("aria-label", "Search")
+                @Html.Bootstrap().Button("Search").Outline(ButtonOutlineState.Success).Type(ButtonType.Submit)
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading3("External content").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (Html.Bootstrap().Collapse().Id("navbarToggleExternalContent").Begin())
+    {
+        @using (Html.Bootstrap().Div().Background(BgColor.Dark).Padding(4).Begin())
+        {
+            @Html.Bootstrap().Heading5("Collapsed content").Color(TextColor.White).HeadingStyle(4)
+            @Html.Bootstrap().Element("span", "Toggleable via the navbar brand.").Color(TextColor.Muted)
+        }
+    }
+    @using (var navbar = Html.Bootstrap().Navbar().Dark().Background(BgColor.Dark).Begin())
+    {
+        @navbar.NavbarToggler("navbarToggleExternalContent")
+    }
+
+    @Html.Bootstrap().Heading3("Offcanvas").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @* Each example is a separate page (NavbarOffcanvas.cshtml) shown in an iframe, so that the fixed-top navbar and its
+       offcanvas drawer stay inside the frame instead of covering this page. *@
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarOffcanvas").Attribute("title", "Offcanvas navbar").Style("width", "100%").Style("height", "24rem").Border()
+
+    @Html.Bootstrap().Element("hr")
+    @Html.Bootstrap().Element("iframe").Attribute("src", "/Tests/NavbarOffcanvas?theme=dark").Attribute("title", "Offcanvas dark navbar").Style("width", "100%").Style("height", "24rem").Border()
 }

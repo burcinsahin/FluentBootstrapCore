@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
@@ -34,6 +34,9 @@ namespace FluentBootstrapCore.Components
             _label.AddCss(Css.FormCheckLabel);
 
             base.PreBuild();
+
+            // FormControl adds form-label to every label; a radio label only has form-check-label
+            _label.RemoveCss(Css.FormLabel);
         }
     }
 }

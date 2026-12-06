@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
@@ -6,12 +6,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 namespace FluentBootstrapCore.Extensions
 {
     public static class InterfaceExtensions
     {
+        public static BootstrapContent<TComponent> AsFormControl<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            bool value = true)
+            where TComponent : SingleComponent, ICanBeFormControl
+        {
+            bootstrapContent.Component.IsFormControl = value;
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Disabled<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
             bool value = true)
@@ -36,6 +44,15 @@ namespace FluentBootstrapCore.Extensions
             where TComponent : SingleComponent, ICanHaveName
         {
             bootstrapContent.Component.Name = name;
+            return bootstrapContent;
+        }
+
+        public static BootstrapContent<TComponent> Selected<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            bool value = true)
+            where TComponent : SingleComponent, ICanBeSelected
+        {
+            bootstrapContent.Component.Selected = value;
             return bootstrapContent;
         }
 
@@ -92,6 +109,8 @@ namespace FluentBootstrapCore.Extensions
 
             if (badge.Content is string badgeContent && badgeContent.Equals(string.Empty))
             {
+                // The docs' dot indicator is a plain span without the "badge" class.
+                badge.RemoveCss(Css.Badge);
                 badge.UtilityOptions.Add(new BorderOptions
                 {
                     Border = Border.All,
@@ -104,7 +123,9 @@ namespace FluentBootstrapCore.Extensions
                 //badge.Content = " ";
             }
             else
+            {
                 badge.UtilityOptions.Add(new BorderOptions { BorderRadius = BorderRadius.RoundedPill });
+            }
 
             return bootstrapContent;
         }
@@ -119,7 +140,7 @@ namespace FluentBootstrapCore.Extensions
 
         public static BootstrapContent<TComponent> Href<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
-            string href = "#")
+            string? href = "#")
             where TComponent : SingleComponent, ILink
         {
             bootstrapContent.Component.Href = href;
@@ -145,17 +166,6 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
-        public static BootstrapContent<TComponent> JustifyContent<TComponent>(
-            this BootstrapContent<TComponent> bootstrapContent, JustifyContent justifyContent, Breakpoint br = Breakpoint.Default)
-            where TComponent : SingleComponent, IJustifyContent
-        {
-            if (bootstrapContent.Component.JustifyContent == null)
-                bootstrapContent.Component.JustifyContent = new EnumList<JustifyContent>();
-
-            bootstrapContent.Component.JustifyContent.TryAdd(br, justifyContent);
-            return bootstrapContent;
-        }
-
         public static BootstrapContent<TComponent> Options<TComponent>(this BootstrapContent<TComponent> bootstrapContent,
             IEnumerable<SelectListItem> list)
             where TComponent : SingleComponent, ICanHaveOptions
@@ -164,10 +174,10 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
-        public static BootstrapContent<TComponent> Sized<TComponent, TEnum>(
+        public static BootstrapContent<TComponent> Size<TComponent, TEnum>(
             this BootstrapContent<TComponent> bootstrapContent,
-            TEnum size) 
-            where TComponent : BootstrapComponent, ISizable<TEnum> 
+            TEnum size)
+            where TComponent : BootstrapComponent, ISizable<TEnum>
             where TEnum : struct, Enum
         {
             bootstrapContent.Component.Size = size;

@@ -3,18 +3,12 @@ using System;
 
 namespace FluentBootstrapCore
 {
-    public class ComponentBuilder<TComponent, TModel> : ComponentBuilder<TComponent>
+    public class ComponentBuilder<TComponent, TModel>(IHtmlHelper<TModel> htmlHelper, TComponent component) : ComponentBuilder<TComponent>(htmlHelper, component)
         where TComponent : SingleComponent
     {
-        protected new readonly IHtmlHelper<TModel> _htmlHelper;
+        protected new readonly IHtmlHelper<TModel> _htmlHelper = htmlHelper;
 
         internal new IHtmlHelper<TModel> HtmlHelper => _htmlHelper;
-
-        public ComponentBuilder(IHtmlHelper<TModel> htmlHelper, TComponent component)
-            : base(htmlHelper, component)
-        {
-            _htmlHelper = htmlHelper;
-        }
     }
 
     public class ComponentBuilder<TComponent> : IDisposable
@@ -30,13 +24,16 @@ namespace FluentBootstrapCore
         {
             _htmlHelper = htmlHelper;
             _component = component;
+            ComponentStackManager.Use(_htmlHelper);
             _htmlHelper.ViewContext.Writer.Write(_component.Begin());
             _htmlHelper.ViewContext.Writer.Write(_component.Body());
         }
 
         public void Dispose()
         {
+            ComponentStackManager.Use(_htmlHelper);
             _htmlHelper.ViewContext.Writer.Write(_component.End());
+            GC.SuppressFinalize(this);
         }
     }
 }

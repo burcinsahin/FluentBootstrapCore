@@ -1,11 +1,11 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class FormTextArea : FormControl<TextArea>,
         ICanHaveMaxLength,
         ICanHaveFloatingLabel,
-        IPlaceholder,
+        ICanHavePlaceholder,
         ICanHaveHeight
     {
         public string? Placeholder { get; set; }
@@ -48,6 +48,10 @@ namespace FluentBootstrapCore.Components
             }
 
             base.PreBuild();
+
+            // Floating labels have no form-label class (FormControl adds it to every label)
+            if (FloatingLabel != null)
+                _label.ClearCss();
         }
     }
 }

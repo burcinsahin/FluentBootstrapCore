@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
@@ -11,43 +11,33 @@ namespace FluentBootstrapCore
 {
     public abstract class SingleComponent : HtmlComponent
     {
+
         #region Props&Fields
-        private object? _content;
         private readonly TagBuilder _tagBuilder;
         private readonly List<(ChildLocation, SingleComponent)> _children;
-
-        private RenderMode _renderMode;
 
         public string? Id { get; protected internal set; }
         public string Tag => _tagBuilder.TagName;
 
-        internal object? Content
-        {
-            get => _content;
-            set => _content = value;
-        }
-        internal RenderMode RenderMode
-        {
-            get => _renderMode;
-            set => _renderMode = value;
-        }
+        public object? Content { get; set; }
+        internal RenderMode RenderMode { get; set; }
         public bool IsContentHtml { get; set; }
-        public HashSet<string> CssClasses { get; private set; }
+        public HashSet<string> CssClasses { get; }
 
-        public Dictionary<string, object> Styles { get; private set; }
+        public Dictionary<string, object> Styles { get; }
 
         #endregion
 
         #region Ctors
-        public SingleComponent(string tagName, params string[] cssClasses)
+        protected SingleComponent(string tagName, params string[] cssClasses)
         {
             _tagBuilder = new TagBuilder(tagName);
-            _renderMode = RenderMode.Normal;
-            CssClasses = new HashSet<string>();
-            Styles = new Dictionary<string, object>();
-            if (cssClasses.Any())
+            RenderMode = RenderMode.Normal;
+            CssClasses = [];
+            Styles = [];
+            if (cssClasses.Length != 0)
                 AddCss(cssClasses);
-            _children = new List<(ChildLocation, SingleComponent)>();
+            _children = [];
         }
         #endregion
 
@@ -111,9 +101,72 @@ namespace FluentBootstrapCore
             foreach (PropertyDescriptor property in TypeDescriptor.GetProperties(styles))
             {
                 var key = property.Name.ToLowerInvariant().Replace("_", "-");
-                var value = Convert.ToString(property.GetValue(styles), CultureInfo.InvariantCulture);
+                var value = Convert.ToString(property.GetValue(styles), CultureInfo.InvariantCulture) ?? string.Empty;
                 Styles.Add(key, value);
             }
+        }
+
+        public void AddChild(SingleComponent? component, ChildLocation childType = ChildLocation.Body)
+        {
+            if (component == null) return;
+            if (childType.Equals(ChildLocation.FullWrap) || childType.Equals(ChildLocation.BodyWrap))
+                component.RenderMode = RenderMode.Start;
+
+            _children.Add((childType, component));
+        }
+
+        public void RemoveChild(SingleComponent component)
+        {
+            if (component == null) return;
+            _children.RemoveAll(c => c.Item2 == component);
+        }
+
+        public void AppendContent(object? content, bool clear = false, bool isHtml = false)
+        {
+            if (content == null)
+                return;
+
+            if (clear)
+                _tagBuilder.InnerHtml.Clear();
+
+            if (content is IHtmlComponent htmlComponent)
+            {
+                _tagBuilder.InnerHtml.AppendHtml(htmlComponent.ToHtml());
+                return;
+            }
+            if (content is IHtmlContent htmlContent)
+            {
+                _tagBuilder.InnerHtml.AppendHtml(htmlContent);
+                return;
+            }
+            if (isHtml)
+            {
+                _tagBuilder.InnerHtml.AppendHtml(content.ToString());
+                return;
+            }
+            _tagBuilder.InnerHtml.Append(content.ToString());
+        }
+
+        public void MergeAttribute(string key, object? value = null, bool replaceExisting = false)
+        {
+            if (value == null)
+            {
+                _tagBuilder.MergeAttribute(key, null, true);
+                return;
+            }
+
+            // bool.ToString() gives "True"/"False"; HTML/ARIA attributes expect lowercase "true"/"false"
+            var stringValue = value is bool boolValue
+                ? (boolValue ? "true" : "false")
+                : value.ToString();
+
+            _tagBuilder.MergeAttribute(key, stringValue, replaceExisting);
+        }
+
+        public string? GetAttribute(string key)
+        {
+            _tagBuilder.Attributes.TryGetValue(key, out var attr);
+            return attr;
         }
         #endregion
 
@@ -139,7 +192,7 @@ namespace FluentBootstrapCore
         /// </summary>
         protected virtual void PreBuild()
         {
-            if (CssClasses.Any())
+            if (CssClasses.Count != 0)
             {
                 foreach (var cssClass in CssClasses)
                 {
@@ -147,7 +200,7 @@ namespace FluentBootstrapCore
                 }
             }
 
-            if (Styles.Any())
+            if (Styles.Count != 0)
             {
                 var style = string.Join(";", Styles.Select(s => $"{s.Key}:{s.Value}"));
                 MergeAttribute("style", style, true);
@@ -187,7 +240,7 @@ namespace FluentBootstrapCore
 
             bodyWrapperChildren.ForEach(c => _tagBuilder.InnerHtml.AppendHtml(c.ToHtml()));
 
-            AppendContent(_content, false, IsContentHtml);
+            AppendContent(Content, false, IsContentHtml);
             var bodyChildren = _children.Where(c => c.Item1 == ChildLocation.Body)
                                         .Select(c => c.Item2)
                                         .ToList();
@@ -218,8 +271,10 @@ namespace FluentBootstrapCore
 
             foreach (var child in footerChildren)
             {
-                _tagBuilder.InnerHtml.AppendHtml(child.ToHtml());
-                htmlContentBuilder.AppendHtml(child.ToHtml());
+                // ToHtml appends to the child's own TagBuilder, so it must be called only once per child
+                var childHtml = child.ToHtml();
+                _tagBuilder.InnerHtml.AppendHtml(childHtml);
+                htmlContentBuilder.AppendHtml(childHtml);
             }
 
             var fullWrapperChildren = _children.Where(c => c.Item1 == ChildLocation.FullWrap)
@@ -251,80 +306,10 @@ namespace FluentBootstrapCore
             ComponentStackManager.ComponentStack?.Pop();
         }
 
-        protected internal void AddChild(SingleComponent? component, ChildLocation childType = ChildLocation.Body)
-        {
-            if (component == null) return;
-            if (childType.Equals(ChildLocation.FullWrap) || childType.Equals(ChildLocation.BodyWrap))
-                component.RenderMode = RenderMode.Start;
-
-            _children.Add((childType, component));
-        }
-
-        protected internal void RemoveChild(SingleComponent component)
-        {
-            if (component == null) return;
-            _children.RemoveAll(c => c.Item2 == component);
-        }
-
-        protected internal void AppendContent(object? content, bool clear = false, bool isHtml = false)
-        {
-            if (content == null)
-                return;
-
-            if (clear)
-                _tagBuilder.InnerHtml.Clear();
-
-            if (content is IHtmlComponent htmlComponent)
-            {
-                _tagBuilder.InnerHtml.AppendHtml(htmlComponent.ToHtml());
-                return;
-            }
-            if (content is IHtmlContent htmlContent)
-            {
-                _tagBuilder.InnerHtml.AppendHtml(htmlContent);
-                return;
-            }
-            if (isHtml)
-            {
-                _tagBuilder.InnerHtml.AppendHtml(content.ToString());
-                return;
-            }
-            _tagBuilder.InnerHtml.Append(content.ToString());
-        }
-
-        protected internal void MergeAttribute(string key, object? value = null, bool replaceExisting = false)
-        {
-            if (value == null)
-            {
-                _tagBuilder.MergeAttribute(key, null, true);
-                return;
-            }
-
-            _tagBuilder.MergeAttribute(key, value.ToString(), replaceExisting);
-        }
-
-        protected internal string? GetAttribute(string key)
-        {
-            _tagBuilder.Attributes.TryGetValue(key, out var attr);
-            return attr;
-        }
-
         protected TComponent GetChild<TComponent>()
         {
             throw new NotImplementedException();
         }
-
-        //[Obsolete("Use AddChild instead.")]
-        //protected void AddWrappingChild<TComponent>(TComponent component, WrapperType wrapperType = WrapperType.All)
-        //    where TComponent : SingleComponent
-        //{
-        //    var loc = wrapperType switch
-        //    {
-        //        WrapperType.Body => ChildLocation.BodyWrap,
-        //        _ => ChildLocation.FullWrap,
-        //    };
-        //    AddChild(component, loc);
-        //}
 
         public TComponent Clone<TComponent>()
             where TComponent : SingleComponent
@@ -337,12 +322,12 @@ namespace FluentBootstrapCore
             return Clone<SingleComponent>();
         }
 
-        protected internal void GenerateId()
+        public void GenerateId()
         {
             Id = $"{Tag}_{DateTime.Now.Ticks}";
         }
 
-        protected bool HasParent<T>(bool firstLevelOnly = true)
+        protected static bool HasParent<T>(bool firstLevelOnly = true)
         {
             if (firstLevelOnly)
             {

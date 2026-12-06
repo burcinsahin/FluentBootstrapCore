@@ -1,4 +1,5 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Interfaces;
 using System;
 using System.Globalization;
 
@@ -22,7 +23,7 @@ namespace FluentBootstrapCore.Extensions
             bool condition)
             where TComponent : SingleComponent
         {
-            if (condition == false)
+            if (!condition)
                 bootstrapContent.Component.RenderMode = RenderMode.None;
             return bootstrapContent;
         }
@@ -110,8 +111,7 @@ namespace FluentBootstrapCore.Extensions
             string? id = null)
             where TComponent : SingleComponent
         {
-            if (id == null)
-                id = $"{typeof(TComponent).Name}_{DateTime.Now.Ticks}";
+            id ??= $"{typeof(TComponent).Name}_{DateTime.Now.Ticks}";
             bootstrapContent.Component.Id = id;
             return bootstrapContent;
         }
@@ -121,8 +121,7 @@ namespace FluentBootstrapCore.Extensions
             string? id = null)
             where TComponent : SingleComponent
         {
-            if (id == null)
-                id = $"{typeof(TComponent).Name}_{DateTime.Now.Ticks}";
+            id ??= $"{typeof(TComponent).Name}_{DateTime.Now.Ticks}";
             bootstrapContent.Component.Id = id;
             return bootstrapContent;
         }
@@ -194,6 +193,48 @@ namespace FluentBootstrapCore.Extensions
         {
             bootstrapContent.Component.MergeAttribute("tabindex", index, true);
             return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Sets the accessible name (<c>aria-label</c>), e.g. for button groups and toolbars.
+        /// </summary>
+        public static BootstrapContent<TComponent> AriaLabel<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            string label) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("aria-label", label, true);
+            return bootstrapContent;
+        }
+
+        public static BootstrapContent<TComponent> Role<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            Role role) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("role", role.GetDescription(), true);
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Sets the role attribute. Prefer the <see cref="Enums.Role"/> overload for the roles used by the Bootstrap docs.
+        /// </summary>
+        public static BootstrapContent<TComponent> Role<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            string role) where TComponent : SingleComponent
+        {
+            bootstrapContent.Component.MergeAttribute("role", role, true);
+            return bootstrapContent;
+        }
+        #endregion
+
+        #region Composite
+        public static CompositeContent<TComponent> Size<TComponent, TEnum>(
+            this CompositeContent<TComponent> content,
+            TEnum size)
+            where TComponent : HtmlComponent, ISizable<TEnum>
+            where TEnum : struct, Enum
+        {
+            content.Component.Size = size;
+            return content;
         }
         #endregion
     }

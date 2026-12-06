@@ -1,4 +1,4 @@
-﻿@{
+@{
     var list = new SelectList(new Dictionary<int, string>()
             {
                 { 0, "Disabled select"},
@@ -10,9 +10,9 @@
     @Html.Bootstrap().Heading2("Overview")
     @using (Html.Bootstrap().Form().Begin())
     {
-        @Html.Bootstrap().FormInput("Email address").Type(FormInputType.Email).FormText("We'll never share your email with anyone else.")
-        @Html.Bootstrap().FormInput("Password").Type(FormInputType.Password)
-        @Html.Bootstrap().FormCheck("Check me out")
+        @Html.Bootstrap().FormInput("Email address").Type(FormInputType.Email).FormText("We'll never share your email with anyone else.").Margin(Margin.Bottom, 3)
+        @Html.Bootstrap().FormInput("Password").Type(FormInputType.Password).Margin(Margin.Bottom, 3)
+        @Html.Bootstrap().FormCheck("Check me out").Margin(Margin.Bottom, 3)
         @Html.Bootstrap().Button("Submit").Type(ButtonType.Submit)
 
     }
@@ -26,9 +26,12 @@
     {
         @using (Html.Bootstrap().Element("fieldset").Attribute("disabled").Begin())
         {
-            @Html.Bootstrap().FormInput("Disabled input").Placeholder("Disabled input")
+            @Html.Bootstrap().FormInput("Disabled input").Placeholder("Disabled input").Margin(Margin.Bottom, 3)
             @Html.Bootstrap().FormSelect("Disabled select menu").Options(list)
-            @Html.Bootstrap().FormCheck("Can't check this")
+            @using (Html.Bootstrap().Div().Margin(Margin.Bottom, 3).Begin())
+            {
+                @Html.Bootstrap().FormCheck("Can't check this").Disabled()
+            }
             @Html.Bootstrap().Button("Submit").Type(ButtonType.Submit)
         }
     }

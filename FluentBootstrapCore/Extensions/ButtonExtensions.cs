@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using System;
@@ -15,13 +15,6 @@ namespace FluentBootstrapCore.Extensions
                 Content = content
             };
             return new BootstrapContent<Button>(builder.HtmlHelper, button);
-        }
-
-        public static BootstrapContent<TComponent> Size<TComponent>(this BootstrapContent<TComponent> bootstrapContent, ButtonSize size = ButtonSize.Default)
-            where TComponent : SingleComponent, IButton
-        {
-            bootstrapContent.Component.AddCss(size.GetCssDescription());
-            return bootstrapContent;
         }
 
         public static BootstrapContent<TComponent> Type<TComponent>(this BootstrapContent<TComponent> bootstrapContent, ButtonType type = ButtonType.Button)
@@ -46,14 +39,29 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
-        //public static BootstrapContent<TComponent> Disabled<TComponent>(this BootstrapContent<TComponent> bootstrapContent, bool disabled = true)
-        //    where TComponent : SingleComponent, IButton
-        //{
-        //    if (disabled)
-        //        bootstrapContent.Component.AddCss(Css.Disabled);
+        public static BootstrapContent<TComponent> DropdownToggle<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
+            where TComponent : ButtonComponent, IButton
+        {
+            bootstrapContent.Component.AddCss(Css.DropdownToggle);
+            bootstrapContent.Component.MergeAttribute("data-bs-toggle", "dropdown");
+            bootstrapContent.Component.MergeAttribute("aria-expanded", false);
+            return bootstrapContent;
+        }
 
-        //    return bootstrapContent;
-        //}
+        public static BootstrapContent<TComponent> Split<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string? visuallyHiddenText = "Toggle Dropdown")
+            where TComponent : ButtonComponent, IButton
+        {
+            bootstrapContent.Component.AddCss(Css.DropdownToggleSplit);
+            if (!string.IsNullOrEmpty(visuallyHiddenText))
+            {
+                var span = new HtmlElement("span", Css.VisuallyHidden)
+                {
+                    Content = visuallyHiddenText
+                };
+                bootstrapContent.Component.AddChild(span);
+            }
+            return bootstrapContent;
+        }
 
         public static BootstrapContent<TComponent> State<TComponent>(this BootstrapContent<TComponent> bootstrapContent, ButtonState buttonState)
             where TComponent : BootstrapComponent, IButton
@@ -74,19 +82,22 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<TComponent> Modal<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string modalId)
             where TComponent : BootstrapComponent, IButton
         {
-            if (!modalId.StartsWith("#"))
+            if (!modalId.StartsWith('#'))
                 modalId = $"#{modalId}";
             if (typeof(ILink).IsAssignableFrom(typeof(TComponent)))
             {
                 ((ILink)bootstrapContent.Component).Href = modalId;
             }
             else
+            {
                 bootstrapContent.Component.MergeAttribute("data-bs-target", modalId);
-            bootstrapContent.Component.MergeAttribute("data-bs-toggle", $"modal");
+            }
+
+            bootstrapContent.Component.MergeAttribute("data-bs-toggle", "modal");
             return bootstrapContent;
         }
 
-        [Obsolete]
+        [Obsolete("Will be investigated")]
         public static BootstrapContent<TComponent> Popover<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
             string title,

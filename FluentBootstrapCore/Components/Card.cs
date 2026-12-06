@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
 using System;
@@ -13,6 +13,7 @@ namespace FluentBootstrapCore.Components
         internal object? Header { get; set; }
         internal object? Footer { get; set; }
         internal bool WrapBody { get; set; }
+        internal bool SelfBody { get; set; }
         internal object? BodyTitle { get; set; }
         internal bool Collapsible { get; set; }
         public TextColor? BodyColor { get; set; }
@@ -28,6 +29,12 @@ namespace FluentBootstrapCore.Components
         {
             var uid = $"cb_{DateTime.Now.Ticks}";
 
+            if (SelfBody && WrapBody)
+                throw new InvalidOperationException("Card.SelfBody and Card.WrapBody cannot be used together: both add a card-body.");
+
+            if (SelfBody)
+                AddCss(Css.CardBody);
+
             if (Header != null)
             {
                 var header = new CardHeader();
@@ -36,13 +43,16 @@ namespace FluentBootstrapCore.Components
                     var link = new Link();
                     link.MergeAttribute("data-bs-toggle", "collapse");
                     link.MergeAttribute("aria-expanded", "true");
-                    link.MergeAttribute("aria-controls", uid.ToString());
+                    link.MergeAttribute("aria-controls", uid);
                     link.MergeAttribute("href", $"#{uid}");
                     link.Content = Header;
                     header.Content = link;
                 }
                 else
+                {
                     header.Content = Header;
+                }
+
                 AddChild(header, ChildLocation.Header);
             }
 
@@ -58,7 +68,7 @@ namespace FluentBootstrapCore.Components
             {
                 var div = new HtmlElement("div", Css.Collapse)
                 {
-                    Id = uid.ToString()
+                    Id = uid
                 };
                 AddChild(div, ChildLocation.BodyWrap);
             }

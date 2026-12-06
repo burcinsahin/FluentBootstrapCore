@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
@@ -15,6 +15,12 @@ namespace FluentBootstrapCore.Components
         public bool Show { get; set; }
         public ModalSize? Size { get; set; }
         public Breakpoint? Fullscreen { get; set; }
+
+        /// <summary>
+        /// Id of the title (<c>aria-labelledby</c>). Defaults to "{Id}Label" when the modal has an id and a header.
+        /// </summary>
+        public string? TitleId { get; set; }
+
         public Modal()
             : base("div", Css.Modal)
         {
@@ -24,6 +30,14 @@ namespace FluentBootstrapCore.Components
 
         protected override void PreBuild()
         {
+            var titleId = TitleId ?? (Id != null && Header != null ? $"{Id}Label" : null);
+            if (titleId != null)
+                MergeAttribute("aria-labelledby", titleId);
+
+            // A modal that is opened by script is hidden for assistive technology until it is shown
+            if (Id != null && !Show)
+                MergeAttribute("aria-hidden", true);
+
             var modalDialog = new HtmlElement("div", Css.ModalDialog);
 
             if (Fade)
@@ -62,7 +76,10 @@ namespace FluentBootstrapCore.Components
 
             if (Header != null)
             {
-                var modalHeader = new ModalHeader(Header);
+                var modalHeader = new ModalHeader(Header)
+                {
+                    TitleId = titleId
+                };
                 AddChild(modalHeader, ChildLocation.Header);
             }
 

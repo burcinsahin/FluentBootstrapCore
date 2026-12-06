@@ -1,4 +1,4 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Examples")
     using (Html.Bootstrap().Div().Begin())
@@ -57,7 +57,7 @@
         {
             @Html.Bootstrap().Paragraph("Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.")
             <hr>
-            @Html.Bootstrap().Paragraph("Whenever you need to, be sure to use margin utilities to keep things nice and tidy.").Css(Css.Mb0)
+            @Html.Bootstrap().Paragraph("Whenever you need to, be sure to use margin utilities to keep things nice and tidy.").Margin(Margin.Bottom, 0)
         }
     }
     @Html.Bootstrap().Heading2("Icons")
@@ -70,6 +70,9 @@
     @Html.Bootstrap().Heading2("Dismissing")
     using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().Alert("Holy guacamole! You should check in on some of those fields below.").Dismissible()
+        @using (Html.Bootstrap().Alert().State(AlertState.Warning).Dismissible().Begin())
+        {
+            <strong>Holy guacamole!</strong> <text>You should check in on some of those fields below.</text>
+        }
     }
 }

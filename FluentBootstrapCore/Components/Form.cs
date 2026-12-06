@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
@@ -8,7 +8,9 @@ namespace FluentBootstrapCore.Components
         ICanCreate<FormCheck>,
         ICanCreate<FormRadio>,
         ICanCreate<Button>,
-        ICanCreate<Label>
+        ICanCreate<Label>,
+        IGutterable,
+        ICanBeDropdownMenu
     {
         public string? Action { get; set; }
         public string? Method { get; set; }

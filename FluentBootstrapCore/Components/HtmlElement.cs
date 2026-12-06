@@ -1,10 +1,10 @@
-﻿namespace FluentBootstrapCore.Components
+using FluentBootstrapCore.Interfaces;
+
+namespace FluentBootstrapCore.Components
 {
-    public class HtmlElement : BootstrapComponent
+    public class HtmlElement(string tagName, params string[] cssClasses) : BootstrapComponent(tagName, cssClasses),
+        ICanBeDropdownMenu,
+        ICanBeDropdownDivider
     {
-        public HtmlElement(string tagName, params string[] cssClasses)
-            : base(tagName, cssClasses)
-        {
-        }
     }
 }

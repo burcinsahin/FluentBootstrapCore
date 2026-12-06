@@ -1,4 +1,4 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Examples")
     using (Html.Bootstrap().Div().Begin())
@@ -57,15 +57,15 @@
         @Html.Bootstrap().Button("Button").Outline(ButtonOutlineState.Secondary).Disabled()
         <br />
         <br />
-        @Html.Bootstrap().LinkButton("Primary link").Disabled()
-        @Html.Bootstrap().LinkButton("Link").State(ButtonState.Secondary).Disabled()
+        @Html.Bootstrap().LinkButton("Primary link").Href(null).Disabled()
+        @Html.Bootstrap().LinkButton("Link").State(ButtonState.Secondary).Href(null).Disabled()
     }
     <hr />
     @Html.Bootstrap().Heading2("Link functionality caveat")
     using (Html.Bootstrap().Div().Begin())
     {
         @Html.Bootstrap().LinkButton("Primary link").Disabled().TabIndex(-1)
-        @Html.Bootstrap().LinkButton("Link").Disabled().TabIndex(-1)
+        @Html.Bootstrap().LinkButton("Link").State(ButtonState.Secondary).Disabled().TabIndex(-1)
     }
     <hr />
     @Html.Bootstrap().Heading2("Block buttons")
@@ -106,6 +106,6 @@
         <br />
         @Html.Bootstrap().LinkButton("Toggle link").Toggle()
         @Html.Bootstrap().LinkButton("Active toggle link").Active().Toggle()
-        @Html.Bootstrap().LinkButton("Disabled toggle link").Disabled().Toggle()
+        @Html.Bootstrap().LinkButton("Disabled toggle link").Href(null).Disabled().Toggle()
     }
 }
