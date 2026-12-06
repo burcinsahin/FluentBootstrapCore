@@ -1,11 +1,11 @@
-﻿@{
+@{
     var selectList = new SelectList(new Dictionary<int, string>()
             {
                 { 0, "Open this select menu"},
                 { 1, "One"},
                 { 2, "Two"},
                 { 3, "Three"}
-            }, "Key", "Value");
+            }, "Key", "Value", 0);
 }
 @using (Html.Bootstrap().Container().Begin())
 {
@@ -35,13 +35,13 @@
     @Html.Bootstrap().Heading2("Readonly plaintext")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Empty input").Placeholder("name@example.com").Readonly().PlainText()
-        @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Input with value").Placeholder("name@example.com").Readonly().PlainText().Value("name@example.com")
+        @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Empty input").Placeholder("name@example.com").Readonly().PlainText().Margin(Margin.Bottom, 3)
+        @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Input with plaintext").Placeholder("name@example.com").Readonly().PlainText().Value("name@example.com")
     }
     @Html.Bootstrap().Heading2("Input groups")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @using (var ig = Html.Bootstrap().InputGroup().Begin())
+        @using (var ig = Html.Bootstrap().InputGroup().Margin(Margin.Bottom, 3).Begin())
         {
             @ig.InputGroupText("@")
             @Html.Bootstrap().FormInput().FloatingLabel("Username")
@@ -54,7 +54,7 @@
         {
             @using (var col = row.Column().Columnize(breakpoint: Breakpoint.Medium).Begin())
             {
-                @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Email address").Placeholder("name@example.com").Value("mdo@example.com").Margin(new sbyte?[]{null,null,3,null})
+                @Html.Bootstrap().FormInput().Type(FormInputType.Email).FloatingLabel("Email address").Placeholder("name@example.com").Value("mdo@example.com")
             }
             @using (var col = row.Column().Columnize(breakpoint: Breakpoint.Medium).Begin())
             {

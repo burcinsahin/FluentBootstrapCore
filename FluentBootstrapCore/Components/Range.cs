@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 using System.Globalization;
 
@@ -17,7 +17,7 @@ namespace FluentBootstrapCore.Components
 
         protected override void PreBuild()
         {
-            if (Min > 0)
+            if (Min != 0 || Max != 0)
                 MergeAttribute("min", Min);
             if (Max > 0)
                 MergeAttribute("max", Max);

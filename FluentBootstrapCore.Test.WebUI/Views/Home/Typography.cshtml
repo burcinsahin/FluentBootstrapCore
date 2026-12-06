@@ -1,65 +1,212 @@
-@Html.Bootstrap().Heading2("Headings")
-@using (Html.Bootstrap().Div().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
-    @Html.Bootstrap().Heading1("Heading1")
-    @Html.Bootstrap().Heading2("Heading2")
-    @Html.Bootstrap().Heading3("Heading3")
-    @Html.Bootstrap().Heading4("Heading4")
-    @Html.Bootstrap().Heading5("Heading5")
-    @Html.Bootstrap().Heading6("Heading6")
-}
-<hr />
-@Html.Bootstrap().Heading2("Lead")
-@using (Html.Bootstrap().Div().Begin())
-{
-    <p>This is a normal paragraph.</p>
-    @Html.Bootstrap().Lead("This is a lead paragraph. It stands out from regular paragraphs.")
-}
-<hr />
-@Html.Bootstrap().Heading2("Abbreviations")
-@using (Html.Bootstrap().Div().Begin())
-{
-    @Html.Bootstrap().Abbr("HTML")
-    <br />
-    @Html.Bootstrap().Abbr("HTML",true)
-}
-<hr />
-@Html.Bootstrap().Heading2("Blockquotes")
-@using (Html.Bootstrap().Div().Begin())
-{
-    @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.").Footer("Someone famous in ", "Source Title")
-}
-<hr />
-@Html.Bootstrap().Heading2("Lists")
-@using (Html.Bootstrap().Div().Begin())
-{
-    @Html.Bootstrap().Heading3("Unstyled")
+    @Html.Bootstrap().Heading2("Headings")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Heading1("h1. Bootstrap heading")
+        @Html.Bootstrap().Heading2("h2. Bootstrap heading")
+        @Html.Bootstrap().Heading3("h3. Bootstrap heading")
+        @Html.Bootstrap().Heading4("h4. Bootstrap heading")
+        @Html.Bootstrap().Heading5("h5. Bootstrap heading")
+        @Html.Bootstrap().Heading6("h6. Bootstrap heading")
+    }
+    <hr />
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Paragraph("h1. Bootstrap heading").HeadingStyle(1)
+        @Html.Bootstrap().Paragraph("h2. Bootstrap heading").HeadingStyle(2)
+        @Html.Bootstrap().Paragraph("h3. Bootstrap heading").HeadingStyle(3)
+        @Html.Bootstrap().Paragraph("h4. Bootstrap heading").HeadingStyle(4)
+        @Html.Bootstrap().Paragraph("h5. Bootstrap heading").HeadingStyle(5)
+        @Html.Bootstrap().Paragraph("h6. Bootstrap heading").HeadingStyle(6)
+    }
+    <hr />
 
-    @using (var list = Html.Bootstrap().List().Begin())
+    @Html.Bootstrap().Heading3("Customizing headings")
+    @using (Html.Bootstrap().Div().Begin())
     {
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
+        @using (Html.Bootstrap().Heading3().Begin())
+        {
+            <text>Fancy display heading</text>
+            @Html.Bootstrap().Element("small", "With faded secondary text").Color(TextColor.Muted)
+        }
     }
-    <br />
+    <hr />
+
+    @Html.Bootstrap().Heading2("Display headings")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Heading1("Display 1").DisplayHeading(1)
+        @Html.Bootstrap().Heading1("Display 2").DisplayHeading(2)
+        @Html.Bootstrap().Heading1("Display 3").DisplayHeading(3)
+        @Html.Bootstrap().Heading1("Display 4").DisplayHeading(4)
+        @Html.Bootstrap().Heading1("Display 5").DisplayHeading(5)
+        @Html.Bootstrap().Heading1("Display 6").DisplayHeading(6)
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Lead")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Lead("This is a lead paragraph. It stands out from regular paragraphs.")
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Inline text elements")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            <text>You can use the mark tag to</text> @Html.Bootstrap().Mark("highlight") <text>text.</text>
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("del", "This line of text is meant to be treated as deleted text.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("s", "This line of text is meant to be treated as no longer accurate.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("ins", "This line of text is meant to be treated as an addition to the document.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("u", "This line of text will render as underlined.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("small", "This line of text is meant to be treated as fine print.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("strong", "This line rendered as bold text.")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Element("em", "This line rendered as italicized text.")
+        }
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Abbreviations")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Abbr("attr").Attribute("title", "attribute")
+        }
+        @using (Html.Bootstrap().Paragraph().Begin())
+        {
+            @Html.Bootstrap().Abbr("HTML", true).Attribute("title", "HyperText Markup Language")
+        }
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Blockquotes")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.")
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading3("Naming a source")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.").Footer("Someone famous in ", "Source Title")
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading3("Alignment")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (Html.Bootstrap().Element("figure").AlignText(TextAlign.Center).Begin())
+        {
+            @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.")
+            @using (Html.Bootstrap().BlockquoteFooter().Begin())
+            {
+                <text>Someone famous in</text> @Html.Bootstrap().Element("cite", "Source Title").Attribute("title", "Source Title")
+            }
+        }
+        @using (Html.Bootstrap().Element("figure").AlignText(TextAlign.End).Begin())
+        {
+            @Html.Bootstrap().Blockquote("A well-known quote, contained in a blockquote element.")
+            @using (Html.Bootstrap().BlockquoteFooter().Begin())
+            {
+                <text>Someone famous in</text> @Html.Bootstrap().Element("cite", "Source Title").Attribute("title", "Source Title")
+            }
+        }
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Lists")
+    @Html.Bootstrap().Heading3("Unstyled")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (var list = Html.Bootstrap().List().Begin())
+        {
+            @list.ListItem("This is a list.")
+            @list.ListItem("It appears completely unstyled.")
+            @list.ListItem("Structurally, it's still a list.")
+            @list.ListItem("However, this style only applies to immediate child elements.")
+            @using (list.ListItem().Begin())
+            {
+                <text>Nested lists:</text>
+                @using (Html.Bootstrap().Element("ul").Begin())
+                {
+                    @Html.Bootstrap().Element("li", "are unaffected by this style")
+                    @Html.Bootstrap().Element("li", "will still show a bullet")
+                    @Html.Bootstrap().Element("li", "and have appropriate left margin")
+                }
+            }
+            @list.ListItem("This may still come in handy in some situations.")
+        }
+    }
+    <hr />
+
     @Html.Bootstrap().Heading3("Inline")
-    @using (var list = Html.Bootstrap().List(ListType.Inline).Begin())
+    @using (Html.Bootstrap().Div().Begin())
     {
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
+        @using (var list = Html.Bootstrap().List(ListType.Inline).Begin())
+        {
+            @list.ListItem("This is a list item.")
+            @list.ListItem("And another one.")
+            @list.ListItem("But they're displayed inline.")
+        }
     }
-    <br />
-    @Html.Bootstrap().Heading3("Ordered")
-    @using (var list = Html.Bootstrap().List(ListType.Ordered).Begin())
+    <hr />
+
+    @Html.Bootstrap().Heading3("Description list alignment")
+    @using (Html.Bootstrap().Div().Begin())
     {
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
-        @list.ListItem("This is a list item.")
+        @using (Html.Bootstrap().DescriptionList().Begin())
+        {
+            @Html.Bootstrap().Element("dt", "Description lists").Columnize(3, Breakpoint.Small)
+            @Html.Bootstrap().Element("dd", "A description list is perfect for defining terms.").Columnize(9, Breakpoint.Small)
+
+            @Html.Bootstrap().Element("dt", "Term").Columnize(3, Breakpoint.Small)
+            @using (Html.Bootstrap().Element("dd").Columnize(9, Breakpoint.Small).Begin())
+            {
+                @Html.Bootstrap().Paragraph("Definition for the term.")
+                @Html.Bootstrap().Paragraph("And some more placeholder definition text.")
+            }
+
+            @Html.Bootstrap().Element("dt", "Another term").Columnize(3, Breakpoint.Small)
+            @Html.Bootstrap().Element("dd", "This definition is short, so no extra paragraphs or anything.").Columnize(9, Breakpoint.Small)
+
+            @Html.Bootstrap().Element("dt", "Truncated term is truncated").Columnize(3, Breakpoint.Small).Truncate()
+            @Html.Bootstrap().Element("dd", "This can be useful when space is tight. Adds an ellipsis at the end.").Columnize(9, Breakpoint.Small)
+
+            @Html.Bootstrap().Element("dt", "Nesting").Columnize(3, Breakpoint.Small)
+            @using (Html.Bootstrap().Element("dd").Columnize(9, Breakpoint.Small).Begin())
+            {
+                @using (Html.Bootstrap().DescriptionList().Begin())
+                {
+                    @Html.Bootstrap().Element("dt", "Nested definition list").Columnize(4, Breakpoint.Small)
+                    @Html.Bootstrap().Element("dd", "I heard you like definition lists. Let me put a definition list inside your definition list.").Columnize(8, Breakpoint.Small)
+                }
+            }
+        }
     }
 }
-<hr />

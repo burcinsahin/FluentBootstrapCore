@@ -45,12 +45,13 @@ namespace FluentBootstrapCore.Test.Rendering
         /// <summary>
         /// Returns the elements that follow the heading with the given text, up to the next heading.
         /// <c>hr</c> and <c>br</c> separators between the examples are skipped.
-        /// Pass <paramref name="level"/> (1-6) when the same heading text is used at different levels.
+        /// Pass <paramref name="level"/> (1-6) when the same heading text is used at different levels,
+        /// and <paramref name="occurrence"/> (0-based) when the same heading text is used more than once.
         /// </summary>
-        public static List<IElement> GetElementsAfterHeading(IDocument document, string heading, int? level = null)
+        public static List<IElement> GetElementsAfterHeading(IDocument document, string heading, int? level = null, int occurrence = 0)
         {
             var selector = level.HasValue ? $"h{level.Value}" : "h1,h2,h3,h4,h5,h6";
-            var start = document.QuerySelectorAll(selector).FirstOrDefault(h => h.TextContent.Trim() == heading);
+            var start = document.QuerySelectorAll(selector).Where(h => h.TextContent.Trim() == heading).Skip(occurrence).FirstOrDefault();
             start.Should().NotBeNull($"the page must contain the heading '{heading}'");
 
             var result = new List<IElement>();
@@ -170,6 +171,46 @@ namespace FluentBootstrapCore.Test.Rendering
         /// Returns a copy of the element without its children, to compare only the element itself.
         /// </summary>
         public static IElement WithoutChildren(IElement element) => (IElement)element.Clone(false);
+
+        private static readonly string[] _idReferenceAttributes =
+            ["for", "aria-controls", "aria-labelledby", "aria-describedby", "data-bs-target", "data-bs-parent"];
+
+        /// <summary>
+        /// Replaces the ids of the elements (and the attributes that refer to them: for, aria-controls,
+        /// aria-labelledby, aria-describedby, data-bs-target, data-bs-parent) with sequential placeholders in order
+        /// of appearance, so generated ids can be compared with the fixed ids of the Bootstrap docs.
+        /// Call it on both the actual and the expected elements. The elements are modified in place.
+        /// </summary>
+        public static IReadOnlyList<IElement> NormalizeIds(this IReadOnlyList<IElement> elements)
+        {
+            var all = elements.SelectMany(e => e.DescendantsAndSelf<IElement>()).ToList();
+            var map = new Dictionary<string, string>();
+            foreach (var element in all)
+            {
+                var id = element.Id;
+                if (!string.IsNullOrEmpty(id) && !map.ContainsKey(id))
+                    map[id] = $"id{map.Count + 1}";
+            }
+
+            foreach (var element in all)
+            {
+                if (!string.IsNullOrEmpty(element.Id))
+                    element.Id = map[element.Id];
+
+                foreach (var name in _idReferenceAttributes)
+                {
+                    var value = element.GetAttribute(name);
+                    if (value == null)
+                        continue;
+
+                    var hash = value.StartsWith('#') ? "#" : string.Empty;
+                    if (map.TryGetValue(value[hash.Length..], out var normalized))
+                        element.SetAttribute(name, hash + normalized);
+                }
+            }
+
+            return elements;
+        }
 
         private static List<INode> GetMeaningfulNodes(IElement element) =>
             [.. element.ChildNodes.Where(n => n is IElement || (n is IText t && !string.IsNullOrWhiteSpace(t.Data)))];

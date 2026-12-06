@@ -1,28 +1,47 @@
-﻿@Html.Bootstrap().Heading2("Responsive images")
-@using (Html.Bootstrap().Div().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
-    @Html.Bootstrap().Image("http://picsum.photos/400","photo").Fluid()
-}
-@Html.Bootstrap().Heading2("Image thumbnails")
-@using (Html.Bootstrap().Div().Begin())
-{
-    @Html.Bootstrap().Image("http://picsum.photos/200","photo").Thumbnail()
-}
-@Html.Bootstrap().Heading2("Aligning images")
-@using (Html.Bootstrap().Div().Begin())
-{
-    @using (Html.Bootstrap().Div().Style("overflow","hidden").Begin())
-    {
-        @Html.Bootstrap().Image("http://picsum.photos/200","photo").Border(borderRadius:BorderRadius.Rounded).Float(Float.Start)
-        @Html.Bootstrap().Image("http://picsum.photos/200","photo").Border(borderRadius:BorderRadius.Rounded).Float(Float.End)
-    }
+    @Html.Bootstrap().Heading2("Responsive images")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().Image("http://picsum.photos/200","photo").Border(borderRadius:BorderRadius.Rounded).Margin(Margin.Horizontal).Display(Display.Block)
+        @Html.Bootstrap().Image("https://picsum.photos/400", "photo").Fluid()
     }
-    @using (Html.Bootstrap().Div().Css(Css.TextCenter).Begin())
-    {
-        @Html.Bootstrap().Image("http://picsum.photos/200","photo").Border(borderRadius:BorderRadius.Rounded)
-    }
+    <hr />
 
+    @Html.Bootstrap().Heading2("Image thumbnails")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Image("https://picsum.photos/200", "photo").Thumbnail()
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Aligning images")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (Html.Bootstrap().Div().Clearfix().Begin())
+        {
+            @Html.Bootstrap().Image("https://picsum.photos/200", "photo").Border(borderRadius: BorderRadius.Rounded).Float(Float.Start)
+            @Html.Bootstrap().Image("https://picsum.photos/200", "photo").Border(borderRadius: BorderRadius.Rounded).Float(Float.End)
+        }
+    }
+    <hr />
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @Html.Bootstrap().Image("https://picsum.photos/200", "photo").Border(borderRadius: BorderRadius.Rounded).Margin(Margin.Horizontal).Display(Display.Block)
+    }
+    <hr />
+    @using (Html.Bootstrap().Div().AlignText(TextAlign.Center).Begin())
+    {
+        @Html.Bootstrap().Image("https://picsum.photos/200", "photo").Border(borderRadius: BorderRadius.Rounded)
+    }
+    <hr />
+
+    @Html.Bootstrap().Heading2("Picture")
+    @using (Html.Bootstrap().Div().Begin())
+    {
+        @using (Html.Bootstrap().Element("picture").Begin())
+        {
+            @Html.Bootstrap().Element("source").Attribute("srcset", "https://picsum.photos/400.webp").Attribute("type", "image/webp")
+            @Html.Bootstrap().Image("https://picsum.photos/400", "photo").Fluid().Thumbnail()
+        }
+    }
 }

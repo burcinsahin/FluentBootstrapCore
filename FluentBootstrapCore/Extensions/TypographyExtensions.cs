@@ -1,5 +1,6 @@
 using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
+using System;
 
 namespace FluentBootstrapCore.Extensions
 {
@@ -14,6 +15,17 @@ namespace FluentBootstrapCore.Extensions
                 listItem.Inline = true;
 
             return new BootstrapContent<ListItem>(builder.HtmlHelper, listItem);
+        }
+
+        /// <summary>
+        /// Display heading: a larger, slightly more opinionated heading style (<c>display-1</c> to <c>display-6</c>).
+        /// </summary>
+        public static BootstrapContent<Heading> DisplayHeading(this BootstrapContent<Heading> content, byte level)
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(level, (byte)1);
+            ArgumentOutOfRangeException.ThrowIfGreaterThan(level, (byte)6);
+            content.Component.AddCss($"display-{level}");
+            return content;
         }
 
         public static BootstrapContent<Container> AlignText(this BootstrapContent<Container> content, TextAlign alignment)

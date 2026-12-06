@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
@@ -21,6 +21,9 @@ namespace FluentBootstrapCore.Components
 
             if (Selected)
                 MergeAttribute("selected");
+
+            if (Disabled)
+                MergeAttribute("disabled");
 
             base.PreBuild();
         }

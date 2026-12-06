@@ -1,42 +1,50 @@
-﻿@using (Html.Bootstrap().Container().Begin())
+@using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Example")
     @using (Html.Bootstrap().Form().Begin())
     {
-        @Html.Bootstrap().FormInput("Email address").Type(FormInputType.Email).Placeholder("name@example.com")
-        @Html.Bootstrap().FormTextArea("Example textarea").Rows(3)
+        @Html.Bootstrap().FormInput("Email address").Type(FormInputType.Email).Placeholder("name@example.com").Margin(Margin.Bottom, 3)
+        @Html.Bootstrap().FormTextArea("Example textarea").Rows(3).Margin(Margin.Bottom, 3)
     }
     @Html.Bootstrap().Heading2("Sizing")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput().Placeholder(".form-control-lg").Size(FormControlSize.Lg)
-        @Html.Bootstrap().FormInput().Placeholder("Default input")
-        @Html.Bootstrap().FormInput().Placeholder(".form-control-sm").Size(FormControlSize.Sm)
+        @Html.Bootstrap().Input().AsFormControl().Size(FormControlSize.Lg).Placeholder(".form-control-lg").Attribute("aria-label", ".form-control-lg example")
+        @Html.Bootstrap().Input().AsFormControl().Placeholder("Default input").Attribute("aria-label", "default input example")
+        @Html.Bootstrap().Input().AsFormControl().Size(FormControlSize.Sm).Placeholder(".form-control-sm").Attribute("aria-label", ".form-control-sm example")
     }
     @Html.Bootstrap().Heading2("Disabled")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput().Placeholder("Disabled input").Disabled()
-        @Html.Bootstrap().FormInput().Value("Disabled readonly input").Disabled().Readonly()
+        @Html.Bootstrap().Input().AsFormControl().Placeholder("Disabled input").Attribute("aria-label", "Disabled input example").Disabled()
+        @Html.Bootstrap().Input().AsFormControl().Value("Disabled readonly input").Attribute("aria-label", "Disabled input example").Disabled().Readonly()
     }
     @Html.Bootstrap().Heading2("Readonly")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput().Value("Readonly input here...").Readonly()
+        @Html.Bootstrap().Input().AsFormControl().Value("Readonly input here...").Attribute("aria-label", "readonly input example").Readonly()
     }
     @Html.Bootstrap().Heading2("Readonly plain text")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput("Email").Value("email@example.com").PlainText().Readonly()
-        @Html.Bootstrap().FormInput("Password").Type(FormInputType.Password)
+        @using (Html.Bootstrap().Row().Margin(Margin.Bottom, 3).Begin())
+        {
+            @Html.Bootstrap().Label("Email", "staticEmail").ColumnLabel().Columnize(2, Breakpoint.Small)
+            @Html.Bootstrap().FormInput().Id("staticEmail").Value("email@example.com").PlainText().Readonly().Columnize(10, Breakpoint.Small)
+        }
+        @using (Html.Bootstrap().Row().Margin(Margin.Bottom, 3).Begin())
+        {
+            @Html.Bootstrap().Label("Password", "inputPassword").ColumnLabel().Columnize(2, Breakpoint.Small)
+            @Html.Bootstrap().FormInput().Type(FormInputType.Password).Id("inputPassword").Columnize(10, Breakpoint.Small)
+        }
     }
     @Html.Bootstrap().Heading2("File input")
     @using (Html.Bootstrap().Div().Begin())
     {
-        @Html.Bootstrap().FormInput("Default file input example").Type(FormInputType.File)
-        @Html.Bootstrap().FormInput("Multiple files input example").Type(FormInputType.File).Multiple()
-        @Html.Bootstrap().FormInput("Disabled file input example").Type(FormInputType.File).Disabled()
-        @Html.Bootstrap().FormInput("Small file input example").Type(FormInputType.File).Size(FormControlSize.Sm)
+        @Html.Bootstrap().FormInput("Default file input example").Type(FormInputType.File).Margin(Margin.Bottom, 3)
+        @Html.Bootstrap().FormInput("Multiple files input example").Type(FormInputType.File).Margin(Margin.Bottom, 3).Multiple()
+        @Html.Bootstrap().FormInput("Disabled file input example").Type(FormInputType.File).Margin(Margin.Bottom, 3).Disabled()
+        @Html.Bootstrap().FormInput("Small file input example").Type(FormInputType.File).Margin(Margin.Bottom, 3).Size(FormControlSize.Sm)
         @Html.Bootstrap().FormInput("Large file input example").Type(FormInputType.File).Size(FormControlSize.Lg)
     }
     @Html.Bootstrap().Heading2("Color")

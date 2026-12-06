@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 
 namespace FluentBootstrapCore.Components
 {
@@ -25,12 +25,15 @@ namespace FluentBootstrapCore.Components
             };
             button.MergeAttribute("type", "button");
             button.MergeAttribute("data-bs-toggle", "collapse");
+            button.MergeAttribute("aria-expanded", Show);
             if (!Show)
                 button.AddCss(Css.Collapsed);
             h2.Content = button;
 
             var accordionCollapse = new HtmlElement("div", Css.AccordionCollapse, Css.Collapse);
             accordionCollapse.GenerateId();
+            accordionCollapse.MergeAttribute("aria-labelledby", h2.Id);
+            button.MergeAttribute("aria-controls", accordionCollapse.Id);
 
             if (ParentId != null)
                 accordionCollapse.MergeAttribute("data-bs-parent", $"#{ParentId}");

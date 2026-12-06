@@ -11,6 +11,15 @@ namespace FluentBootstrapCore.Extensions
 {
     public static class InterfaceExtensions
     {
+        public static BootstrapContent<TComponent> AsFormControl<TComponent>(
+            this BootstrapContent<TComponent> bootstrapContent,
+            bool value = true)
+            where TComponent : SingleComponent, ICanBeFormControl
+        {
+            bootstrapContent.Component.IsFormControl = value;
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Disabled<TComponent>(
             this BootstrapContent<TComponent> bootstrapContent,
             bool value = true)

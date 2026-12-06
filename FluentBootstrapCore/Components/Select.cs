@@ -36,14 +36,14 @@ namespace FluentBootstrapCore.Components
 
         protected override void PreBuild()
         {
-            if (Name != null)
+            if (!string.IsNullOrEmpty(Name))
                 MergeAttribute("name", Name);
             if (Multiple)
                 MergeAttribute("multiple");
             if (Disabled)
                 MergeAttribute("disabled");
             if (Required)
-                MergeAttribute("required", true);
+                MergeAttribute("required");
             if (Invalid)
                 AddCss(Css.IsInvalid);
             if (Valid)

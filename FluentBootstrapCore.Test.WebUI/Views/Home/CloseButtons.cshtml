@@ -15,7 +15,7 @@
 
     <hr />
     @Html.Bootstrap().Heading2("White variant")
-    using (Html.Bootstrap().Div().Css($"{Css.BgDark} {Css.P3}").Begin())
+    using (Html.Bootstrap().Div().Background(BgColor.Dark).Padding(3).Begin())
     {
         @Html.Bootstrap().CloseButton().White()
         @Html.Bootstrap().CloseButton().White().Disabled()

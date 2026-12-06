@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 using FluentBootstrapCore.Options;
@@ -57,9 +57,15 @@ namespace FluentBootstrapCore.Components
                 return span.ToHtml();
             }
 
-            popover.MergeAttribute("tabindex", 0);
+            // Only a link without href needs tabindex to be focusable (required for dismiss-on-next-click)
+            if (isLink)
+                popover.MergeAttribute("tabindex", 0);
+
             popover.MergeAttribute("data-bs-toggle", "popover");
             popover.MergeAttribute("data-bs-content", PopoverContent);
+
+            if (Container != null)
+                popover.MergeAttribute("data-bs-container", Container);
 
             if (Direction != null)
                 popover.MergeAttribute("data-bs-placement", Direction.GetDescription());

@@ -78,6 +78,27 @@ namespace FluentBootstrapCore
             var list = new List(listType);
             return new BootstrapContent<List>(HtmlHelper, list);
         }
+
+        /// <summary>
+        /// Description list laid out with the grid (<c>dl.row</c>); its <c>dt</c>/<c>dd</c> children get column classes.
+        /// </summary>
+        public BootstrapContent<DescriptionList> DescriptionList()
+        {
+            var descriptionList = new DescriptionList();
+            return new BootstrapContent<DescriptionList>(HtmlHelper, descriptionList);
+        }
+
+        /// <summary>
+        /// Attribution of a blockquote (<c>figcaption.blockquote-footer</c>) for use inside a <c>figure</c> next to the blockquote.
+        /// </summary>
+        public BootstrapContent<HtmlElement> BlockquoteFooter(object? content = null)
+        {
+            var footer = new HtmlElement("figcaption", Css.BlockquoteFooter)
+            {
+                Content = content
+            };
+            return new BootstrapContent<HtmlElement>(HtmlHelper, footer);
+        }
         #endregion
 
         public BootstrapContent<Image> Image(string src, string? alt = null)
@@ -520,6 +541,15 @@ namespace FluentBootstrapCore
                 SelectList = selectList
             };
             return new BootstrapContent<Select>(helper, select);
+        }
+
+        /// <summary>
+        /// Loading spinner (<c>div.spinner-border</c> or <c>div.spinner-grow</c>; pass <paramref name="inline"/> = <c>true</c> for a <c>span</c> inside buttons).
+        /// </summary>
+        public BootstrapContent<Spinner> Spinner(SpinnerType type = SpinnerType.Border, bool inline = false)
+        {
+            var spinner = new Spinner(inline) { Type = type };
+            return new BootstrapContent<Spinner>(HtmlHelper, spinner);
         }
 
         public BootstrapContent<Table> Table()

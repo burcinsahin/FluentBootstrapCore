@@ -30,7 +30,7 @@
 <br />
 
 @Html.Bootstrap().Heading3("With captions")
-@using (var carousel = Html.Bootstrap().Carousel().Indicators().Controls().Begin())
+@using (var carousel = Html.Bootstrap().Carousel().Ride(CarouselRide.Never).Indicators().Controls().Begin())
 {
     @carousel.CarouselItem("https://picsum.photos/seed/carousel1/800/400", "First slide", "First slide label", "Some representative placeholder content for the first slide.")
     @carousel.CarouselItem("https://picsum.photos/seed/carousel2/800/400", "Second slide", "Second slide label", "Some representative placeholder content for the second slide.")
