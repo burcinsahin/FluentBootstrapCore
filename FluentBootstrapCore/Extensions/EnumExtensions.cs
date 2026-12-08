@@ -16,7 +16,14 @@ namespace FluentBootstrapCore.Extensions
                 var items = new List<string>();
                 foreach (Enum enumVal in Enum.GetValues(value.GetType()))
                 {
-                    if (Convert.ToInt64(enumVal) == 0)
+                    var bits = Convert.ToInt64(enumVal);
+                    if (bits == 0)
+                        continue;
+
+                    // Composite values without a description of their own (e.g. Absolute.TopStart = Top0 | Start0)
+                    // are covered by their single-bit members. Composites with a description (e.g. Border.All1) still count.
+                    var isComposite = (bits & (bits - 1)) != 0;
+                    if (isComposite && value.GetType().GetField(enumVal.ToString())?.GetCustomAttribute<DescriptionAttribute>() == null)
                         continue;
 
                     var description = enumVal.GetDescription();

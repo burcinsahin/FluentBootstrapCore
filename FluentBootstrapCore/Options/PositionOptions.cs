@@ -10,10 +10,17 @@ namespace FluentBootstrapCore.Options
         public Absolute? Absolute { get; set; }
         public Translate? Translate { get; set; }
         public Placement? Placement { get; set; }
+
+        /// <summary>
+        /// Renders the <see cref="Absolute"/> offsets (e.g. <c>top-0 end-0</c>) without a position class of their own,
+        /// for elements that are positioned by their own CSS, such as <c>.toast-container</c>.
+        /// </summary>
+        public bool OffsetOnly { get; set; }
+
         public override IEnumerable<string> GetCssList()
         {
-            if (Absolute.HasValue)
-                Position = Enums.Position.Absolute;
+            if (Absolute.HasValue && !OffsetOnly)
+                Position ??= Enums.Position.Absolute;
 
             var cssList = new List<string>();
 
