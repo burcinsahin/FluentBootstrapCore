@@ -1,4 +1,4 @@
-﻿@Html.Bootstrap().Heading2("Text alignment")
+@Html.Bootstrap().Heading2("Text alignment")
 @using (Html.Bootstrap().Div().Begin())
 {
     @Html.Bootstrap().Paragraph("Start aligned text on all viewport sizes.").AlignText(TextAlign.Start)
@@ -8,7 +8,7 @@
     @Html.Bootstrap().Paragraph("Start aligned text on viewports sized SM (small) or wider.").AlignText(TextAlign.Start, Breakpoint.Small)
     @Html.Bootstrap().Paragraph("Start aligned text on viewports sized MD (medium) or wider.").AlignText(TextAlign.Start, Breakpoint.Medium)
     @Html.Bootstrap().Paragraph("Start aligned text on viewports sized LG (large) or wider.").AlignText(TextAlign.Start, Breakpoint.Large)
-    @Html.Bootstrap().Paragraph("Start aligned text on viewports sized XL (extra-large) or wider.").AlignText(TextAlign.Start, Breakpoint.XXLarge)
+    @Html.Bootstrap().Paragraph("Start aligned text on viewports sized XL (extra-large) or wider.").AlignText(TextAlign.Start, Breakpoint.XLarge)
 }
 <hr />
 @Html.Bootstrap().Heading2("Text wrapping and overflow")

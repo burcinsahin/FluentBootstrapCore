@@ -1,4 +1,4 @@
-﻿@Html.Bootstrap().Heading1("Clearfix").Id("clearfix")
+@Html.Bootstrap().Heading1("Clearfix").Id("clearfix")
 @using (Html.Bootstrap().Container().Begin())
 {
     @using (Html.Bootstrap().Div().Background(BgColor.Info).Clearfix().Begin())
@@ -53,19 +53,19 @@
 @using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Div().Position(Fixed.Top).Content("fixed-top")
-    @Html.Bootstrap().Div().Position(Fixed.Bottom).Content("fixed-top")
+    @Html.Bootstrap().Div().Position(Fixed.Bottom).Content("fixed-bottom")
     @Html.Bootstrap().Div().Position(Sticky.Top).Content("sticky-top")
     @Html.Bootstrap().Div().Position(Sticky.Bottom).Content("sticky-bottom")
 
     @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.Small).Content("Stick to the top on viewports sized SM (small) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.Medium).Content("Stick to the top on viewports sized MD (medium) or wider")
-    @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.Large).Content("Stick to the top on viewports LG (large) or wider")
+    @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.Large).Content("Stick to the top on viewports sized LG (large) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.XLarge).Content("Stick to the top on viewports sized XL (extra-large) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Top, Breakpoint.XXLarge).Content("Stick to the top on viewports sized XXL (extra-extra-large) or wider")
 
     @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.Small).Content("Stick to the bottom on viewports sized SM (small) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.Medium).Content("Stick to the bottom on viewports sized MD (medium) or wider")
-    @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.Large).Content("Stick to the bottom on viewports LG (large) or wider")
+    @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.Large).Content("Stick to the bottom on viewports sized LG (large) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.XLarge).Content("Stick to the bottom on viewports sized XL (extra-large) or wider")
     @Html.Bootstrap().Div().Position(Sticky.Bottom, Breakpoint.XXLarge).Content("Stick to the bottom on viewports sized XXL (extra-extra-large) or wider")
 }
@@ -74,7 +74,7 @@
 @using (Html.Bootstrap().Container().Begin())
 {
     @Html.Bootstrap().Heading2("Example")
-    @Html.Bootstrap().Div().Ratio(Ratio._16x9).Content(Html.Bootstrap().IFrame("https://www.youtube.com/embed/zpOULjyy-n8?rel=0", title:"Youtube video", allowFullscreen:true))
+    @Html.Bootstrap().Div().Ratio(Ratio._16x9).Content(Html.Bootstrap().IFrame("https://www.youtube.com/embed/zpOULjyy-n8?rel=0", title:"YouTube video", allowFullscreen:true))
     <hr />
     @Html.Bootstrap().Heading2("Aspect ratios")
     @using (Html.Bootstrap().Div().Width(640).Begin())
