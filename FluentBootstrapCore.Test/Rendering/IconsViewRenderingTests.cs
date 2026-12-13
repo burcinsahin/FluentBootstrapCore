@@ -45,7 +45,7 @@ namespace FluentBootstrapCore.Test.Rendering
                 icon.ClassList.Contains("bi") &&
                 icon.ChildNodes.Length == 0);
 
-            var actual = icons.Select(icon => icon.ClassList.Single(c => c != "bi")).ToList();
+            var actual = icons.ConvertAll(icon => icon.ClassList.Single(c => c != "bi"));
             var expected = Enum.GetValues<IconType>().Select(type => "bi-" + GetDescription(type)).ToList();
 
             actual.Should().OnlyHaveUniqueItems("every icon type is listed once in the view");

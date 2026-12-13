@@ -1,14 +1,18 @@
-﻿using FluentBootstrapCore.Extensions;
+using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Extensions;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
     public class InputButton : ButtonComponent,
-        ICanHaveValue
+        ICanHaveValue,
+        ICanHaveButtonType
     {
         public InputButton() : base("input")
         {
         }
+
+        public ButtonType ButtonType { get; set; }
 
         public object? Value { get; set; }
 

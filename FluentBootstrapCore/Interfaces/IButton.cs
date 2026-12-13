@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 
 namespace FluentBootstrapCore.Interfaces
 {
@@ -6,8 +6,5 @@ namespace FluentBootstrapCore.Interfaces
         ICanHaveIcon,
         ICanHaveBadge,
         IButtonState,
-        IButtonOutlineState
-    {
-        ButtonType ButtonType { get; set; }
-    }
+        IButtonOutlineState;
 }

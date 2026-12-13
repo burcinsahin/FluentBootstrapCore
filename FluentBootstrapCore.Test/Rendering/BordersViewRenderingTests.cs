@@ -71,11 +71,11 @@ namespace FluentBootstrapCore.Test.Rendering
             var actual = await GetSectionsAsync("Opacity", level: 2);
             var expected = HtmlAssert.ParseFragments(
                 "<div>" +
-                $"<div class=\"border border-success p-2 mb-2\">This is default success border</div>" +
-                $"<div class=\"border border-success p-2 mb-2 border-opacity-75\">This is 75% opacity success border</div>" +
-                $"<div class=\"border border-success p-2 mb-2 border-opacity-50\">This is 50% opacity success border</div>" +
-                $"<div class=\"border border-success p-2 mb-2 border-opacity-25\">This is 25% opacity success border</div>" +
-                $"<div class=\"border border-success p-2 border-opacity-10\">This is 10% opacity success border</div>" +
+                "<div class=\"border border-success p-2 mb-2\">This is default success border</div>" +
+                "<div class=\"border border-success p-2 mb-2 border-opacity-75\">This is 75% opacity success border</div>" +
+                "<div class=\"border border-success p-2 mb-2 border-opacity-50\">This is 50% opacity success border</div>" +
+                "<div class=\"border border-success p-2 mb-2 border-opacity-25\">This is 25% opacity success border</div>" +
+                "<div class=\"border border-success p-2 border-opacity-10\">This is 10% opacity success border</div>" +
                 "</div>");
 
             actual.ShouldBeHtmlEquivalentTo(expected);

@@ -1,4 +1,5 @@
-﻿using FluentBootstrapCore.Interfaces;
+using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Components
 {
@@ -10,15 +11,15 @@ namespace FluentBootstrapCore.Components
         {
         }
 
+        public NavStyle Style { get; set; }
+
+        public NavLayout Layout { get; set; }
+
         protected override void PreBuild()
         {
+            NavCss.Apply(this);
             if (HasParent<CardHeader>())
-            {
-                if (CssClasses.Contains(Css.NavTabs))
-                    AddCss(Css.CardHeaderTabs);
-                else if (CssClasses.Contains(Css.NavPills))
-                    AddCss(Css.CardHeaderPills);
-            }
+                NavCss.ApplyCardHeader(this);
             base.PreBuild();
         }
     }
