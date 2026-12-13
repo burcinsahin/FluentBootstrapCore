@@ -10,7 +10,7 @@ namespace FluentBootstrapCore.Test.Rendering
     /// so the whole container is compared. The expected HTML is the docs HTML; the intentional deviations
     /// are marked with "DEVIATION" comments:
     /// the view wraps the examples of a section in a container (and, for some, in a plain div).
-    /// Not covered: "Stretched link" (its examples use remote images and custom components that are not in the docs).
+    /// The view's images are picsum.photos images (the docs use placeholder images).
     /// </summary>
     [TestClass]
     public class HelpersViewRenderingTests
@@ -230,6 +230,67 @@ namespace FluentBootstrapCore.Test.Rendering
                 """);
 
             actual.NormalizeIds().ShouldBeHtmlEquivalentTo(expected.NormalizeIds());
+        }
+        #endregion
+
+        #region Stretched link
+        [TestMethod]
+        public async Task StretchedLink_Should_MatchBootstrapDocs()
+        {
+            var actual = await GetSectionsAsync("Stretched link");
+
+            // DEVIATION: picsum.photos images with alt="photo" (the docs use placeholder images), the link button has
+            // role="button" (LinkButton always renders it, like the docs Buttons examples), and the view puts the
+            // docs examples (card, custom component, columns, identifying the containing block) in one container.
+            var expected = HtmlAssert.ParseFragments("""
+                <div class="container">
+                  <div class="card" style="width: 18rem;">
+                    <img src="http://picsum.photos/200" alt="photo" class="card-img-top">
+                    <div class="card-body">
+                      <h5 class="card-title">Card with stretched link</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                      <a href="#" class="btn btn-primary stretched-link" role="button">Go somewhere</a>
+                    </div>
+                  </div>
+                  <br>
+                  <div class="d-flex position-relative">
+                    <img src="http://picsum.photos/200" alt="photo" class="flex-shrink-0 me-3">
+                    <div>
+                      <h5 class="mt-0">Custom component with stretched link</h5>
+                      <p>This is some placeholder content for the custom component. It is intended to mimic what some real-world content would look like, and we're using it here to give the component a bit of body and size.</p>
+                      <a href="#" class="stretched-link">Go somewhere</a>
+                    </div>
+                  </div>
+                  <br>
+                  <div class="row g-0 bg-light position-relative">
+                    <div class="col-md-6 mb-md-0 p-md-4">
+                      <img src="http://picsum.photos/200" alt="photo" class="w-100">
+                    </div>
+                    <div class="col-md-6 p-4 ps-md-0">
+                      <h5 class="mt-0">Columns with stretched link</h5>
+                      <p>Another instance of placeholder content for this other custom component. It is intended to mimic what some real-world content would look like, and we're using it here to give the component a bit of body and size.</p>
+                      <a href="#" class="stretched-link">Go somewhere</a>
+                    </div>
+                  </div>
+                  <hr>
+                  <h2>Identifying the containing block</h2>
+                  <div class="card" style="width: 18rem;">
+                    <img src="http://picsum.photos/200" alt="photo" class="card-img-top">
+                    <div class="card-body">
+                      <h5 class="card-title">Card with stretched links</h5>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                      <p class="card-text">
+                        <a href="#" class="stretched-link text-danger" style="position: relative;">Stretched link will not work here, because <code>position: relative</code> is added to the link</a>
+                      </p>
+                      <p class="card-text bg-light" style="transform: rotate(0);">
+                        This <a href="#" class="text-warning stretched-link">stretched link</a> will only be spread over the <code>p</code>-tag, because a transform is applied to it.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                """);
+
+            actual.ShouldBeHtmlEquivalentTo(expected);
         }
         #endregion
 
