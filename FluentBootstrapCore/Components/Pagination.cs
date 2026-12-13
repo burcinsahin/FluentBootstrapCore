@@ -21,6 +21,18 @@ namespace FluentBootstrapCore.Components
         {
         }
 
+        public Pagination AddPageItem(string? href, object? content, bool active = false, bool disabled = false)
+        {
+            AddChild(new PageItem
+            {
+                Href = href,
+                Content = content,
+                Active = active,
+                Disabled = disabled
+            });
+            return this;
+        }
+
         protected override void PreBuild()
         {
             var list = new HtmlElement("ul", Css.Pagination);
