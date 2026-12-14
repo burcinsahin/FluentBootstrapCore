@@ -1,25 +1,22 @@
 using FluentBootstrapCore.Components;
 using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
+using System;
 
 namespace FluentBootstrapCore.Extensions
 {
     public static class LayoutExtensions
     {
         #region Container
-        // TODO: ContainerSize now has Default (container) and Fluid (container-fluid) members, so Fluid() below
-        // duplicates Responsive(ContainerSize.Fluid). Consider removing Fluid() (and possibly the Form ContainerFluid() extension)
-        // and keeping a single way of choosing the container type.
         public static BootstrapContent<Container> Fluid(this BootstrapContent<Container> bootstrapContent)
-        {
-            bootstrapContent.Component.RemoveCss(Css.Container);
-            bootstrapContent.Component.AddCss(Css.ContainerFluid);
-            return bootstrapContent;
-        }
+            => bootstrapContent.Responsive(ContainerSize.Fluid);
 
         public static BootstrapContent<Container> Responsive(this BootstrapContent<Container> bootstrapContent, ContainerSize size)
         {
-            bootstrapContent.Component.RemoveCss(Css.Container);
+            // Only one container class can apply, so the last call wins
+            foreach (var other in Enum.GetValues<ContainerSize>())
+                bootstrapContent.Component.RemoveCss(other.GetCssDescription());
+
             bootstrapContent.Component.AddCss(size.GetCssDescription());
             return bootstrapContent;
         }

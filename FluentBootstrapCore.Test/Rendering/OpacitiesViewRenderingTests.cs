@@ -1,6 +1,5 @@
 using AngleSharp.Dom;
 using Microsoft.AspNetCore.Mvc.Testing;
-using System.Text;
 
 namespace FluentBootstrapCore.Test.Rendering
 {

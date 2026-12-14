@@ -1,5 +1,3 @@
-using FluentBootstrapCore.Components;
-
 namespace FluentBootstrapCore.Extensions
 {
     public static class ScrollspyExtensions
