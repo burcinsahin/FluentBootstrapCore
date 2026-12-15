@@ -16,18 +16,7 @@ namespace FluentBootstrapCore.Options
             _styles = [];
         }
 
-        public virtual IEnumerable<string> GetCssList()
-        {
-            //TODO: Implement reflection to add css for all props
-            //foreach (var propertyInfo in GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-            //{
-            //    if (propertyInfo.PropertyType.IsSubclassOf(typeof(Enum)))
-            //    {
-            //        var e = (Enum)propertyInfo.GetValue(this);
-            //    }
-            //}
-            return _cssList;
-        }
+        public virtual IEnumerable<string> GetCssList() => _cssList;
 
         public virtual Dictionary<string, object>? GetStyles() => _styles;
 
