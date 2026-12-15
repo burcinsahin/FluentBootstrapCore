@@ -552,6 +552,18 @@ namespace FluentBootstrapCore
             return new BootstrapContent<Spinner>(HtmlHelper, spinner);
         }
 
+        public BootstrapContent<Toast> Toast()
+        {
+            var toast = new Toast();
+            return new BootstrapContent<Toast>(HtmlHelper, toast);
+        }
+
+        public BootstrapContent<ToastContainer> ToastContainer()
+        {
+            var toastContainer = new ToastContainer();
+            return new BootstrapContent<ToastContainer>(HtmlHelper, toastContainer);
+        }
+
         public BootstrapContent<Table> Table()
         {
             var table = new Table();

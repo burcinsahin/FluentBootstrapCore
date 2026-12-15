@@ -1,4 +1,4 @@
-﻿using FluentBootstrapCore.Enums;
+using FluentBootstrapCore.Enums;
 using System.Collections.Generic;
 
 namespace FluentBootstrapCore.Options
@@ -23,6 +23,7 @@ namespace FluentBootstrapCore.Options
         }
         public override IEnumerable<string> GetCssList()
         {
+            _cssList.Clear();
             AddCssFor(TextAlign);
             AddCssFor(TextWrap);
             AddCssFor(TextTransform);

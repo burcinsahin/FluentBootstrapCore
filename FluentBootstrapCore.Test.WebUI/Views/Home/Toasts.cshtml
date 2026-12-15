@@ -1,0 +1,191 @@
+<style>
+    .bd-example-toasts {
+        min-height: 240px;
+    }
+</style>
+@{
+    const string toastImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='100%25' height='100%25' fill='%23007aff'/%3E%3C/svg%3E";
+}
+@using (Html.Bootstrap().Container().Begin())
+{
+    @Html.Bootstrap().Heading1("Toasts")
+
+    @Html.Bootstrap().Heading2("Examples").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+
+    @Html.Bootstrap().Heading3("Basic").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var toast = Html.Bootstrap().Toast().Show().Begin())
+    {
+        @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("11 mins ago")
+        @toast.ToastBody("Hello, world! This is a toast message.")
+    }
+
+    @Html.Bootstrap().Heading3("Live example").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @Html.Bootstrap().Button("Show live toast").Id("liveToastBtn")
+
+    @using (var toastContainer = Html.Bootstrap().ToastContainer().Position(Position.Fixed, Absolute.BottomEnd).Padding(3).Begin())
+    {
+        @using (var toast = toastContainer.Toast().Id("liveToast").Begin())
+        {
+            @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("11 mins ago")
+            @toast.ToastBody("Hello, world! This is a toast message.")
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Translucent").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    <div class="bg-dark p-3">
+        @using (var toast = Html.Bootstrap().Toast().Show().Begin())
+        {
+            @using (toast.ToastHeader().Dismissible(false).Begin())
+            {
+                @Html.Bootstrap().Image(toastImage, "...").Border(borderRadius: BorderRadius.Rounded).Margin(Margin.End, 2)
+                @Html.Bootstrap().Element("strong", "Bootstrap").Margin(Margin.End)
+                @Html.Bootstrap().Element("small", "11 mins ago").Color(TextColor.Muted)
+                @Html.Bootstrap().CloseButton().Dismiss("toast")
+            }
+            @toast.ToastBody("Hello, world! This is a toast message.")
+        }
+    </div>
+
+    @Html.Bootstrap().Heading3("Stacking").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var toastContainer = Html.Bootstrap().ToastContainer().Position(Position.Static).Begin())
+    {
+        @using (var toast = toastContainer.Toast().Show().Begin())
+        {
+            @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("just now", TextColor.Muted)
+            @toast.ToastBody("See? Just like this.")
+        }
+
+        @using (var toast = toastContainer.Toast().Show().Begin())
+        {
+            @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("2 seconds ago", TextColor.Muted)
+            @toast.ToastBody("Heads up, toasts will stack automatically")
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Custom content").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var toast = Html.Bootstrap().Toast().Show().AlignItems(AlignItems.Center).Begin())
+    {
+        @using (Html.Bootstrap().Div().Display(Display.Flex).Begin())
+        {
+            @toast.ToastBody("Hello, world! This is a toast message.")
+            @Html.Bootstrap().CloseButton().Dismiss("toast").Margin(Margin.End, 2).Margin(Margin.All)
+        }
+    }
+    <hr />
+    @using (var toast = Html.Bootstrap().Toast().Show().Begin())
+    {
+        @using (toast.ToastBody("Hello, world! This is a toast message.").Begin())
+        {
+            @using (Html.Bootstrap().Div().Margin(Margin.Top, 2).Padding(Padding.Top, 2).Border(Border.Top).Begin())
+            {
+                @Html.Bootstrap().Button("Take action").Size(ButtonSize.Small)
+                @Html.Bootstrap().Button("Close").State(ButtonState.Secondary).Size(ButtonSize.Small).Attribute("data-bs-dismiss", "toast")
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading3("Color schemes").Margin(Margin.Top, 4).Margin(Margin.Bottom, 3)
+    @using (var toast = Html.Bootstrap().Toast().Show().AlignItems(AlignItems.Center).TextBackground(TextBgState.Primary).Border(Border.NoAll).Begin())
+    {
+        @using (Html.Bootstrap().Div().Display(Display.Flex).Begin())
+        {
+            @toast.ToastBody("Hello, world! This is a toast message.")
+            @Html.Bootstrap().CloseButton().White().Dismiss("toast").Margin(Margin.End, 2).Margin(Margin.All)
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Placement").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    <form>
+        <div class="mb-3">
+            <label for="selectToastPlacement">Toast placement</label>
+            <select class="form-select mt-2" id="selectToastPlacement">
+                <option value="" selected>Select a position...</option>
+                <option value="top-0 start-0">Top left</option>
+                <option value="top-0 start-50 translate-middle-x">Top center</option>
+                <option value="top-0 end-0">Top right</option>
+                <option value="top-50 start-0 translate-middle-y">Middle left</option>
+                <option value="top-50 start-50 translate-middle">Middle center</option>
+                <option value="top-50 end-0 translate-middle-y">Middle right</option>
+                <option value="bottom-0 start-0">Bottom left</option>
+                <option value="bottom-0 start-50 translate-middle-x">Bottom center</option>
+                <option value="bottom-0 end-0">Bottom right</option>
+            </select>
+        </div>
+    </form>
+    @using (Html.Bootstrap().Div().Attribute("aria-live", "polite").Attribute("aria-atomic", "true").Background(BgColor.Dark).Position(Position.Relative).Css("bd-example-toasts").Begin())
+    {
+        @using (var toastContainer = Html.Bootstrap().ToastContainer().Padding(3).Id("toastPlacement").Begin())
+        {
+            @using (var toast = toastContainer.Toast().Show().Begin())
+            {
+                @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("11 mins ago").Dismissible(false)
+                @toast.ToastBody("Hello, world! This is a toast message.")
+            }
+        }
+    }
+
+    <hr />
+    @using (Html.Bootstrap().Div().Css("bd-example-toasts").Padding(Padding.All, 0).Begin())
+    {
+        @using (Html.Bootstrap().Div().Attribute("aria-live", "polite").Attribute("aria-atomic", "true").Position(Position.Relative).Begin())
+        {
+            @using (var toastContainer = Html.Bootstrap().ToastContainer().Offset(Absolute.TopEnd).Padding(3).Begin())
+            {
+                @using (var toast = toastContainer.Toast().Show().Begin())
+                {
+                    @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("just now", TextColor.Muted)
+                    @toast.ToastBody("See? Just like this.")
+                }
+
+                @using (var toast = toastContainer.Toast().Show().Begin())
+                {
+                    @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("2 seconds ago", TextColor.Muted)
+                    @toast.ToastBody("Heads up, toasts will stack automatically")
+                }
+            }
+        }
+    }
+
+    <hr />
+    @using (Html.Bootstrap().Div().Css("bd-example-toasts").Padding(Padding.All, 0).Display(Display.Flex).Begin())
+    {
+        @using (Html.Bootstrap().Div().Attribute("aria-live", "polite").Attribute("aria-atomic", "true").Display(Display.Flex).JustifyContent(JustifyContent.Center).AlignItems(AlignItems.Center).Width(Width._100).Begin())
+        {
+            @using (var toast = Html.Bootstrap().Toast().Show().Begin())
+            {
+                @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("11 mins ago")
+                @toast.ToastBody("Hello, world! This is a toast message.")
+            }
+        }
+    }
+
+    @Html.Bootstrap().Heading2("Accessibility").Margin(Margin.Top, 5).Margin(Margin.Bottom, 3)
+    @using (var toast = Html.Bootstrap().Toast().Show().AutoHide(false).Begin())
+    {
+        @toast.ToastHeader("Bootstrap").Image(toastImage, "...").Time("11 mins ago")
+        @toast.ToastBody("Hello, world! This is a toast message.")
+    }
+}
+<script>
+    const toastTrigger = document.getElementById('liveToastBtn')
+    const toastLiveExample = document.getElementById('liveToast')
+    if (toastTrigger && toastLiveExample) {
+        toastTrigger.addEventListener('click', () => {
+            const toast = new bootstrap.Toast(toastLiveExample)
+
+            toast.show()
+        })
+    }
+
+    const toastPlacement = document.getElementById('toastPlacement')
+    const selectToastPlacement = document.getElementById('selectToastPlacement')
+    if (toastPlacement && selectToastPlacement instanceof HTMLSelectElement) {
+        selectToastPlacement.addEventListener('change', function () {
+            if (!toastPlacement.dataset.originalClass) {
+                toastPlacement.dataset.originalClass = toastPlacement.className
+            }
+
+            toastPlacement.className = `${toastPlacement.dataset.originalClass} ${selectToastPlacement.value}`
+        })
+    }
+</script>

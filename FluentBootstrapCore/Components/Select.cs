@@ -68,7 +68,7 @@ namespace FluentBootstrapCore.Components
                     options.Add(option);
                     if (SelectedValue != null)
                     {
-                        if (option.GetAttribute("value") == SelectedValue.ToString())
+                        if (item.Value == SelectedValue.ToString())
                             option.Selected = true;
                     }
                     AddChild(option);

@@ -8,35 +8,6 @@ namespace FluentBootstrapCore.Extensions
 {
     public static class InputExtensions
     {
-        //TODO: Move related methods to InterfaceExtensions
-        public static BootstrapContent<TComponent> Checked<TComponent>(this BootstrapContent<TComponent> bootstrapContent, bool value = true)
-            where TComponent : SingleComponent, ICanBeChecked
-        {
-            bootstrapContent.Component.Checked = value;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> MaxLength<TComponent>(this BootstrapContent<TComponent> bootstrapContent, short maxLength = 100)
-            where TComponent : SingleComponent, ICanHaveMaxLength
-        {
-            bootstrapContent.Component.MaxLength = maxLength;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Required<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
-            where TComponent : SingleComponent, ICanBeRequired
-        {
-            bootstrapContent.Component.Required = true;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Readonly<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
-            where TComponent : SingleComponent, ICanBeReadonly
-        {
-            bootstrapContent.Component.Readonly = true;
-            return bootstrapContent;
-        }
-
         public static BootstrapContent<TComponent> Type<TComponent>(this BootstrapContent<TComponent> bootstrapContent, FormInputType type)
             where TComponent : FormInput
         {
@@ -57,54 +28,9 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
-        /// <summary>
-        /// Sets the <c>placeholder</c> attribute: the hint text shown inside an empty input.
-        /// </summary>
-        /// <remarks>
-        /// Not to be confused with <c>AsPlaceholder</c>, which adds the Bootstrap <c>placeholder</c> CSS class
-        /// to build loading placeholders.
-        /// </remarks>
-        /// <param name="bootstrapContent">The form control.</param>
-        /// <param name="placeholder">The hint text.</param>
-        /// <returns>The same component, for chaining.</returns>
-        public static BootstrapContent<TComponent> Placeholder<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string placeholder)
-            where TComponent : SingleComponent, ICanHavePlaceholder
-        {
-            bootstrapContent.Component.Placeholder = placeholder;
-            return bootstrapContent;
-        }
-
         public static BootstrapContent<FormCheck> Switch(this BootstrapContent<FormCheck> bootstrapContent)
         {
             bootstrapContent.Component.Switch = true;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Inline<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
-            where TComponent : SingleComponent, ICanBeInline
-        {
-            bootstrapContent.Component.Inline = true;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Reverse<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
-            where TComponent : SingleComponent, ICanBeReverse
-        {
-            bootstrapContent.Component.Reverse = true;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Title<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string? title)
-            where TComponent : SingleComponent, ICanHaveTitle
-        {
-            bootstrapContent.Component.Title = title;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> FormText<TComponent>(this BootstrapContent<TComponent> bootstrapContent, string? text)
-            where TComponent : SingleComponent, ICanHaveFormText
-        {
-            bootstrapContent.Component.FormText = text;
             return bootstrapContent;
         }
 
@@ -120,23 +46,9 @@ namespace FluentBootstrapCore.Extensions
             return bootstrapContent;
         }
 
-        public static BootstrapContent<TComponent> Height<TComponent>(this BootstrapContent<TComponent> bootstrapContent, short height)
-            where TComponent : SingleComponent, ICanHaveHeight
-        {
-            bootstrapContent.Component.Height = height;
-            return bootstrapContent;
-        }
-
         public static BootstrapContent<FormInput> PlainText(this BootstrapContent<FormInput> bootstrapContent)
         {
             bootstrapContent.Component.PlainText = true;
-            return bootstrapContent;
-        }
-
-        public static BootstrapContent<TComponent> Multiple<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
-            where TComponent : SingleComponent, ICanBeMultiple
-        {
-            bootstrapContent.Component.Multiple = true;
             return bootstrapContent;
         }
 
