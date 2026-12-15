@@ -1,4 +1,5 @@
 using FluentBootstrapCore.Components;
+using FluentBootstrapCore.Enums;
 using FluentBootstrapCore.Interfaces;
 
 namespace FluentBootstrapCore.Extensions
@@ -8,29 +9,28 @@ namespace FluentBootstrapCore.Extensions
         public static BootstrapContent<TComponent> Tabs<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
             where TComponent : BootstrapComponent, INav
         {
-            //TODO: Move Tabs, Pills etc. to INav as properties
-            bootstrapContent.Component.AddCss(Css.NavTabs);
+            bootstrapContent.Component.Style = NavStyle.Tabs;
             return bootstrapContent;
         }
 
         public static BootstrapContent<TComponent> Pills<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
             where TComponent : BootstrapComponent, INav
         {
-            bootstrapContent.Component.AddCss(Css.NavPills);
+            bootstrapContent.Component.Style = NavStyle.Pills;
             return bootstrapContent;
         }
 
         public static BootstrapContent<TComponent> Fill<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
             where TComponent : BootstrapComponent, INav
         {
-            bootstrapContent.Component.AddCss(Css.NavFill);
+            bootstrapContent.Component.Layout = NavLayout.Fill;
             return bootstrapContent;
         }
 
         public static BootstrapContent<TComponent> Justified<TComponent>(this BootstrapContent<TComponent> bootstrapContent)
             where TComponent : BootstrapComponent, INav
         {
-            bootstrapContent.Component.AddCss(Css.NavJustified);
+            bootstrapContent.Component.Layout = NavLayout.Justified;
             return bootstrapContent;
         }
 

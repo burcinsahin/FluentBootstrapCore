@@ -7,14 +7,7 @@ namespace FluentBootstrapCore.Extensions
         #region Pagination
         public static BootstrapContent<Pagination> AddPageItem(this BootstrapContent<Pagination> bootstrapContent, string? href, object? content, bool active = false, bool disabled = false)
         {
-            var pageItem = new PageItem
-            {
-                Href = href,
-                Content = content,
-                Active = active,
-                Disabled = disabled
-            };
-            bootstrapContent.Component.AddChild(pageItem);
+            bootstrapContent.Component.AddPageItem(href, content, active, disabled);
             return bootstrapContent;
         }
         #endregion

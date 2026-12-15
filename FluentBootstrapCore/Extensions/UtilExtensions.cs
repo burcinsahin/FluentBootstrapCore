@@ -181,6 +181,33 @@ namespace FluentBootstrapCore.Extensions
             options.Position = position;
             return bootstrapContent;
         }
+        /// <summary>
+        /// Positions the element with an explicit position (e.g. <c>position-fixed</c>) and offsets (e.g. <c>bottom-0 end-0</c>).
+        /// </summary>
+        public static BootstrapContent<TComponent> Position<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Position position, Absolute offset, Translate? translate = null)
+            where TComponent : BootstrapComponent
+        {
+            var options = bootstrapContent.Component.GetOptions<PositionOptions>();
+            options.Position = position;
+            options.Absolute = offset;
+            options.Translate = translate;
+            return bootstrapContent;
+        }
+
+        /// <summary>
+        /// Adds only the offset classes (e.g. <c>top-0 end-0</c>), without a position class. For elements that are positioned
+        /// by their own CSS, such as <c>.toast-container</c>.
+        /// </summary>
+        public static BootstrapContent<TComponent> Offset<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Absolute offset, Translate? translate = null)
+            where TComponent : BootstrapComponent
+        {
+            var options = bootstrapContent.Component.GetOptions<PositionOptions>();
+            options.Absolute = offset;
+            options.Translate = translate;
+            options.OffsetOnly = true;
+            return bootstrapContent;
+        }
+
         public static BootstrapContent<TComponent> Position<TComponent>(this BootstrapContent<TComponent> bootstrapContent, Absolute absolutePos, Translate? translate = null)
             where TComponent : BootstrapComponent
         {

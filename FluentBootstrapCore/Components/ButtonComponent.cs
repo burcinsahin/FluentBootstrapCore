@@ -12,7 +12,6 @@ namespace FluentBootstrapCore.Components
         ISizable<ButtonSize>
     {
         public ButtonState ButtonState { get; set; } = ButtonState.Primary;
-        public ButtonType ButtonType { get; set; }
         public ButtonOutlineState? OutlineState { get; set; }
         public IconType? IconType { get; set; }
         public Badge? Badge { get; set; }
@@ -21,7 +20,7 @@ namespace FluentBootstrapCore.Components
         public bool Disabled { get; set; }
         public ButtonSize? Size { get; set; }
 
-        protected override void PreBuild()//TODO: ButtonType at base?
+        protected override void PreBuild()
         {
             AddCss(ButtonState.GetCssDescription());
 

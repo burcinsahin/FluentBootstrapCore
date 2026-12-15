@@ -35,51 +35,48 @@ namespace FluentBootstrapCore.Components
             if (Size.HasValue)
                 popover.AddCss(Size.GetCssDescription());
 
-            if (Disabled)//TODO: declare popover as HtmlElement?
-            {
-                var span = new HtmlElement("span");
-                span.MergeAttribute("tabindex", 0);
+            // The element that carries the popover attributes
+            SingleComponent target = popover;
 
+            if (Disabled)
+            {
+                // Disabled elements don't fire events, so the popover is triggered by a wrapper
+                var span = new HtmlElement("span");
                 span.UtilityOptions.Add(new DisplayOptions()
                 {
                     Display = new EnumList<Display> { { Breakpoint.Default, Display.InlineBlock } }
                 });
 
-                span.MergeAttribute("data-bs-toggle", "popover");
-                span.MergeAttribute("data-bs-trigger", "hover focus");
-                span.MergeAttribute("data-bs-content", PopoverContent);
-
-                if (PopoverTitle != null)
-                    span.MergeAttribute("data-bs-title", PopoverTitle);
-
                 popover.Disabled = true;
                 span.Content = popover;
-                return span.ToHtml();
+                target = span;
             }
 
-            // Only a link without href needs tabindex to be focusable (required for dismiss-on-next-click)
-            if (isLink)
-                popover.MergeAttribute("tabindex", 0);
+            // A wrapper span, or a link without href, needs tabindex to be focusable (required for dismiss-on-next-click)
+            if (Disabled || isLink)
+                target.MergeAttribute("tabindex", 0);
 
-            popover.MergeAttribute("data-bs-toggle", "popover");
-            popover.MergeAttribute("data-bs-content", PopoverContent);
+            target.MergeAttribute("data-bs-toggle", "popover");
+            target.MergeAttribute("data-bs-content", PopoverContent);
 
             if (Container != null)
-                popover.MergeAttribute("data-bs-container", Container);
+                target.MergeAttribute("data-bs-container", Container);
 
             if (Direction != null)
-                popover.MergeAttribute("data-bs-placement", Direction.GetDescription());
+                target.MergeAttribute("data-bs-placement", Direction.GetDescription());
 
             if (CustomClass != null)
-                popover.MergeAttribute("data-bs-custom-class", CustomClass);
+                target.MergeAttribute("data-bs-custom-class", CustomClass);
 
             if (PopoverTitle != null)
-                popover.MergeAttribute("data-bs-title", PopoverTitle);
+                target.MergeAttribute("data-bs-title", PopoverTitle);
 
-            if (Dismissable)
-                popover.MergeAttribute("data-bs-trigger", "focus");
+            if (Disabled)
+                target.MergeAttribute("data-bs-trigger", "hover focus");
+            else if (Dismissable)
+                target.MergeAttribute("data-bs-trigger", "focus");
 
-            return popover.ToHtml();
+            return target.ToHtml();
         }
     }
 }

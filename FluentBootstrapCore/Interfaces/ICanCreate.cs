@@ -1,7 +1,5 @@
-﻿namespace FluentBootstrapCore.Interfaces
+namespace FluentBootstrapCore.Interfaces
 {
     public interface ICanCreate<TComponent>
-    {
-        //TODO: add generic constraint?
-    }
+        where TComponent : IHtmlComponent;
 }

@@ -7,8 +7,11 @@ namespace FluentBootstrapCore.Components
 {
     public class Button : ButtonComponent,
         ICanHaveValue,
-        ICanHaveName
+        ICanHaveName,
+        ICanHaveButtonType
     {
+        public ButtonType ButtonType { get; set; }
+
         public object? Value { get; set; }
 
         public Button()

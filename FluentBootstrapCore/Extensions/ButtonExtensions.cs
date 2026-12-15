@@ -18,7 +18,7 @@ namespace FluentBootstrapCore.Extensions
         }
 
         public static BootstrapContent<TComponent> Type<TComponent>(this BootstrapContent<TComponent> bootstrapContent, ButtonType type = ButtonType.Button)
-            where TComponent : BootstrapComponent, IButton
+            where TComponent : BootstrapComponent, ICanHaveButtonType
         {
             bootstrapContent.Component.ButtonType = type;
             return bootstrapContent;
