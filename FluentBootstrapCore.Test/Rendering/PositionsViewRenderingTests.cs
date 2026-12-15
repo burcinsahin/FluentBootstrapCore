@@ -8,7 +8,6 @@ namespace FluentBootstrapCore.Test.Rendering
     /// with the HTML of the Bootstrap 5.2 Position docs (https://getbootstrap.com/docs/5.2/utilities/position/).
     /// The expected HTML is the docs HTML; the intentional deviations are marked with "DEVIATION" comments:
     /// the view wraps the examples of a section in a plain div and gives the containers a light background and a height.
-    /// Not covered: "Examples" (the view's badge examples are marked as TODO in the view).
     /// </summary>
     [TestClass]
     public class PositionsViewRenderingTests
@@ -104,6 +103,32 @@ namespace FluentBootstrapCore.Test.Rendering
                 Absolute("bottom-0 end-0") +
                 "</div>" +
                 "</div>");
+
+            actual.ShouldBeHtmlEquivalentTo(expected);
+        }
+
+        [TestMethod]
+        public async Task Examples_Should_MatchBootstrapDocs()
+        {
+            var actual = await GetSectionsAsync("Examples", level: 2);
+
+            // DEVIATION: the view wraps the three buttons in a plain div and gives them a margin (m-3).
+            // DEVIATION: the "Alerts" dot has no "badge" class, because the Bootstrap Badge docs (Positioned) use a plain span for it.
+            var expected = HtmlAssert.ParseFragments("""
+                <div>
+                  <button type="button" class="btn btn-primary position-relative m-3">
+                    Mails <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary">+99 <span class="visually-hidden">unread messages</span></span>
+                  </button>
+
+                  <button type="button" class="btn btn-dark position-relative m-3">
+                    Marker <svg width="1em" height="1em" viewBox="0 0 16 16" class="position-absolute top-100 start-50 translate-middle mt-1" fill="#212529" xmlns="http://www.w3.org/2000/svg"><path d="M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+                  </button>
+
+                  <button type="button" class="btn btn-primary position-relative m-3">
+                    Alerts <span class="position-absolute top-0 start-100 translate-middle border border-light rounded-circle bg-danger p-2"><span class="visually-hidden">unread messages</span></span>
+                  </button>
+                </div>
+                """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
