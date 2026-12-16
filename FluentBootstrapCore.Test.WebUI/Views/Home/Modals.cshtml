@@ -42,6 +42,7 @@
 </script>
 @using (Html.Bootstrap().Container().Begin())
 {
+    @Html.Bootstrap().Heading1("Modal")
     @Html.Bootstrap().Heading2("Examples")
     @Html.Bootstrap().Heading3("Modal components")
     @using (var modal = Html.Bootstrap().Modal("Modal title").Fade(false).Display(Display.Block).Position(Position.Static).Begin())

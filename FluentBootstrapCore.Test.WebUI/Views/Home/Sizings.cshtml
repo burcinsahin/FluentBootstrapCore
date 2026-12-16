@@ -1,6 +1,7 @@
-﻿@Html.Bootstrap().Heading2("Relative to the parent")
 @using (Html.Bootstrap().Container().Begin())
 {
+@Html.Bootstrap().Heading1("Sizing")
+@Html.Bootstrap().Heading2("Relative to the parent")
     @using (Html.Bootstrap().Div().Begin())
     {
         @Html.Bootstrap().Div().Padding(3).Background(BgColor.Secondary).Width(Width._25).Content("Width 25%")
@@ -28,10 +29,7 @@
     {
         @Html.Bootstrap().Div().Width(100).Height(200).Height(Height.Max100).Background(BgColor.Info).Content("Max-height 100%")
     }
-}
 @Html.Bootstrap().Heading2("Relative to the viewport")
-@using (Html.Bootstrap().Container().Begin())
-{
     @Html.Bootstrap().Div().Width(Width.MinViewport100).Background(BgColor.Info).Content("Min-width 100vw")
     <br />
     @Html.Bootstrap().Div().Height(Height.MinViewport100).Background(BgColor.Info).Content("Min-height 100vh")

@@ -7,7 +7,7 @@ namespace FluentBootstrapCore.Test.Rendering
     /// Renders Views/Home/Interactions.cshtml through the real MVC pipeline and compares each section
     /// with the HTML of the Bootstrap 5.2 Interactions docs (https://getbootstrap.com/docs/5.2/utilities/interactions/).
     /// The expected HTML is the docs HTML; the intentional deviations are marked with "DEVIATION" comments:
-    /// the view wraps the examples of a section in a container.
+    /// the view wraps the whole page in a single container, so the examples of a section follow their heading directly.
     /// </summary>
     [TestClass]
     public class InteractionsViewRenderingTests
@@ -35,11 +35,9 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Text selection", level: 2);
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <p class="user-select-all">This paragraph will be entirely selected when clicked by the user.</p>
-                  <p class="user-select-auto">This paragraph has default select behavior.</p>
-                  <p class="user-select-none">This paragraph will not be selectable when clicked by the user.</p>
-                </div>
+                <p class="user-select-all">This paragraph will be entirely selected when clicked by the user.</p>
+                <p class="user-select-auto">This paragraph has default select behavior.</p>
+                <p class="user-select-none">This paragraph will not be selectable when clicked by the user.</p>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
@@ -53,11 +51,9 @@ namespace FluentBootstrapCore.Test.Rendering
             // DEVIATION: the docs links that can not be clicked also have tabindex="-1" aria-disabled="true"
             // (keyboard and screen reader users); the view's links only have the pe-none class (or inherit it).
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <p><a href="#" class="pe-none">This link</a> can not be clicked.</p>
-                  <p><a href="#" class="pe-auto">This link</a> can be clicked (this is default behavior).</p>
-                  <p class="pe-none"><a href="#">This link</a> can not be clicked because the <code>pointer-events</code> property is inherited from its parent. However, <a href="#" class="pe-auto">this link</a> has a <code>pe-auto</code> class and can be clicked.</p>
-                </div>
+                <p><a href="#" class="pe-none">This link</a> can not be clicked.</p>
+                <p><a href="#" class="pe-auto">This link</a> can be clicked (this is default behavior).</p>
+                <p class="pe-none"><a href="#">This link</a> can not be clicked because the <code>pointer-events</code> property is inherited from its parent. However, <a href="#" class="pe-auto">this link</a> has a <code>pe-auto</code> class and can be clicked.</p>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);

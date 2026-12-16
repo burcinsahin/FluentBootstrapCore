@@ -7,7 +7,7 @@ namespace FluentBootstrapCore.Test.Rendering
     /// Renders Views/Home/Displays.cshtml through the real MVC pipeline and compares each section
     /// with the HTML of the Bootstrap 5.2 Display docs (https://getbootstrap.com/docs/5.2/utilities/display/).
     /// The expected HTML is the docs HTML; the intentional deviations are marked with "DEVIATION" comments:
-    /// the view wraps the examples of a section in a container (Examples also has a &lt;br&gt; between the inline and block examples).
+    /// the view wraps the whole page in a single container, so the examples of a section follow their heading directly.
     /// </summary>
     [TestClass]
     public class DisplaysViewRenderingTests
@@ -35,15 +35,12 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Examples", level: 2);
 
-            // DEVIATION: the container also has a <br> between the inline and the block examples.
+            // The <br> between the inline and the block examples is skipped by GetElementsAfterHeading.
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="d-inline p-2 text-bg-primary">d-inline</div>
-                  <div class="d-inline p-2 text-bg-dark">d-inline</div>
-                  <br>
-                  <span class="d-block p-2 text-bg-primary">d-block</span>
-                  <span class="d-block p-2 text-bg-dark">d-block</span>
-                </div>
+                <div class="d-inline p-2 text-bg-primary">d-inline</div>
+                <div class="d-inline p-2 text-bg-dark">d-inline</div>
+                <span class="d-block p-2 text-bg-primary">d-block</span>
+                <span class="d-block p-2 text-bg-dark">d-block</span>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
@@ -54,10 +51,8 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Hiding elements", level: 2);
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="d-lg-none">hide on lg and wider screens</div>
-                  <div class="d-none d-lg-block">hide on screens smaller than lg</div>
-                </div>
+                <div class="d-lg-none">hide on lg and wider screens</div>
+                <div class="d-none d-lg-block">hide on screens smaller than lg</div>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
@@ -68,11 +63,9 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Display in print", level: 2);
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="d-print-none">Screen Only (Hide on print only)</div>
-                  <div class="d-none d-print-block">Print Only (Hide on screen only)</div>
-                  <div class="d-none d-lg-block d-print-block">Hide up to large on screen, but always show on print</div>
-                </div>
+                <div class="d-print-none">Screen Only (Hide on print only)</div>
+                <div class="d-none d-print-block">Print Only (Hide on screen only)</div>
+                <div class="d-none d-lg-block d-print-block">Hide up to large on screen, but always show on print</div>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);

@@ -40,7 +40,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Utilities_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Utilities", level: 3);
+            var actual = await GetSectionsAsync("Utilities", level: 2);
             var expected = HtmlAssert.ParseFragments("""
                 <div class="mb-3">
                   <label for="formGroupExampleInput" class="form-label">Example label</label>
@@ -60,7 +60,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task FormGrid_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Form grid", level: 3);
+            var actual = await GetSectionsAsync("Form grid", level: 2);
             var expected = HtmlAssert.ParseFragments("""
                 <div class="row">
                   <div class="col">
@@ -80,7 +80,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Gutters_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Gutters", level: 3);
+            var actual = await GetSectionsAsync("Gutters", level: 2);
 
             // DEVIATION: FormCheck (value="true" + hidden input) and Select (name attribute), see the class summary.
             var expected = HtmlAssert.ParseFragments("""
@@ -148,7 +148,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task HorizontalForm_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Horizontal form", level: 3);
+            var actual = await GetSectionsAsync("Horizontal form", level: 2);
 
             // DEVIATION: FormCheck (value="true" + hidden input), see the class summary.
             // DEVIATION: the docs add the "disabled" class to the wrapper of the disabled radio; the view only disables the input.
@@ -212,7 +212,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task HorizontalFormLabelSizing_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Horizontal form label sizing", level: 4);
+            var actual = await GetSectionsAsync("Horizontal form label sizing", level: 3);
             var expected = HtmlAssert.ParseFragments("""
                 <div class="row mb-3">
                   <label for="colFormLabelSm" class="col-sm-2 col-form-label col-form-label-sm">Email</label>
@@ -242,7 +242,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task ColumnSizing_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Column sizing", level: 3);
+            var actual = await GetSectionsAsync("Column sizing", level: 2);
             var expected = HtmlAssert.ParseFragments("""
                 <div class="row g-3">
                   <div class="col-sm-7">
@@ -265,7 +265,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task AutoSizing_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Auto-sizing", level: 3);
+            var actual = await GetSectionsAsync("Auto-sizing", level: 2);
 
             // DEVIATION: input group addon is a span, FormCheck (value="true" + hidden input) and Select (name attribute),
             // see the class summary.
@@ -314,7 +314,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task InlineForms_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Inline forms", level: 3);
+            var actual = await GetSectionsAsync("Inline forms", level: 2);
 
             // DEVIATION: input group addon is a span, FormCheck (value="true" + hidden input) and Select (name attribute),
             // see the class summary.

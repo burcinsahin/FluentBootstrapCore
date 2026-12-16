@@ -14,12 +14,12 @@
 }
 @using (Html.Bootstrap().Container().Begin())
 {
-    @Html.Bootstrap().Heading2("Layout")
-    @Html.Bootstrap().Heading3("Utilities")
+    @Html.Bootstrap().Heading1("Layout")
+    @Html.Bootstrap().Heading2("Utilities")
     @Html.Bootstrap().FormInput("Example label").Id("formGroupExampleInput").Placeholder("Example input placeholder").Margin(Margin.Bottom, 3)
     @Html.Bootstrap().FormInput("Another label").Id("formGroupExampleInput2").Placeholder("Another input placeholder").Margin(Margin.Bottom, 3)
     <hr />
-    @Html.Bootstrap().Heading3("Form grid")
+    @Html.Bootstrap().Heading2("Form grid")
     @using (var row = Html.Bootstrap().Row().Begin())
     {
         @using (row.Column().Begin())
@@ -32,7 +32,7 @@
         }
     }
     <hr />
-    @Html.Bootstrap().Heading3("Gutters")
+    @Html.Bootstrap().Heading2("Gutters")
     @using (var row = Html.Bootstrap().Row().Gutter(Gutter.All, 3).Begin())
     {
         @using (row.Column().Begin())
@@ -68,7 +68,7 @@
         }
     }
     <hr />
-    @Html.Bootstrap().Heading3("Horizontal form")
+    @Html.Bootstrap().Heading2("Horizontal form")
     @using (Html.Bootstrap().Form().Begin())
     {
         @using (var row = Html.Bootstrap().Row().Margin(Margin.Bottom, 3).Begin())
@@ -107,7 +107,7 @@
         @Html.Bootstrap().Button("Sign in").Type(ButtonType.Submit)
     }
     <hr />
-    @Html.Bootstrap().Heading4("Horizontal form label sizing")
+    @Html.Bootstrap().Heading3("Horizontal form label sizing")
     @using (var row = Html.Bootstrap().Row().Margin(Margin.Bottom, 3).Begin())
     {
         @Html.Bootstrap().Label("Email", "colFormLabelSm").ColumnLabel(FormControlSize.Sm).Columnize(2, Breakpoint.Small)
@@ -133,7 +133,7 @@
         }
     }
     <hr />
-    @Html.Bootstrap().Heading3("Column sizing")
+    @Html.Bootstrap().Heading2("Column sizing")
     @using (var row = Html.Bootstrap().Row().Gutter(Gutter.All, 3).Begin())
     {
         @using (row.Column().Columnize(7, Breakpoint.Small).Begin())
@@ -150,7 +150,7 @@
         }
     }
     <hr />
-    @Html.Bootstrap().Heading3("Auto-sizing")
+    @Html.Bootstrap().Heading2("Auto-sizing")
     @using (Html.Bootstrap().Form().Css(Css.Row).Gutter(Gutter.Vertical, 2).Gutter(Gutter.Horizontal, 3).AlignItems(AlignItems.Center).Begin())
     {
         @using (Html.Bootstrap().Column().Columnize(0).Begin())
@@ -182,7 +182,7 @@
         }
     }
     <hr />
-    @Html.Bootstrap().Heading3("Inline forms")
+    @Html.Bootstrap().Heading2("Inline forms")
     @using (Html.Bootstrap().Form().Css(Css.Row, "row-cols-lg-auto").Gutter(Gutter.All, 3).AlignItems(AlignItems.Center).Begin())
     {
         @using (Html.Bootstrap().Column().Columnize(12).Begin())

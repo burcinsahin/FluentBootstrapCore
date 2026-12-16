@@ -9,8 +9,9 @@ namespace FluentBootstrapCore.Test.Rendering
     /// with the HTML of the Bootstrap 5.2 Flex docs (https://getbootstrap.com/docs/5.2/utilities/flex/).
     /// The expected HTML is the docs HTML; the intentional deviations are marked with "DEVIATION" comments.
     /// General deviations (not repeated in every test): the docs examples have the docs-only helper classes
-    /// (bd-highlight, mb-3 on some containers) that the view does not use, and the view wraps the examples of
-    /// a section in a container (with &lt;br&gt; between some of them).
+    /// (bd-highlight, mb-3 on some containers) that the view does not use, and the view wraps the whole page in a
+    /// single container, so the examples of a section follow their heading directly (the &lt;br&gt; separators
+    /// between them are skipped).
     /// </summary>
     [TestClass]
     public class FlexesViewRenderingTests
@@ -38,10 +39,8 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Enable flex behaviors", level: 2);
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="d-flex p-2">I'm a flexbox container!</div>
-                  <div class="d-inline-flex p-2">I'm an inline flexbox container!</div>
-                </div>
+                <div class="d-flex p-2">I'm a flexbox container!</div>
+                <div class="d-inline-flex p-2">I'm an inline flexbox container!</div>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
@@ -52,13 +51,10 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Direction", level: 2);
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex flex-row mb-3", NumberedItems()) +
                 Flex("d-flex flex-row-reverse", NumberedItems()) +
-                "<br>" +
                 Flex("d-flex flex-column mb-3", NumberedItems()) +
-                Flex("d-flex flex-column-reverse", NumberedItems()) +
-                "</div>");
+                Flex("d-flex flex-column-reverse", NumberedItems()));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -71,14 +67,12 @@ namespace FluentBootstrapCore.Test.Rendering
             // DEVIATION: the view's items are bare divs (the view styles them), the docs items have p-2.
             const string items = "<div>Flex item</div><div>Flex item</div><div>Flex item</div>";
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex justify-content-start", items) +
                 Flex("d-flex justify-content-end", items) +
                 Flex("d-flex justify-content-center", items) +
                 Flex("d-flex justify-content-between", items) +
                 Flex("d-flex justify-content-around", items) +
-                Flex("d-flex justify-content-evenly", items) +
-                "</div>");
+                Flex("d-flex justify-content-evenly", items));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -91,13 +85,11 @@ namespace FluentBootstrapCore.Test.Rendering
             // DEVIATION: the view's items are bare divs (the view styles them), the docs items have p-2.
             const string items = "<div>Flex item</div><div>Flex item</div><div>Flex item</div>";
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex align-items-start", items, "height: 100px") +
                 Flex("d-flex align-items-end", items, "height: 100px") +
                 Flex("d-flex align-items-center", items, "height: 100px") +
                 Flex("d-flex align-items-baseline", items, "height: 100px") +
-                Flex("d-flex align-items-stretch", items, "height: 100px") +
-                "</div>");
+                Flex("d-flex align-items-stretch", items, "height: 100px"));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -108,17 +100,15 @@ namespace FluentBootstrapCore.Test.Rendering
             var actual = await GetSectionsAsync("Align self", level: 2);
 
             // DEVIATION: the docs have five containers, each with one aligned item between two plain items;
-            // the view has one container with the five aligned items.
+            // the view has one flex div with the five aligned items.
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex",
                     Item("Aligned flex item", "align-self-start") +
                     Item("Aligned flex item", "align-self-end") +
                     Item("Aligned flex item", "align-self-center") +
                     Item("Aligned flex item", "align-self-baseline") +
                     Item("Aligned flex item", "align-self-stretch"),
-                    "height: 100px") +
-                "</div>");
+                    "height: 100px"));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -128,12 +118,10 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Fill", level: 2);
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex",
                     Item("Flex item with a lot of content", "flex-fill") +
                     Item("Flex item", "flex-fill") +
-                    Item("Flex item", "flex-fill")) +
-                "</div>");
+                    Item("Flex item", "flex-fill")));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -143,16 +131,13 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Grow and shrink", level: 2);
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex",
                     Item("Flex item", "flex-grow-1") +
                     Item("Flex item") +
                     Item("Third flex item")) +
-                "<br>" +
                 Flex("d-flex",
                     Item("Flex item", "w-100") +
-                    Item("Flex item", "flex-shrink-1")) +
-                "</div>");
+                    Item("Flex item", "flex-shrink-1")));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -161,19 +146,23 @@ namespace FluentBootstrapCore.Test.Rendering
         public async Task AutoMargins_Should_MatchBootstrapDocs()
         {
             var actual = await GetSectionsAsync("Auto margins", level: 2);
-
-            // DEVIATION: the view puts the "With align-items" examples in the same container, after an h3.
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex mb-3", Item("Flex item") + Item("Flex item") + Item("Flex item")) +
                 Flex("d-flex mb-3", Item("Flex item", "me-auto") + Item("Flex item") + Item("Flex item")) +
-                Flex("d-flex mb-3", Item("Flex item") + Item("Flex item") + Item("Flex item", "ms-auto")) +
-                "<h3>With align-items</h3>" +
+                Flex("d-flex mb-3", Item("Flex item") + Item("Flex item") + Item("Flex item", "ms-auto")));
+
+            actual.ShouldBeHtmlEquivalentTo(expected);
+        }
+
+        [TestMethod]
+        public async Task AutoMarginsWithAlignItems_Should_MatchBootstrapDocs()
+        {
+            var actual = await GetSectionsAsync("With align-items", level: 3);
+            var expected = HtmlAssert.ParseFragments(
                 Flex("d-flex align-items-start flex-column mb-3",
                     Item("Flex item", "mb-auto") + Item("Flex item") + Item("Flex item"), "height: 200px") +
                 Flex("d-flex align-items-end flex-column mb-3",
-                    Item("Flex item") + Item("Flex item") + Item("Flex item", "mt-auto"), "height: 200px") +
-                "</div>");
+                    Item("Flex item") + Item("Flex item") + Item("Flex item", "mt-auto"), "height: 200px"));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -183,9 +172,9 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Wrap", level: 2);
 
-            // DEVIATION: the three docs examples are in one container that is 750px wide.
+            // DEVIATION: the three docs examples are in one div that is 750px wide.
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\" style=\"width: 750px\">" +
+                "<div style=\"width: 750px\">" +
                 Flex("d-flex flex-nowrap", Items(5), "width: 8rem") +
                 Flex("d-flex flex-wrap", Items(15)) +
                 Flex("d-flex flex-wrap-reverse", Items(15)) +
@@ -199,12 +188,10 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Order", level: 2);
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\">" +
                 Flex("d-flex flex-nowrap",
                     Item("First flex item", "order-3") +
                     Item("Second flex item", "order-2") +
-                    Item("Third flex item", "order-1")) +
-                "</div>");
+                    Item("Third flex item", "order-1")));
 
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
@@ -214,9 +201,9 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Align content", level: 2);
 
-            // DEVIATION: the six docs examples are in one container that is 750px wide, separated by <br>.
+            // DEVIATION: the six docs examples are in one div that is 750px wide, separated by <br>.
             var expected = HtmlAssert.ParseFragments(
-                "<div class=\"container\" style=\"width: 750px\">" +
+                "<div style=\"width: 750px\">" +
                 Flex("d-flex flex-wrap align-content-start", Items(15), "height: 200px") + "<br>" +
                 Flex("d-flex flex-wrap align-content-end", Items(15), "height: 200px") + "<br>" +
                 Flex("d-flex flex-wrap align-content-center", Items(15), "height: 200px") + "<br>" +

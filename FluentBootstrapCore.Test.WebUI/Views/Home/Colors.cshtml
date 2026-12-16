@@ -1,6 +1,7 @@
-﻿@Html.Bootstrap().Heading2("Colors")
 @using (Html.Bootstrap().Container().Begin())
 {
+    @Html.Bootstrap().Heading1("Colors")
+    @Html.Bootstrap().Heading2("Colors")
     @Html.Bootstrap().Paragraph(".text-primary").Color(TextColor.Primary)
     @Html.Bootstrap().Paragraph(".text-secondary").Color(TextColor.Secondary)
     @Html.Bootstrap().Paragraph(".text-success").Color(TextColor.Success)
@@ -14,12 +15,9 @@
     @Html.Bootstrap().Paragraph(".text-white").Color(TextColor.White).Background(BgColor.Dark)
     @Html.Bootstrap().Paragraph(".text-black-50").Color(TextColor.Black50)
     @Html.Bootstrap().Paragraph(".text-white-50").Color(TextColor.White50).Background(BgColor.Dark)
-}
-@Html.Bootstrap().Heading2("Opacity")
-@using (Html.Bootstrap().Container().Begin())
-{
+    @Html.Bootstrap().Heading2("Opacity")
     @Html.Bootstrap().Div().Color(TextColor.Primary).Content("This is default primary text")
-    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity:75).Content("This is 75% opacity primary text")
-    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity:50).Content("This is 50% opacity primary text")
-    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity:25).Content("This is 25% opacity primary text")
+    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity: 75).Content("This is 75% opacity primary text")
+    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity: 50).Content("This is 50% opacity primary text")
+    @Html.Bootstrap().Div().Color(TextColor.Primary, opacity: 25).Content("This is 25% opacity primary text")
 }

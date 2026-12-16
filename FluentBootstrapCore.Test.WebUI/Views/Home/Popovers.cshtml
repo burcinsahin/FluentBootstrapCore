@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     .custom-popover {
         --bs-popover-max-width: 200px;
         --bs-popover-border-color: var(--bs-primary);
@@ -20,6 +20,7 @@
 </script>
 @using (Html.Bootstrap().Container().Begin())
 {
+    @Html.Bootstrap().Heading1("Popovers")
     @Html.Bootstrap().Heading2("Examples")
     @Html.Bootstrap().Heading3("Enable popovers")
     @Html.Bootstrap().Paragraph("You must initialize popovers before they can be used. One way to initialize all popovers on a page would be to select them by their data-bs-toggle attribute, like so:")

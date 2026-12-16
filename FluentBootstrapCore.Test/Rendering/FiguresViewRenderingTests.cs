@@ -34,7 +34,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Figures_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Figures");
+            var actual = await GetSectionsAsync("Figures", level: 1);
             var expected = HtmlAssert.ParseFragments("""
                 <figure class="figure">
                   <img src="https://picsum.photos/seed/figure1/400/300" class="figure-img img-fluid rounded" alt="Placeholder image 1">
@@ -52,7 +52,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task FigureShortcut_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Figure shortcut");
+            var actual = await GetSectionsAsync("Figure shortcut", level: 2);
             var expected = HtmlAssert.ParseFragments("""
                 <figure class="figure">
                   <img src="https://picsum.photos/seed/figure3/400/300" class="figure-img img-fluid rounded" alt="Placeholder image 3">
@@ -63,7 +63,7 @@ namespace FluentBootstrapCore.Test.Rendering
             actual.ShouldBeHtmlEquivalentTo(expected);
         }
 
-        private async Task<List<IElement>> GetSectionsAsync(string heading)
+        private async Task<List<IElement>> GetSectionsAsync(string heading, int level)
         {
             using var client = _factory.CreateClient();
             using var response = await client.GetAsync(_viewUrl, TestContext.CancellationToken);
@@ -72,7 +72,7 @@ namespace FluentBootstrapCore.Test.Rendering
             TestContext.WriteLine(html);
 
             // hr separators between the examples are skipped
-            return HtmlAssert.GetElementsAfterHeading(HtmlAssert.ParseDocument(html), heading, level: 2);
+            return HtmlAssert.GetElementsAfterHeading(HtmlAssert.ParseDocument(html), heading, level);
         }
     }
 }

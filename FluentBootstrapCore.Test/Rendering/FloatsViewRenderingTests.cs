@@ -7,7 +7,8 @@ namespace FluentBootstrapCore.Test.Rendering
     /// Renders Views/Home/Floats.cshtml through the real MVC pipeline and compares each section
     /// with the HTML of the Bootstrap 5.2 Float docs (https://getbootstrap.com/docs/5.2/utilities/float/).
     /// The expected HTML is the docs HTML; the intentional deviations are marked with "DEVIATION" comments:
-    /// the view wraps the examples of a section in a container.
+    /// the view wraps the whole page in a single container, so the examples of a section follow their heading directly
+    /// (the &lt;br&gt; separators between them are skipped).
     /// </summary>
     [TestClass]
     public class FloatsViewRenderingTests
@@ -35,11 +36,9 @@ namespace FluentBootstrapCore.Test.Rendering
         {
             var actual = await GetSectionsAsync("Overview", level: 2);
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="float-start">Float start on all viewport sizes</div><br>
-                  <div class="float-end">Float end on all viewport sizes</div><br>
-                  <div class="float-none">Don't float on all viewport sizes</div>
-                </div>
+                <div class="float-start">Float start on all viewport sizes</div>
+                <div class="float-end">Float end on all viewport sizes</div>
+                <div class="float-none">Don't float on all viewport sizes</div>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);
@@ -53,12 +52,10 @@ namespace FluentBootstrapCore.Test.Rendering
             // DEVIATION: the docs example also has float-xxl-start ("Float start on viewports sized XXL
             // (extra-extra-large) or wider"); the view stops at XL.
             var expected = HtmlAssert.ParseFragments("""
-                <div class="container">
-                  <div class="float-sm-start">Float start on viewports sized SM (small) or wider</div><br>
-                  <div class="float-md-start">Float start on viewports sized MD (medium) or wider</div><br>
-                  <div class="float-lg-start">Float start on viewports sized LG (large) or wider</div><br>
-                  <div class="float-xl-start">Float start on viewports sized XL (extra-large) or wider</div>
-                </div>
+                <div class="float-sm-start">Float start on viewports sized SM (small) or wider</div>
+                <div class="float-md-start">Float start on viewports sized MD (medium) or wider</div>
+                <div class="float-lg-start">Float start on viewports sized LG (large) or wider</div>
+                <div class="float-xl-start">Float start on viewports sized XL (extra-large) or wider</div>
                 """);
 
             actual.ShouldBeHtmlEquivalentTo(expected);

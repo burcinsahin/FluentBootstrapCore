@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     .custom-tooltip {
         --bs-tooltip-bg: var(--bs-primary);
     }
@@ -15,6 +15,7 @@
 </script>
 @using (Html.Bootstrap().Container().Begin())
 {
+    @Html.Bootstrap().Heading1("Tooltips")
     @Html.Bootstrap().Heading2("Examples")
     @Html.Bootstrap().Heading3("Enable tooltips")
     @Html.Bootstrap().Paragraph("You must initialize tooltips before they can be used. One way to initialize all tooltips on a page would be to select them by their data-bs-toggle attribute, like so:")
