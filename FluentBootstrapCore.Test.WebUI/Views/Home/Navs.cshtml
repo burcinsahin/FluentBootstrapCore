@@ -3,6 +3,9 @@
         margin-bottom:5px!important;
     }
 </style>
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Navs and tabs")
 @Html.Bootstrap().Heading2("Base nav")
 @using (var nav = Html.Bootstrap().NavList().Begin())
 {
@@ -145,4 +148,5 @@
     }
     @nav.ListItem().Content("Link").Href()
     @nav.ListItem().Content("Disabled").Disabled()
+}
 }

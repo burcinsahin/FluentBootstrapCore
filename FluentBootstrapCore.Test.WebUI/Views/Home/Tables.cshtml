@@ -1,3 +1,6 @@
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Tables")
 @Html.Bootstrap().Heading2("Overview")
 @using (var table = Html.Bootstrap().Table().Begin())
 {
@@ -449,4 +452,5 @@
     @table.Row("1", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
     @table.Row("2", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
     @table.Row("3", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell", "Cell")
+}
 }

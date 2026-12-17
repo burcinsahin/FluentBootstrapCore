@@ -5,6 +5,8 @@
         new("...", "1")
     };
 }
+@using (Html.Bootstrap().Container().Begin())
+{
 @Html.Bootstrap().Heading1("Validation")
 @Html.Bootstrap().Heading2("Custom styles").Margin(Margin.Top, 5)
 @using (Html.Bootstrap().Form().Row().NeedsValidation().Gutter(Gutter.All, 3).Begin())
@@ -188,6 +190,7 @@
     {
         @Html.Bootstrap().Button("Submit form").Type(ButtonType.Submit)
     }
+}
 }
 <script>
     // Example starter JavaScript for disabling form submissions if there are invalid fields

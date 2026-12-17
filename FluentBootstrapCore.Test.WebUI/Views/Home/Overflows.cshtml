@@ -1,4 +1,6 @@
-@Html.Bootstrap().Heading2("Overflow")
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Overflow")
 @using (Html.Bootstrap().Div().Display(Display.Flex, Breakpoint.Medium).Begin())
 {
     @using (Html.Bootstrap().Div().Overflow(Overflow.Auto).MaxHeight(100).MaxWidth(260).Padding(3).Margin(Margin.Bottom, 3).Background(BgColor.Light).Begin())
@@ -17,4 +19,5 @@
     {
         @Html.Raw("This is an example of using <code>.overflow-scroll</code> on an element with set width and height dimensions.")
     }
+}
 }

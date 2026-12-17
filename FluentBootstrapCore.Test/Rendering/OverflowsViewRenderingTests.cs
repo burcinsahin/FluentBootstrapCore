@@ -31,7 +31,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Overflow_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Overflow", level: 2);
+            var actual = await GetSectionsAsync("Overflow", level: 1);
 
             // DEVIATION: the view puts the four docs examples side by side in a d-md-flex div and gives the first three
             // mb-3.

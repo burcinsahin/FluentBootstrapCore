@@ -31,7 +31,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Opacity_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Opacity", level: 2);
+            var actual = await GetSectionsAsync("Opacity", level: 1);
 
             // DEVIATION: the docs examples are also bold (fw-bold) and have no opacity-0 example;
             // the view adds opacity-0 and does not use fw-bold.

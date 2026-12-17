@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     span[class^="border"] {
         display: inline-block;
         width: 5rem;
@@ -11,6 +11,9 @@
         margin-right: .25rem;
     }
 </style>
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Borders")
 @Html.Bootstrap().Heading2("Border")
 @using (Html.Bootstrap().Div().Begin())
 {
@@ -84,4 +87,5 @@
     @Html.Bootstrap().Image("http://picsum.photos/75", "photo").Border(borderRadius: BorderRadius.Rounded3)
     @Html.Bootstrap().Image("http://picsum.photos/75", "photo").Border(borderRadius: BorderRadius.Rounded4)
     @Html.Bootstrap().Image("http://picsum.photos/75", "photo").Border(borderRadius: BorderRadius.Rounded5)
+}
 }

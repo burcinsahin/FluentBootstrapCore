@@ -1,4 +1,6 @@
-﻿@Html.Bootstrap().Heading2("Vertical alignment")
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Vertical alignment")
 @using (Html.Bootstrap().Div().Begin())
 {
     @Html.Bootstrap().Span().VerticalAlign(VerticalAlign.Baseline).Content("baseline")
@@ -20,4 +22,5 @@
         @row.Data("text-top").VerticalAlign(VerticalAlign.TextTop)
         @row.Data("text-bottom").VerticalAlign(VerticalAlign.TextBottom)
     }
+}
 }

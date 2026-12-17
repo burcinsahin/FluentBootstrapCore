@@ -1,3 +1,6 @@
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Text")
 @Html.Bootstrap().Heading2("Text alignment")
 @using (Html.Bootstrap().Div().Begin())
 {
@@ -89,4 +92,5 @@
     @Html.Bootstrap().Paragraph("This text has a line underneath it.").DecorateText(TextDecoration.Underline)
     @Html.Bootstrap().Paragraph("This text has a line going through it.").DecorateText(TextDecoration.LineThrough)
     @Html.Bootstrap().Link("This link has its text decoration removed").DecorateText(TextDecoration.None)
+}
 }

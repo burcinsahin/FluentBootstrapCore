@@ -32,7 +32,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task Visibility_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Visibility", level: 2);
+            var actual = await GetSectionsAsync("Visibility", level: 1);
             var expected = HtmlAssert.ParseFragments("""
                 <div>
                   <div class="visible">.visible</div>

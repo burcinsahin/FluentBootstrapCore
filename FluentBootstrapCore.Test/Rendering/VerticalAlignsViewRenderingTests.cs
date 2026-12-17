@@ -33,7 +33,7 @@ namespace FluentBootstrapCore.Test.Rendering
         [TestMethod]
         public async Task VerticalAlignment_Should_MatchBootstrapDocs()
         {
-            var actual = await GetSectionsAsync("Vertical alignment", level: 2);
+            var actual = await GetSectionsAsync("Vertical alignment", level: 1);
 
             // DEVIATION: the view puts the inline examples in a plain div, and the Table component renders a wrapper div
             // (which gets the height style) and the class "table" around its table (the docs table is bare with the

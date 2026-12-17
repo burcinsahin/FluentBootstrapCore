@@ -1,4 +1,7 @@
-﻿@Html.Bootstrap().Heading2("Background color")
+@using (Html.Bootstrap().Container().Begin())
+{
+@Html.Bootstrap().Heading1("Background")
+@Html.Bootstrap().Heading2("Background color")
 @using (Html.Bootstrap().Div().Begin())
 {
     @Html.Bootstrap().Div().Padding(3).Margin(Margin.Bottom, 2).Background(BgColor.Primary).Color(TextColor.White).Content(".bg-primary")
@@ -34,4 +37,5 @@
     @Html.Bootstrap().Div().Padding(2).Background(BgColor.Success,opacity:50).Color(TextColor.Dark).Content("This is 50% opacity success background")
     @Html.Bootstrap().Div().Padding(2).Background(BgColor.Success,opacity:25).Color(TextColor.Dark).Content("This is 25% opacity success background")
     @Html.Bootstrap().Div().Padding(2).Background(BgColor.Success,opacity:10).Color(TextColor.Dark).Content("This is 10% opacity success background")
+}
 }
