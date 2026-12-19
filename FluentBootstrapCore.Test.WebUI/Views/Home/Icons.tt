@@ -29,16 +29,37 @@
         WriteLine("</style>");
         WriteLine("@using (Html.Bootstrap().Container().Begin())");
         WriteLine("{");
-        WriteLine("@Html.Bootstrap().Heading1(\"Icons\")");
-        WriteLine("@using (Html.Bootstrap().Div().Id(\"icon-list\").Begin())");
-        WriteLine("{");
+        WriteLine("    @Html.Bootstrap().Heading1(\"Icons\")");
+        WriteLine("    @using (Html.Bootstrap().Div().Id(\"icon-list\").Begin())");
+        WriteLine("    {");
 
         foreach (var enumVal in iconNames)
         {
-            WriteLine(@$"@Html.Bootstrap().Icon(IconType.{enumVal})");
+            WriteLine(@$"        @Html.Bootstrap().Icon(IconType.{enumVal})");
         }
 
+        WriteLine("    }");
         WriteLine("}");
-        WriteLine("}");
+
+        // Tooltip with the enum name and css class of the hovered icon. It is attached at runtime through one
+        // delegated tooltip on the wrapper, so the <i> elements stay bare in the rendered HTML.
+        WriteLine("<script>");
+        WriteLine("    (function () {");
+        WriteLine("        function enumName(cssName) {");
+        WriteLine("            var name = cssName.split('-').filter(Boolean).map(function (w) {");
+        WriteLine("                return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();");
+        WriteLine("            }).join('');");
+        WriteLine("            return /^[0-9]/.test(name) ? '_' + name : name;");
+        WriteLine("        }");
+        WriteLine("        // One delegated tooltip on the wrapper instead of one instance per icon. The icons stay bare in the markup.");
+        WriteLine("        new bootstrap.Tooltip(document.getElementById('icon-list'), {");
+        WriteLine("            selector: '.bi',");
+        WriteLine("            title: function () {");
+        WriteLine("                var cls = Array.from(this.classList).find(function (c) { return c.indexOf('bi-') === 0; });");
+        WriteLine("                return 'IconType.' + enumName(cls.substring(3)) + ' (' + cls + ')';");
+        WriteLine("            }");
+        WriteLine("        });");
+        WriteLine("    })();");
+        WriteLine("</script>");
     }
 #>

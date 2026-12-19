@@ -2089,3 +2089,21 @@
         @Html.Bootstrap().Icon(IconType.ZoomOut)
     }
 }
+<script>
+    (function () {
+        function enumName(cssName) {
+            var name = cssName.split('-').filter(Boolean).map(function (w) {
+                return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+            }).join('');
+            return /^[0-9]/.test(name) ? '_' + name : name;
+        }
+        // One delegated tooltip on the wrapper instead of one instance per icon. The icons stay bare in the markup.
+        new bootstrap.Tooltip(document.getElementById('icon-list'), {
+            selector: '.bi',
+            title: function () {
+                var cls = Array.from(this.classList).find(function (c) { return c.indexOf('bi-') === 0; });
+                return 'IconType.' + enumName(cls.substring(3)) + ' (' + cls + ')';
+            }
+        });
+    })();
+</script>
