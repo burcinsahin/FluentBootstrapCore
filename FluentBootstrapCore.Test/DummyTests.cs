@@ -1,4 +1,4 @@
-﻿using System.IO.Compression;
+using System.IO.Compression;
 using System.Reflection;
 
 namespace FluentBootstrapCore.Test
@@ -31,12 +31,12 @@ namespace FluentBootstrapCore.Test
             var dirInfo = new DirectoryInfo(Directory.GetCurrentDirectory());
             var slnDir = dirInfo.GetFirstParentMatches("FluentBootstrapCore");
             var cssDir = slnDir.GetDirectories("CssFiles", SearchOption.AllDirectories).Single();
-            var zipFileInfo = cssDir.GetFiles("bootstrap-icons-1.10.3.zip").Single();
+            var zipFileInfo = cssDir.GetFiles("bootstrap-icons-1.13.2.zip").Single();
 
             TestContext?.WriteLine(zipFileInfo.FullName);
 
             using var zip = ZipFile.OpenRead(zipFileInfo.FullName);
-            foreach (var entry in zip.Entries)
+            foreach (var entry in zip.Entries.OrderBy(e => e.Name))
             {
                 TestContext?.WriteLine(entry.Name);
             }

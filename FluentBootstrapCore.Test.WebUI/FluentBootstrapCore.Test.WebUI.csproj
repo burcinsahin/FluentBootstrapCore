@@ -18,14 +18,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Views\Home\Icons.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Icons.cshtml.tmp</LastGenOutput>
-    </None>
     <None Update="Views\Home\Icons.cshtml.tmp">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Icons.tt</DependentUpon>
+    </None>
+    <None Update="Views\Home\Icons.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Icons.cshtml.tmp</LastGenOutput>
     </None>
   </ItemGroup>
 

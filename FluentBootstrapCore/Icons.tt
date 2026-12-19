@@ -5,11 +5,13 @@
 <#@ import namespace="System.Collections.Generic" #>
 <#@ import namespace="System.Globalization" #>
 <#@ import namespace="System.IO" #>
+<#@ import namespace="System.Net" #>
+<#@ import namespace="System.Text.RegularExpressions" #>
 <#@ output extension=".cs.tmp" #>
 <# Write(); #>
 <#+
-	public void Write()
-	{
+    public void Write()
+    {
         WriteLine("using System.ComponentModel;");
         WriteLine("namespace FluentBootstrapCore.Enums");
         WriteLine("{");
@@ -19,11 +21,28 @@
         WriteLine("\t{");
 
             var textInfo = new CultureInfo("en-US", false).TextInfo;
-            var dir = new DirectoryInfo(Host.ResolvePath(@"CssFiles\bootstrap-icons-1.10.3"));
-            var files = dir.GetFiles("*.svg");
-            foreach (var file in files)
+            // The icon names come from the same stylesheet the test views load (see _Layout.cshtml), so keep
+            // this version in sync with the bootstrap-icons link there.
+            const string version = "1.13.2";
+            ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; // TLS 1.2
+            string css;
+            using (var client = new WebClient())
             {
-                var name = Path.GetFileNameWithoutExtension(file.Name);
+                css = client.DownloadString($"https://cdn.jsdelivr.net/npm/bootstrap-icons@{version}/font/bootstrap-icons.min.css");
+            }
+            // Every icon has a rule like ".bi-zoom-in::before{content:...}". The ordering mimics the file
+            // name order of the svg files (name + ".svg"), which is what the enum used to be generated from.
+            var names = Regex.Matches(css, @"\.bi-([a-z0-9-]+)::before")
+                .Cast<Match>()
+                .Select(m => m.Groups[1].Value)
+                .Distinct()
+                .OrderBy(n => n + ".svg", StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            if (names.Count == 0)
+                throw new InvalidOperationException("No icons found in the stylesheet of bootstrap-icons " + version);
+            foreach (var name in names)
+            {
+                // (name comes from the loop variable)
                 var words = name.Split(new char[]{'-'}, StringSplitOptions.RemoveEmptyEntries);
 
                 for (int i = 0; i < words.Length; i++)
@@ -39,5 +58,5 @@
             }
         WriteLine("\t}");
         WriteLine("}");
-	}
+    }
 #>

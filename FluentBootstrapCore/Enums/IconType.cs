@@ -1,5 +1,4 @@
-﻿using System.ComponentModel;
-
+using System.ComponentModel;
 namespace FluentBootstrapCore.Enums
 {
     public enum IconType
@@ -116,18 +115,28 @@ namespace FluentBootstrapCore.Enums
         AlignTop,
         [Description("alipay")]
         Alipay,
+        [Description("alphabet-uppercase")]
+        AlphabetUppercase,
+        [Description("alphabet")]
+        Alphabet,
         [Description("alt")]
         Alt,
+        [Description("amazon")]
+        Amazon,
         [Description("amd")]
         Amd,
         [Description("android")]
         Android,
         [Description("android2")]
         Android2,
+        [Description("anthropic")]
+        Anthropic,
         [Description("app-indicator")]
         AppIndicator,
         [Description("app")]
         App,
+        [Description("apple-music")]
+        AppleMusic,
         [Description("apple")]
         Apple,
         [Description("archive-fill")]
@@ -260,14 +269,22 @@ namespace FluentBootstrapCore.Enums
         ArrowsAngleContract,
         [Description("arrows-angle-expand")]
         ArrowsAngleExpand,
+        [Description("arrows-collapse-vertical")]
+        ArrowsCollapseVertical,
         [Description("arrows-collapse")]
         ArrowsCollapse,
+        [Description("arrows-expand-vertical")]
+        ArrowsExpandVertical,
         [Description("arrows-expand")]
         ArrowsExpand,
         [Description("arrows-fullscreen")]
         ArrowsFullscreen,
         [Description("arrows-move")]
         ArrowsMove,
+        [Description("arrows-vertical")]
+        ArrowsVertical,
+        [Description("arrows")]
+        Arrows,
         [Description("aspect-ratio-fill")]
         AspectRatioFill,
         [Description("aspect-ratio")]
@@ -282,6 +299,22 @@ namespace FluentBootstrapCore.Enums
         Award,
         [Description("back")]
         Back,
+        [Description("backpack-fill")]
+        BackpackFill,
+        [Description("backpack")]
+        Backpack,
+        [Description("backpack2-fill")]
+        Backpack2Fill,
+        [Description("backpack2")]
+        Backpack2,
+        [Description("backpack3-fill")]
+        Backpack3Fill,
+        [Description("backpack3")]
+        Backpack3,
+        [Description("backpack4-fill")]
+        Backpack4Fill,
+        [Description("backpack4")]
+        Backpack4,
         [Description("backspace-fill")]
         BackspaceFill,
         [Description("backspace-reverse-fill")]
@@ -370,6 +403,10 @@ namespace FluentBootstrapCore.Enums
         BalloonHeart,
         [Description("balloon")]
         Balloon,
+        [Description("ban-fill")]
+        BanFill,
+        [Description("ban")]
+        Ban,
         [Description("bandaid-fill")]
         BandaidFill,
         [Description("bandaid")]
@@ -406,8 +443,14 @@ namespace FluentBootstrapCore.Enums
         BatteryFull,
         [Description("battery-half")]
         BatteryHalf,
+        [Description("battery-low")]
+        BatteryLow,
         [Description("battery")]
         Battery,
+        [Description("beaker-fill")]
+        BeakerFill,
+        [Description("beaker")]
+        Beaker,
         [Description("behance")]
         Behance,
         [Description("bell-fill")]
@@ -424,6 +467,8 @@ namespace FluentBootstrapCore.Enums
         Bezier2,
         [Description("bicycle")]
         Bicycle,
+        [Description("bing")]
+        Bing,
         [Description("binoculars-fill")]
         BinocularsFill,
         [Description("binoculars")]
@@ -432,6 +477,8 @@ namespace FluentBootstrapCore.Enums
         BlockquoteLeft,
         [Description("blockquote-right")]
         BlockquoteRight,
+        [Description("bluesky")]
+        Bluesky,
         [Description("bluetooth")]
         Bluetooth,
         [Description("body-text")]
@@ -482,8 +529,6 @@ namespace FluentBootstrapCore.Enums
         Boombox,
         [Description("bootstrap-fill")]
         BootstrapFill,
-        [Description("bootstrap-icons")]
-        BootstrapIcons,
         [Description("bootstrap-reboot")]
         BootstrapReboot,
         [Description("bootstrap")]
@@ -592,6 +637,8 @@ namespace FluentBootstrapCore.Enums
         BrightnessLowFill,
         [Description("brightness-low")]
         BrightnessLow,
+        [Description("brilliance")]
+        Brilliance,
         [Description("broadcast-pin")]
         BroadcastPin,
         [Description("broadcast")]
@@ -678,6 +725,14 @@ namespace FluentBootstrapCore.Enums
         CSquareFill,
         [Description("c-square")]
         CSquare,
+        [Description("cake-fill")]
+        CakeFill,
+        [Description("cake")]
+        Cake,
+        [Description("cake2-fill")]
+        Cake2Fill,
+        [Description("cake2")]
+        Cake2,
         [Description("calculator-fill")]
         CalculatorFill,
         [Description("calculator")]
@@ -1070,6 +1125,8 @@ namespace FluentBootstrapCore.Enums
         CircleSquare,
         [Description("circle")]
         Circle,
+        [Description("claude")]
+        Claude,
         [Description("clipboard-check-fill")]
         ClipboardCheckFill,
         [Description("clipboard-check")]
@@ -1270,6 +1327,10 @@ namespace FluentBootstrapCore.Enums
         Cone,
         [Description("controller")]
         Controller,
+        [Description("cookie")]
+        Cookie,
+        [Description("copy")]
+        Copy,
         [Description("cpu-fill")]
         CpuFill,
         [Description("cpu")]
@@ -1288,6 +1349,12 @@ namespace FluentBootstrapCore.Enums
         CreditCard,
         [Description("crop")]
         Crop,
+        [Description("crosshair")]
+        Crosshair,
+        [Description("crosshair2")]
+        Crosshair2,
+        [Description("css")]
+        Css,
         [Description("cup-fill")]
         CupFill,
         [Description("cup-hot-fill")]
@@ -1468,6 +1535,10 @@ namespace FluentBootstrapCore.Enums
         DropletHalf,
         [Description("droplet")]
         Droplet,
+        [Description("duffle-fill")]
+        DuffleFill,
+        [Description("duffle")]
+        Duffle,
         [Description("ear-fill")]
         EarFill,
         [Description("ear")]
@@ -1500,6 +1571,10 @@ namespace FluentBootstrapCore.Enums
         EmojiAngryFill,
         [Description("emoji-angry")]
         EmojiAngry,
+        [Description("emoji-astonished-fill")]
+        EmojiAstonishedFill,
+        [Description("emoji-astonished")]
+        EmojiAstonished,
         [Description("emoji-dizzy-fill")]
         EmojiDizzyFill,
         [Description("emoji-dizzy")]
@@ -1512,6 +1587,14 @@ namespace FluentBootstrapCore.Enums
         EmojiFrownFill,
         [Description("emoji-frown")]
         EmojiFrown,
+        [Description("emoji-grimace-fill")]
+        EmojiGrimaceFill,
+        [Description("emoji-grimace")]
+        EmojiGrimace,
+        [Description("emoji-grin-fill")]
+        EmojiGrinFill,
+        [Description("emoji-grin")]
+        EmojiGrin,
         [Description("emoji-heart-eyes-fill")]
         EmojiHeartEyesFill,
         [Description("emoji-heart-eyes")]
@@ -1540,10 +1623,26 @@ namespace FluentBootstrapCore.Enums
         EmojiSunglassesFill,
         [Description("emoji-sunglasses")]
         EmojiSunglasses,
+        [Description("emoji-surprise-fill")]
+        EmojiSurpriseFill,
+        [Description("emoji-surprise")]
+        EmojiSurprise,
+        [Description("emoji-tear-fill")]
+        EmojiTearFill,
+        [Description("emoji-tear")]
+        EmojiTear,
         [Description("emoji-wink-fill")]
         EmojiWinkFill,
         [Description("emoji-wink")]
         EmojiWink,
+        [Description("envelope-arrow-down-fill")]
+        EnvelopeArrowDownFill,
+        [Description("envelope-arrow-down")]
+        EnvelopeArrowDown,
+        [Description("envelope-arrow-up-fill")]
+        EnvelopeArrowUpFill,
+        [Description("envelope-arrow-up")]
+        EnvelopeArrowUp,
         [Description("envelope-at-fill")]
         EnvelopeAtFill,
         [Description("envelope-at")]
@@ -1642,6 +1741,8 @@ namespace FluentBootstrapCore.Enums
         ExplicitFill,
         [Description("explicit")]
         Explicit,
+        [Description("exposure")]
+        Exposure,
         [Description("eye-fill")]
         EyeFill,
         [Description("eye-slash-fill")]
@@ -1670,6 +1771,10 @@ namespace FluentBootstrapCore.Enums
         FastForwardFill,
         [Description("fast-forward")]
         FastForward,
+        [Description("feather")]
+        Feather,
+        [Description("feather2")]
+        Feather2,
         [Description("file-arrow-down-fill")]
         FileArrowDownFill,
         [Description("file-arrow-down")]
@@ -2052,6 +2157,22 @@ namespace FluentBootstrapCore.Enums
         FlagFill,
         [Description("flag")]
         Flag,
+        [Description("flask-fill")]
+        FlaskFill,
+        [Description("flask-florence-fill")]
+        FlaskFlorenceFill,
+        [Description("flask-florence")]
+        FlaskFlorence,
+        [Description("flask")]
+        Flask,
+        [Description("floppy-fill")]
+        FloppyFill,
+        [Description("floppy")]
+        Floppy,
+        [Description("floppy2-fill")]
+        Floppy2Fill,
+        [Description("floppy2")]
+        Floppy2,
         [Description("flower1")]
         Flower1,
         [Description("flower2")]
@@ -2080,6 +2201,8 @@ namespace FluentBootstrapCore.Enums
         Folder2,
         [Description("fonts")]
         Fonts,
+        [Description("fork-knife")]
+        ForkKnife,
         [Description("forward-fill")]
         ForwardFill,
         [Description("forward")]
@@ -2118,6 +2241,8 @@ namespace FluentBootstrapCore.Enums
         GenderFemale,
         [Description("gender-male")]
         GenderMale,
+        [Description("gender-neuter")]
+        GenderNeuter,
         [Description("gender-trans")]
         GenderTrans,
         [Description("geo-alt-fill")]
@@ -2136,12 +2261,22 @@ namespace FluentBootstrapCore.Enums
         Git,
         [Description("github")]
         Github,
+        [Description("gitlab")]
+        Gitlab,
+        [Description("globe-americas-fill")]
+        GlobeAmericasFill,
         [Description("globe-americas")]
         GlobeAmericas,
+        [Description("globe-asia-australia-fill")]
+        GlobeAsiaAustraliaFill,
         [Description("globe-asia-australia")]
         GlobeAsiaAustralia,
+        [Description("globe-central-south-asia-fill")]
+        GlobeCentralSouthAsiaFill,
         [Description("globe-central-south-asia")]
         GlobeCentralSouthAsia,
+        [Description("globe-europe-africa-fill")]
+        GlobeEuropeAfricaFill,
         [Description("globe-europe-africa")]
         GlobeEuropeAfrica,
         [Description("globe")]
@@ -2274,6 +2409,10 @@ namespace FluentBootstrapCore.Enums
         HexagonHalf,
         [Description("hexagon")]
         Hexagon,
+        [Description("highlighter")]
+        Highlighter,
+        [Description("highlights")]
+        Highlights,
         [Description("hospital-fill")]
         HospitalFill,
         [Description("hospital")]
@@ -2390,6 +2529,8 @@ namespace FluentBootstrapCore.Enums
         Instagram,
         [Description("intersect")]
         Intersect,
+        [Description("javascript")]
+        Javascript,
         [Description("journal-album")]
         JournalAlbum,
         [Description("journal-arrow-down")]
@@ -2482,6 +2623,10 @@ namespace FluentBootstrapCore.Enums
         LayoutThreeColumns,
         [Description("layout-wtf")]
         LayoutWtf,
+        [Description("leaf-fill")]
+        LeafFill,
+        [Description("leaf")]
+        Leaf,
         [Description("life-preserver")]
         LifePreserver,
         [Description("lightbulb-fill")]
@@ -2530,6 +2675,10 @@ namespace FluentBootstrapCore.Enums
         LockFill,
         [Description("lock")]
         Lock,
+        [Description("luggage-fill")]
+        LuggageFill,
+        [Description("luggage")]
+        Luggage,
         [Description("lungs-fill")]
         LungsFill,
         [Description("lungs")]
@@ -2540,8 +2689,12 @@ namespace FluentBootstrapCore.Enums
         MagnetFill,
         [Description("magnet")]
         Magnet,
+        [Description("mailbox-flag")]
+        MailboxFlag,
         [Description("mailbox")]
         Mailbox,
+        [Description("mailbox2-flag")]
+        Mailbox2Flag,
         [Description("mailbox2")]
         Mailbox2,
         [Description("map-fill")]
@@ -2552,10 +2705,16 @@ namespace FluentBootstrapCore.Enums
         MarkdownFill,
         [Description("markdown")]
         Markdown,
+        [Description("marker-tip")]
+        MarkerTip,
         [Description("mask")]
         Mask,
         [Description("mastodon")]
         Mastodon,
+        [Description("measuring-cup-fill")]
+        MeasuringCupFill,
+        [Description("measuring-cup")]
+        MeasuringCup,
         [Description("medium")]
         Medium,
         [Description("megaphone-fill")]
@@ -2656,18 +2815,28 @@ namespace FluentBootstrapCore.Enums
         NodePlusFill,
         [Description("node-plus")]
         NodePlus,
+        [Description("noise-reduction")]
+        NoiseReduction,
         [Description("nut-fill")]
         NutFill,
         [Description("nut")]
         Nut,
         [Description("nvidia")]
         Nvidia,
+        [Description("nvme-fill")]
+        NvmeFill,
+        [Description("nvme")]
+        Nvme,
         [Description("octagon-fill")]
         OctagonFill,
         [Description("octagon-half")]
         OctagonHalf,
         [Description("octagon")]
         Octagon,
+        [Description("openai")]
+        Openai,
+        [Description("opencollective")]
+        Opencollective,
         [Description("optical-audio-fill")]
         OpticalAudioFill,
         [Description("optical-audio")]
@@ -2700,6 +2869,10 @@ namespace FluentBootstrapCore.Enums
         PassFill,
         [Description("pass")]
         Pass,
+        [Description("passport-fill")]
+        PassportFill,
+        [Description("passport")]
+        Passport,
         [Description("patch-check-fill")]
         PatchCheckFill,
         [Description("patch-check")]
@@ -2742,6 +2915,10 @@ namespace FluentBootstrapCore.Enums
         PcHorizontal,
         [Description("pc")]
         Pc,
+        [Description("pci-card-network")]
+        PciCardNetwork,
+        [Description("pci-card-sound")]
+        PciCardSound,
         [Description("pci-card")]
         PciCard,
         [Description("peace-fill")]
@@ -2770,8 +2947,12 @@ namespace FluentBootstrapCore.Enums
         People,
         [Description("percent")]
         Percent,
+        [Description("perplexity")]
+        Perplexity,
         [Description("person-add")]
         PersonAdd,
+        [Description("person-arms-up")]
+        PersonArmsUp,
         [Description("person-badge-fill")]
         PersonBadgeFill,
         [Description("person-badge")]
@@ -2828,12 +3009,18 @@ namespace FluentBootstrapCore.Enums
         PersonPlusFill,
         [Description("person-plus")]
         PersonPlus,
+        [Description("person-raised-hand")]
+        PersonRaisedHand,
         [Description("person-rolodex")]
         PersonRolodex,
         [Description("person-slash")]
         PersonSlash,
         [Description("person-square")]
         PersonSquare,
+        [Description("person-standing-dress")]
+        PersonStandingDress,
+        [Description("person-standing")]
+        PersonStanding,
         [Description("person-up")]
         PersonUp,
         [Description("person-vcard-fill")]
@@ -2846,6 +3033,10 @@ namespace FluentBootstrapCore.Enums
         PersonVideo2,
         [Description("person-video3")]
         PersonVideo3,
+        [Description("person-walking")]
+        PersonWalking,
+        [Description("person-wheelchair")]
+        PersonWheelchair,
         [Description("person-workspace")]
         PersonWorkspace,
         [Description("person-x-fill")]
@@ -3002,6 +3193,8 @@ namespace FluentBootstrapCore.Enums
         RSquareFill,
         [Description("r-square")]
         RSquare,
+        [Description("radar")]
+        Radar,
         [Description("radioactive")]
         Radioactive,
         [Description("rainbow")]
@@ -3120,6 +3313,14 @@ namespace FluentBootstrapCore.Enums
         Search,
         [Description("segmented-nav")]
         SegmentedNav,
+        [Description("send-arrow-down-fill")]
+        SendArrowDownFill,
+        [Description("send-arrow-down")]
+        SendArrowDown,
+        [Description("send-arrow-up-fill")]
+        SendArrowUpFill,
+        [Description("send-arrow-up")]
+        SendArrowUp,
         [Description("send-check-fill")]
         SendCheckFill,
         [Description("send-check")]
@@ -3150,6 +3351,8 @@ namespace FluentBootstrapCore.Enums
         Send,
         [Description("server")]
         Server,
+        [Description("shadows")]
+        Shadows,
         [Description("share-fill")]
         ShareFill,
         [Description("share")]
@@ -3290,6 +3493,10 @@ namespace FluentBootstrapCore.Enums
         Signpost,
         [Description("sim-fill")]
         SimFill,
+        [Description("sim-slash-fill")]
+        SimSlashFill,
+        [Description("sim-slash")]
+        SimSlash,
         [Description("sim")]
         Sim,
         [Description("sina-weibo")]
@@ -3400,6 +3607,8 @@ namespace FluentBootstrapCore.Enums
         SortUp,
         [Description("soundwave")]
         Soundwave,
+        [Description("sourceforge")]
+        Sourceforge,
         [Description("speaker-fill")]
         SpeakerFill,
         [Description("speaker")]
@@ -3466,6 +3675,8 @@ namespace FluentBootstrapCore.Enums
         Stripe,
         [Description("subscript")]
         Subscript,
+        [Description("substack")]
+        Substack,
         [Description("subtract")]
         Subtract,
         [Description("suit-club-fill")]
@@ -3484,6 +3695,18 @@ namespace FluentBootstrapCore.Enums
         SuitSpadeFill,
         [Description("suit-spade")]
         SuitSpade,
+        [Description("suitcase-fill")]
+        SuitcaseFill,
+        [Description("suitcase-lg-fill")]
+        SuitcaseLgFill,
+        [Description("suitcase-lg")]
+        SuitcaseLg,
+        [Description("suitcase")]
+        Suitcase,
+        [Description("suitcase2-fill")]
+        Suitcase2Fill,
+        [Description("suitcase2")]
+        Suitcase2,
         [Description("sun-fill")]
         SunFill,
         [Description("sun")]
@@ -3602,6 +3825,10 @@ namespace FluentBootstrapCore.Enums
         ThermometerSun,
         [Description("thermometer")]
         Thermometer,
+        [Description("threads-fill")]
+        ThreadsFill,
+        [Description("threads")]
+        Threads,
         [Description("three-dots-vertical")]
         ThreeDotsVertical,
         [Description("three-dots")]
@@ -3654,6 +3881,8 @@ namespace FluentBootstrapCore.Enums
         TrainLightrailFront,
         [Description("translate")]
         Translate,
+        [Description("transparency")]
+        Transparency,
         [Description("trash-fill")]
         TrashFill,
         [Description("trash")]
@@ -3694,12 +3923,16 @@ namespace FluentBootstrapCore.Enums
         Truck,
         [Description("tsunami")]
         Tsunami,
+        [Description("tux")]
+        Tux,
         [Description("tv-fill")]
         TvFill,
         [Description("tv")]
         Tv,
         [Description("twitch")]
         Twitch,
+        [Description("twitter-x")]
+        TwitterX,
         [Description("twitter")]
         Twitter,
         [Description("type-bold")]
@@ -3710,6 +3943,12 @@ namespace FluentBootstrapCore.Enums
         TypeH2,
         [Description("type-h3")]
         TypeH3,
+        [Description("type-h4")]
+        TypeH4,
+        [Description("type-h5")]
+        TypeH5,
+        [Description("type-h6")]
+        TypeH6,
         [Description("type-italic")]
         TypeItalic,
         [Description("type-strikethrough")]
@@ -3718,6 +3957,8 @@ namespace FluentBootstrapCore.Enums
         TypeUnderline,
         [Description("type")]
         Type,
+        [Description("typescript")]
+        Typescript,
         [Description("ubuntu")]
         Ubuntu,
         [Description("ui-checks-grid")]
@@ -3746,6 +3987,10 @@ namespace FluentBootstrapCore.Enums
         UnlockFill,
         [Description("unlock")]
         Unlock,
+        [Description("unlock2-fill")]
+        Unlock2Fill,
+        [Description("unlock2")]
+        Unlock2,
         [Description("upc-scan")]
         UpcScan,
         [Description("upc")]
@@ -3788,6 +4033,8 @@ namespace FluentBootstrapCore.Enums
         ViewList,
         [Description("view-stacked")]
         ViewStacked,
+        [Description("vignette")]
+        Vignette,
         [Description("vimeo")]
         Vimeo,
         [Description("vinyl-fill")]
